@@ -1,25 +1,59 @@
+import axios from 'axios';
+import ItemList from './ItemList';
 import logo from './logo.svg';
-import './App.css';
+import './style.css';
+import { useEffect, useState } from 'react';
+import User from './models/user.ts';
 
 function App() {
+
+  const [user, setUser] = useState(new User())
+  useEffect(()=>{
+    axios.get('/data.json')
+    .then((response) => {
+      const data = response.data;
+      const temp = {
+        ...new User(), firstname: data.firstname,
+        lastname: data.lastname,
+        profession: data.profession,
+        profileimgurl:data.profileimgurl,
+        aboutme:data.aboutme,
+        experiences:data.experiences,
+        skills:data.skills,
+        hobbies:data.hobbies,
+        
+      }
+
+      setUser(data[0])
+      console.log(data)
+    }
+    )
+  }, [ ])
+
+  
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+    <>
+      <video src='/logo.mp4' id="bg-video" muted autoPlay loop playsInline></video>
+      <header>
+        <div className="logo-img">
+          <img src="logo.png" alt="" />
+        </div>
       </header>
-    </div>
+      {user.firstname?
+       <ItemList user={user} /> : ""
+      }
+     
+
+
+    </>
   );
 }
 
 export default App;
+
+function getData(user, setUser) {
+ 
+ 
+
+}

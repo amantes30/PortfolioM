@@ -1,0 +1,291 @@
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: black;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    height: 100dvh;
+    width: 100dvw;
+    font-family: emoji;
+
+  }
+
+code {
+font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+#root{
+    width: 100dvw;
+    height: 100dvh;
+    display: grid;
+}
+header {
+    text-align: center;
+    background-color: white;
+    box-shadow: 0px 5px 10px gray;
+    display: flex;
+    justify-content: center;
+    max-height: 68px;
+}
+
+
+#bg-video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+.logo-img{
+    height: 100%;
+    max-width: 170px;
+    display: flex;
+}
+.logo-img img{
+ width: 100%;
+    
+}
+.wrapper {
+    width: 90dvw;
+    height: 90dvh;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: center;
+    align-self: center;
+    justify-self: center;
+    overflow-y: scroll;
+}
+
+.item {
+    background: linear-gradient(0.5turn, rgb(233, 232, 232), #ffffff, rgb(255, 255, 255));
+    width: 30%;
+    height: 30%;
+    border-radius: 15%;
+    max-width: 349px;
+    max-height: 259px;    
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 7px;
+    justify-content: space-evenly;
+    margin-top: 5px;
+    overflow-y: hidden;
+    min-width: 332px;    
+    box-shadow: 0px 3px 5px rgb(156, 156, 156);   
+    
+    transition: width 1s;
+    transition: height 1s;
+}
+
+.item:hover {
+    transition: 150ms ease-in-out;
+    box-shadow: 12px 5px 15px rgb(156, 156, 156);
+    cursor: pointer;
+}
+
+.item .closeitembtn {
+    display: none;
+}
+
+.item.opened {
+    flex-direction: column;
+    position: absolute;
+    border-radius: 5%;
+    width: 80%;
+    height: 80%;
+    max-width: unset;
+    max-height: unset;
+}
+.item.opened ul{
+    width: 90%;
+    justify-content: flex-start;
+    display: flex;
+    height: 60%;
+    flex-direction: column;
+    
+}
+.item:not(.opened) > div{
+    display: none;
+}
+.item.opened .closeitembtn {
+    display: block;
+}
+
+.item.opened #profile-pic {
+    width: 300px;
+    height: 300px;
+}
+
+#profile-pic {
+    width: 60px;
+    height: 60px;
+}
+
+#profile-pic img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50px;
+    box-shadow: 0px 5px 10px gray;
+}
+
+#addcontentform.on {
+    position: absolute;
+    width: 100dvw;
+    height: 100dvh;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    backdrop-filter: blur(5px);
+    transition: 150ms ease-in-out;
+}
+
+#addcontentform:not(.on) {
+    transform: scaleX(0);
+}
+
+#addcontentform form {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+}
+
+#addcontentform label {
+    font-size: larger;
+}
+
+#addcontentform input,
+#addcontentform textarea {
+    font-size: large;
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0px 3px 5px rgb(156, 156, 156);
+    margin-bottom: 10px;
+}
+
+#addcontentform input:focus-visible {
+    border: none;
+}
+
+#addcontentform form span {
+    font-size: small;
+    color: grey;
+    font-style: italic;
+    display: block;
+}
+
+.p-btn {
+    align-self: center;
+    font-size: large;
+    border: none;
+    border-radius: 15px;
+    padding: 1rem;
+    transition: 150ms ease-in-out;
+}
+
+.p-btn:hover {
+    box-shadow: 12px 3px 5px green;
+    color: green;
+}
+
+.s-btn {
+    align-self: center;
+    font-size: large;
+    border: none;
+    border-radius: 15px;
+    padding: 1rem;
+    transition: 150ms ease-in-out;
+}
+
+.s-btn:hover {
+    box-shadow: 12px 3px 5px red;
+    color: red;
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+    height: 8px;
+    background-color: #aaa;
+
+}
+
+::-webkit-scrollbar-button {
+    display: none;
+}
+
+::-webkit-scrollbar-corner {
+    display: none;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #2b28ff;
+    ;
+}
+.item div img{
+    width: 30px;
+    height: 30px;
+    transition: 150mx ease-in-out;
+}
+.item.opened div img{
+    width: 40px;
+    height: 40px;
+}
+.skillitemist{
+    width: 40%;
+    max-width: 300px;
+    display: flex;
+    flex-wrap: wrap;
+    height: 90%;
+    gap: 11px;
+    max-height: 420px;
+    align-items: center;
+    justify-content: center;
+}
+.experiencelist{
+   
+   
+}
+.aboutmetext{
+    display: flex;
+    font-size: 1.1em;
+    width: 80%;
+    max-width: 390px;
+    font-style: italic;
+    overflow-y: auto;
+    height: 66%;
+    max-height: 420px;
+    align-items: center;
+}
+::-webkit-scrollbar-track {}
+
+@media (max-width: 768px) {
+    .item {
+        width: 40%;
+        max-width: unset;
+        min-width: unset;
+        height: fit-content;
+       
+        height: fit-content;
+        border-radius: 10px;
+    }
+    .item.opened {
+        flex-direction: column;
+        
+    }
+    .item-label-text{
+        font-size: x-large;
+        font-weight: 400;
+    }
+    .item.name{
+        width: 90%;
+    }
+}
