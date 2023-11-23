@@ -1,19 +1,17 @@
 import Item from "./Item";
-import { useEffect, useState } from "react";
-import { MoviePlayer } from "./components/MoviePlayer";
+
 function ItemList({ user }) {
-  openItem();
-  closeItem();
+
   return (
     <>
-      <div className="wrapper">
+      <div className="wrapper">      
+        <Item user={user} type={"skills"} title={"Skills"}/>
+        <Item user={user} type={"experience"} title={"Experience"} />
+        <Item user={user} type={"projects"} title={"Projects"}/>        
+        <Item user={user} type={"aboutme"} title={"About me"}/>       
         <Item user={user} type={"name"} />
-        <Item user={user} type={"skills"} />
-        <Item user={user} type={"experience"} />
-        <Item user={user} type={"projects"} />
-        <Item user={user} type={"aboutme"} />       
-        <Item user={user} type={"contactinfo"} />   
-        <Item user={user} type={"hobbies"} />   
+        <Item user={user} type={"contactinfo"} title={"Contact"}/>   
+        <Item user={user} type={"hobbies"} title={"Hobbies"}/>   
         <div id="additembtn" className="item " onClick={(e) => openFrom(e)}>
           <h1>+</h1>
         </div>
@@ -57,21 +55,8 @@ export default ItemList;
 function openFrom(e) {
   const form = document.querySelector("#addcontentform");
 alert("Only admin can add contents to this site")
-  const AdditemBtn = document.querySelector("#additembtn");
-  e.target.classList.toggle("opened", true);
-  form.classList.add("on");
+  // const AdditemBtn = document.querySelector("#additembtn");
+  // e.target.classList.toggle("opened", true);
+  // form.classList.add("on");
 }
-function openItem() {
-  const form = document.querySelector("#addcontentform");
 
-  const AdditemBtn = document.querySelector("#additembtn");
-}
-function closeItem() {
-  const closeItemBtn = document.querySelectorAll(".closeitembtn");
-  closeItemBtn.forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      btn.parentNode.classList.toggle("opened", false);
-    });
-  });
-}

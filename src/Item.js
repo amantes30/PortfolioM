@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { MoviePlayer } from "./components/MoviePlayer";
-function Item({ user, type }) {
+function Item({ user, type, title}) {
   var item;
-  
+
   switch (type) {
     case "name":
       item = <NameItem user={user} />;
@@ -28,15 +28,19 @@ function Item({ user, type }) {
   }
   return (
     <div className={type + " item"} onClick={opener}>
-      <button className="closeitembtn s-btn" type="button">
+      <button className="closeitembtn s-btn" type="button" onClick={closeItem}>
         X
       </button>
-
+      <h1 className="item-label-text">{title} </h1>
       {item}
     </div>
   );
 }
 export default Item;
+function closeItem(e){
+  e.target.parentNode.classList.toggle("opened", false)
+
+}
 
 function Hobbies({ user }) {
   const { hobbies } = user;
@@ -45,8 +49,7 @@ function Hobbies({ user }) {
     list.push(<li>{hobbie}</li>);
   });
   return (
-    <>
-      <h1 className="item-label-text">Hobbies </h1>
+    <>    
       <div>
         <ul>{list}</ul>
       </div>
@@ -60,8 +63,7 @@ function ContactItem({ user }) {
     list.push(<li>{contact}</li>);
   });
   return (
-    <>
-      <h1 className="item-label-text">Contact </h1>
+    <>      
       <div>
         <ul>{list}</ul>
       </div>
@@ -70,8 +72,7 @@ function ContactItem({ user }) {
 }
 function AboutMeItem({ user }) {
   return (
-    <>
-      <h1 className="item-label-text">About me</h1>
+    <>     
       <div className="aboutmetext">
         <p>{user["aboutme"]}</p>
       </div>
@@ -86,8 +87,7 @@ function ProjectsItem({ listOfProjects }) {
     setView(e.target.value);
   }
   return (
-    <>
-      <h1 className="item-label-text">Projects</h1>
+    <>      
       <div>
         <select onChange={(e) => vala(e)}>
           <option>Movie Player</option>
@@ -126,8 +126,7 @@ function ExperienceItem({ user }) {
   });
 
   return (
-    <>
-      <h1 className="item-label-text">Experience</h1>
+    <>      
       <div className="experiencelist">
         <ul>{list}</ul>
       </div>
@@ -160,8 +159,7 @@ function SkillItem({ user }) {
     );
   });
   return (
-    <>
-      <h1 className="item-label-text">Skills</h1>
+    <>     
       <div className="skillitemist">
         {list}
 
@@ -171,7 +169,7 @@ function SkillItem({ user }) {
   );
 }
 function opener(e) {
-  e.preventDefault();
+
 
   e.target.classList.toggle("opened", true);
 }

@@ -65,8 +65,8 @@ header {
     background: linear-gradient(0.5turn, rgb(233, 232, 232), #ffffff, rgb(255, 255, 255));
     width: 30%;
     height: 30%;
-    border-radius: 15%;
-    max-width: 349px;
+    border-radius: 10%;
+    max-width: 449px;
     max-height: 259px;    
     display: flex;
     align-items: center;
@@ -264,6 +264,12 @@ header {
     height: 66%;
     max-height: 420px;
     align-items: center;
+}
+.item.opened .item-label-text{
+    align-self: center;
+}
+.item-label-text{
+    align-self: flex-end;
 }
 ::-webkit-scrollbar-track {}
 
