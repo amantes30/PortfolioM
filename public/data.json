@@ -64,6 +64,7 @@
         "experiences": [
             {
                 "organization": "VSWork Netowkring Technology",
+                "link":"www.vswork.com",
                 "job": "VR Game Developer Intern (2020 - 2022)",
                 "description": "Using company SDK, VSVRSDK, in order to develop a multiplayer enviroment for customers to play in"
             }
@@ -71,8 +72,17 @@
         "projects": "",
         "aboutme": "A Master’s degree program student in Nanjing University of Aeronautics and Astronautics ambitious in learning more about the scope of virtual reality and seeking an opportunity to use my programming skills to create something new.",
         "contacts": [
-            "+8618551778718",
-            "amantes30@yahoo.com"
+            {
+                "icon":"/icons/telephone.svg",
+                "value": "+8618551778718"
+            },
+            {
+                "icon":"/icons/mail.svg",
+                "value": "amantes30@omstudio.me"
+            }
+
+            
+           
         ],
         "hobbies": [
             "Gaming",

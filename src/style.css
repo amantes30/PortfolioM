@@ -108,7 +108,8 @@ header {
     display: flex;
     height: 60%;
     flex-direction: column;
-    
+    list-style: none;
+    gap: 10px;
 }
 .item:not(.opened) > div{
     display: none;
@@ -230,12 +231,10 @@ header {
     background-color: #2b28ff;
     ;
 }
-.item div img{
-    width: 30px;
-    height: 30px;
+.skill-icons{    
     transition: 150mx ease-in-out;
 }
-.item.opened div img{
+.item.opened .skill-icons{
     width: 40px;
     height: 40px;
 }
@@ -272,7 +271,16 @@ header {
     align-self: flex-end;
 }
 ::-webkit-scrollbar-track {}
-
+.contact-list{
+    display: flex;
+}
+.contact-list> li{
+    width: 100%;
+}
+.icon{
+    width: 20px;
+    height: 20px;
+}
 @media (max-width: 768px) {
     .item {
         width: 40%;

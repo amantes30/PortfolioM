@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { MoviePlayer } from "./components/MoviePlayer";
-function Item({ user, type, title}) {
+function Item({ user, type, title }) {
   var item;
 
   switch (type) {
@@ -37,9 +37,8 @@ function Item({ user, type, title}) {
   );
 }
 export default Item;
-function closeItem(e){
-  e.target.parentNode.classList.toggle("opened", false)
-
+function closeItem(e) {
+  e.target.parentNode.classList.toggle("opened", false);
 }
 
 function Hobbies({ user }) {
@@ -49,7 +48,7 @@ function Hobbies({ user }) {
     list.push(<li>{hobbie}</li>);
   });
   return (
-    <>    
+    <>
       <div>
         <ul>{list}</ul>
       </div>
@@ -60,19 +59,23 @@ function ContactItem({ user }) {
   const { contacts } = user;
   var list = [];
   contacts.map((contact) => {
-    list.push(<li>{contact}</li>);
+    list.push(
+      <li>
+        <img className="icon" src={contact.icon} /> {contact.value}
+      </li>
+    );
   });
   return (
-    <>      
+    <>
       <div>
-        <ul>{list}</ul>
+        <ul className="contact-list">{list}</ul>
       </div>
     </>
   );
 }
 function AboutMeItem({ user }) {
   return (
-    <>     
+    <>
       <div className="aboutmetext">
         <p>{user["aboutme"]}</p>
       </div>
@@ -87,7 +90,7 @@ function ProjectsItem({ listOfProjects }) {
     setView(e.target.value);
   }
   return (
-    <>      
+    <>
       <div>
         <select onChange={(e) => vala(e)}>
           <option>Movie Player</option>
@@ -118,7 +121,8 @@ function ExperienceItem({ user }) {
   experiences.map((experience) => {
     list.push(
       <li>
-        <h2>{experience.organization}</h2>
+        <a href={"http://" + experience.link}><h2>{experience.organization}</h2></a>
+        
         {experience["job"]}
         <p>{experience.description}</p>
       </li>
@@ -126,7 +130,7 @@ function ExperienceItem({ user }) {
   });
 
   return (
-    <>      
+    <>
       <div className="experiencelist">
         <ul>{list}</ul>
       </div>
@@ -153,13 +157,13 @@ function SkillItem({ user }) {
     list.push(
       <>
         <div>
-          <img src={skill.icon} alt={skill.text}></img>
+          <img className="skill-icons" src={skill.icon} alt={skill.text}></img>
         </div>
       </>
     );
   });
   return (
-    <>     
+    <>
       <div className="skillitemist">
         {list}
 
@@ -169,7 +173,5 @@ function SkillItem({ user }) {
   );
 }
 function opener(e) {
-
-
   e.target.classList.toggle("opened", true);
 }
