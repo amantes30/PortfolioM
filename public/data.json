@@ -2,63 +2,74 @@
     {
         "firstname": "Amanuel",
         "lastname": "Demissie",
-        "profession": "Software Engineering Student",
+        "profession": "Software Engineer",
         "profileimgurl": "/unsplash.jpg",
         "skills": [
             {
                 "text" : "HTML",
                 "icon":"/icons/html.svg",
-                "type":"frontend"
+                "type":"frontend",
+                "link":"https://github.com/amantes30?tab=repositories"
             },
             {
                 "text" : "CSS",
                 "icon":"/icons/css.svg",
-                "type":"frontend"
+                "type":"frontend",
+                "link":"https://github.com/amantes30?tab=repositories"
             },
             {
                 "text" : "EJS",
                 "icon":"/icons/html.svg",
-                "type":"frontend"
+                "type":"frontend",
+                "link":"https://github.com/amantes30?tab=repositories"
             },
             {
                 "text" : "Python",
                 "icon":"/icons/python.svg",
-                "type":"frontend"
+                "type":"frontend",
+                "link":"https://github.com/amantes30?tab=repositories"
             },
             {
                 "text" : "Javascript",
                 "icon":"/icons/javascript.svg",
-                "type":"frontend"
+                "type":"frontend",
+                "link":"https://github.com/amantes30?tab=repositories"
             },
             {
                 "text" : "NodeJS",
                 "icon":"/icons/nodejs.svg",
-                "type":"frontend"
+                "type":"frontend",
+                "link":"https://github.com/amantes30?tab=repositories"
             },
             {
                 "text" : "React",
                 "icon":"/icons/logo192.png",
-                "type":"frontend"
+                "type":"frontend",
+                "link":"https://github.com/amantes30?tab=repositories"
             },
             {
                 "text" : "SQL",
                 "icon":"/icons/sql.svg",
-                "type":"db"
+                "type":"db",
+                "link":"https://github.com/amantes30?tab=repositories"
             },
             {
                 "text" : "MongoDB",
                 "icon":"/icons/mongo.svg",
-                "type":"db"
+                "type":"db",
+                "link":"https://github.com/amantes30?tab=repositories"
             },
             {
                 "text" : "Unity",
                 "icon":"/icons/unity.svg",
-                "type":"game"
+                "type":"game",
+                "link":"https://github.com/amantes30?tab=repositories&q=&type=&language=c%23&sort="
             },
             {
                 "text" : "3dsMax",
-                "icon":"",
-                "type":"design"
+                "icon":"/icons/3dsmax.png",
+                "type":"design",
+                "link":"https://github.com/amantes30?tab=repositories"
             }
         ],
         "experiences": [

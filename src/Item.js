@@ -156,9 +156,9 @@ function SkillItem({ user }) {
   skills.forEach((skill) => {
     list.push(
       <>
-        <div>
+        <a href={skill.link}>
           <img className="skill-icons" src={skill.icon} alt={skill.text}></img>
-        </div>
+        </a>
       </>
     );
   });
