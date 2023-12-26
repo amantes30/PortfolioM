@@ -286,6 +286,12 @@ header {
     align-items: center;
     gap: 30px;
 }
+.project-dropdown-select{
+    padding: 5px;
+    border-radius: 5px;
+    font-size: medium;
+    text-align: center;
+}
 .item.opened .item-label-text{
     align-self: center;
 }

@@ -1,7 +1,7 @@
 [
     {
         "firstname": "Amanuel",
-        "lastname": "Demissie",
+        "lastname": "",
         "profession": "Software Engineer",
         "profileimgurl": "/unsplash.jpg",
         "skills": [
@@ -81,7 +81,7 @@
             }
         ],
         "projects": "",
-        "aboutme": "A Master’s degree program student in Nanjing University of Aeronautics and Astronautics ambitious in learning more about the scope of virtual reality and seeking an opportunity to use my programming skills to create something new.",
+        "aboutme": "A Master’s degree program student in Nanjing University of Aeronautics and Astronautics, seeking opportunities to develop and use my programming skills in the real world.",
         "contacts": [
             {
                 "icon":"/icons/telephone.svg",

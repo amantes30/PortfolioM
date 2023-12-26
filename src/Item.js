@@ -3,6 +3,7 @@ import { MoviePlayer } from "./components/MoviePlayer";
 function Item({ user, type, title }) {
   var item;
 
+  // eslint-disable-next-line default-case
   switch (type) {
     case "name":
       item = <NameItem user={user} />;
@@ -45,7 +46,9 @@ function Hobbies({ user }) {
   const { hobbies } = user;
   var list = [];
   hobbies.map((hobbie) => {
-    list.push(<li>{hobbie}</li>);
+    
+    
+    return list.push(<li>{hobbie}</li>);
   });
   return (
     <>
@@ -59,9 +62,10 @@ function ContactItem({ user }) {
   const { contacts } = user;
   var list = [];
   contacts.map((contact) => {
-    list.push(
+    if(!contact) {return "";}
+    return list.push(
       <li>
-        <img className="icon" src={contact.icon} /> {contact.value}
+        <img alt="" className="icon" src={contact.icon} /> {contact.value}
       </li>
     );
   });
@@ -92,7 +96,7 @@ function ProjectsItem({ listOfProjects }) {
   return (
     <>
       <div>
-        <select onChange={(e) => vala(e)}>
+        <select className="project-dropdown-select" onChange={(e) => vala(e)}>
           <option>Movie Player</option>
           <option selected>Video player</option>
           <option>Virtual Room (Unity 3D)</option>
@@ -119,7 +123,8 @@ function ExperienceItem({ user }) {
   const { experiences } = user;
   var list = [];
   experiences.map((experience) => {
-    list.push(
+    
+    return list.push(
       <li>
         <a href={"http://" + experience.link}><h2>{experience.organization}</h2></a>
         

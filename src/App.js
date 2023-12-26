@@ -1,6 +1,5 @@
 import axios from "axios";
 import ItemList from "./ItemList";
-import logo from "./logo.svg";
 import "./style.css";
 import { useEffect, useState } from "react";
 import User from "./models/user.ts";
@@ -10,20 +9,8 @@ function App() {
   useEffect(() => {
     axios.get("/data.json").then((response) => {
       const data = response.data;
-      const temp = {
-        ...new User(),
-        firstname: data.firstname,
-        lastname: data.lastname,
-        profession: data.profession,
-        profileimgurl: data.profileimgurl,
-        aboutme: data.aboutme,
-        experiences: data.experiences,
-        skills: data.skills,
-        hobbies: data.hobbies,
-      };
 
       setUser(data[0]);
-      console.log(data);
     });
   }, []);
 
@@ -49,4 +36,3 @@ function App() {
 
 export default App;
 
-function getData(user, setUser) {}
