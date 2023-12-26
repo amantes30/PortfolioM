@@ -13,7 +13,7 @@ export function MoviePlayer(){
                 <button onClick={(e)=>{ e.preventDefault(); getMovie(e)}}>Play it!</button>
               </form>
               <div style={{width:"90%"}}>
-                <iframe style={{width:"90%", height: "502px", borderRadius: "50px"}}  allowFullScreen src={"https://vidsrc.to/embed/movie/" + movieUrl}></iframe>
+                <iframe style={{width:"90%", height: "100%", borderRadius: "50px"}}  allowFullScreen src={"https://vidsrc.to/embed/movie/" + movieUrl}></iframe>
               </div>
       </>
     )

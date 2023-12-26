@@ -106,7 +106,7 @@ header {
     width: 90%;
     justify-content: flex-start;
     display: flex;
-    height: 60%;
+    height: 90%;
     flex-direction: column;
     list-style: none;
     gap: 10px;
@@ -239,7 +239,7 @@ header {
     height: 40px;
 }
 .skillitemist{
-    width: 40%;
+    
     max-width: 300px;
     display: flex;
     flex-wrap: wrap;
@@ -264,6 +264,28 @@ header {
     max-height: 420px;
     align-items: center;
 }
+.projects.item.opened{
+    justify-content: start;
+    flex-wrap: nowrap;
+}
+.projects.item.opened > div{
+    width: 90%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.projects.item.opened > div > ul > li > div{
+    width: 945px;
+    height: 435px;
+
+}
+.projects.item.opened > div > ul > li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
 .item.opened .item-label-text{
     align-self: center;
 }
@@ -282,6 +304,11 @@ header {
     height: 20px;
 }
 @media (max-width: 768px) {
+    .projects.item.opened > div > ul > li > div{
+        
+        height: unset;
+    
+    }
     .item {
         width: 40%;
         max-width: unset;
