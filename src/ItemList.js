@@ -5,13 +5,13 @@ function ItemList({ user }) {
   return (
     <>
       <div className="wrapper">      
-        <Item user={user} type={"skills"} title={"Skills"}/>
-        <Item user={user} type={"experience"} title={"Experience"} />
-        <Item user={user} type={"projects"} title={"Projects"}/>        
-        <Item user={user} type={"aboutme"} title={"About me"}/>       
-        <Item user={user} type={"name"} />
-        <Item user={user} type={"contactinfo"} title={"Contact"}/>   
-        <Item user={user} type={"hobbies"} title={"Hobbies"}/>   
+        <Item key={1} user={user} type={"skills"} title={"Skills"}/>
+        <Item key={2} user={user} type={"experience"} title={"Experience"} />
+        <Item key={3} user={user} type={"projects"} title={"Projects"}/>        
+        <Item key={4} user={user} type={"aboutme"} title={"About me"}/>       
+        <Item key={5} user={user} type={"name"} />
+        <Item key={6} user={user} type={"contactinfo"} title={"Contact"}/>   
+        <Item key={7} user={user} type={"hobbies"} title={"Hobbies"}/>   
         <div id="additembtn" className="item " onClick={(e) => openFrom(e)}>
           <h1>+</h1>
         </div>

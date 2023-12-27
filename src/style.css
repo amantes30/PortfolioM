@@ -248,6 +248,11 @@ header {
     max-height: 420px;
     align-items: center;
     justify-content: center;
+    width: 90%;
+}
+.skillitemist > ul{
+    flex-direction: row;
+    flex-wrap: wrap;
 }
 .experiencelist{
    

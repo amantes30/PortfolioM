@@ -6,25 +6,25 @@ function Item({ user, type, title }) {
   // eslint-disable-next-line default-case
   switch (type) {
     case "name":
-      item = <NameItem user={user} />;
+      item = <NameItem key={8} user={user} />;
       break;
     case "skills":
-      item = <SkillItem user={user} />;
+      item = <SkillItem key={9} user={user} />;
       break;
     case "experience":
-      item = <ExperienceItem user={user} />;
+      item = <ExperienceItem key={10} user={user} />;
       break;
     case "projects":
-      item = <ProjectsItem user={user} />;
+      item = <ProjectsItem key={11} />;
       break;
     case "aboutme":
-      item = <AboutMeItem user={user} />;
+      item = <AboutMeItem key={12} user={user} />;
       break;
     case "contactinfo":
-      item = <ContactItem user={user} />;
+      item = <ContactItem key={13} user={user} />;
       break;
     case "hobbies":
-      item = <Hobbies user={user} />;
+      item = <Hobbies key={14} user={user} />;
       break;
   }
   return (
@@ -45,10 +45,11 @@ function closeItem(e) {
 function Hobbies({ user }) {
   const { hobbies } = user;
   var list = [];
+  var keyy= 15;
   hobbies.map((hobbie) => {
+    keyy++;
     
-    
-    return list.push(<li>{hobbie}</li>);
+    return list.push(<li key={keyy} >{hobbie}</li>);
   });
   return (
     <>
@@ -61,10 +62,12 @@ function Hobbies({ user }) {
 function ContactItem({ user }) {
   const { contacts } = user;
   var list = [];
+  var keyy = 30;
   contacts.map((contact) => {
     if(!contact) {return "";}
+    keyy++;
     return list.push(
-      <li>
+      <li key={keyy}>
         <img alt="" className="icon" src={contact.icon} /> {contact.value}
       </li>
     );
@@ -86,7 +89,7 @@ function AboutMeItem({ user }) {
     </>
   );
 }
-function ProjectsItem({ listOfProjects }) {
+function ProjectsItem() {
   const [viewProject, setView] = useState("Video Player");
 
   function vala(e) {
@@ -96,9 +99,9 @@ function ProjectsItem({ listOfProjects }) {
   return (
     <>
       <div>
-        <select className="project-dropdown-select" onChange={(e) => vala(e)}>
+        <select defaultValue={2} className="project-dropdown-select" onChange={(e) => vala(e)}>
           <option>Movie Player</option>
-          <option selected>Video player</option>
+          <option>Video player</option>
           <option>Virtual Room (Unity 3D)</option>
         </select>
         <ul style={{ overflow: "auto" }}>
@@ -122,10 +125,11 @@ function ProjectsItem({ listOfProjects }) {
 function ExperienceItem({ user }) {
   const { experiences } = user;
   var list = [];
+  var keyy= 14;
   experiences.map((experience) => {
-    
+    keyy++;
     return list.push(
-      <li>
+      <li key={keyy}>
         <a href={"http://" + experience.link}><h2>{experience.organization}</h2></a>
         
         {experience["job"]}
@@ -158,19 +162,22 @@ function NameItem({ user }) {
 function SkillItem({ user }) {
   const { skills } = user;
   var list = [];
+  var keyy= 22;
   skills.forEach((skill) => {
+    keyy++;
     list.push(
-      <>
-        <a href={skill.link}>
+      <li key={keyy}>
+        <a href={skill.link}key={keyy}>
           <img className="skill-icons" src={skill.icon} alt={skill.text}></img>
         </a>
-      </>
+      </li>
     );
   });
   return (
     <>
       <div className="skillitemist">
-        {list}
+        <ul>{list}</ul>
+        
 
         {/* <p>3D modelling (3ds Max)</p> */}
       </div>
