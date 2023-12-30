@@ -25,11 +25,15 @@ function App() {
         playsInline
       ></video>
       <header>
+        
         <div className="logo-img">
           <img src="logo.png" alt="" />
         </div>
       </header>
+      
       {user.firstname ? <ItemList user={user} /> : ""}
+     
+      
     </>
   );
 }
