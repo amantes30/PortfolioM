@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { MoviePlayer } from "./components/MoviePlayer";
+import WeatherForecastProject from "./components/WeatherForecastProject";
+import MovieSearchLink from "./components/MovieSearchLink";
 function Item({ user, type, title }) {
   var item;
 
@@ -101,18 +103,19 @@ function ProjectsItem() {
       <div>
         <select defaultValue={2} className="project-dropdown-select" onChange={(e) => vala(e)}>
           <option>Movie Player</option>
-          <option>Video player</option>
+          <option>Movie Search</option>
           <option>Virtual Room (Unity 3D)</option>
+          <option>7-Day weather forecast</option>
         </select>
         <ul style={{ overflow: "auto" }}>
           <li>
             <h2>{viewProject}</h2>
             {viewProject === "Movie Player" ? (
               <MoviePlayer />
-            ) : viewProject === "Virtual Room (Unity 3D)" ? (
-              ""
-            ) : viewProject === "Video player" ? (
-              ""
+            ) : viewProject === "7-Day weather forecast" ? (
+              <WeatherForecastProject/>
+            ) : viewProject === "Movie Search" ? (
+              <MovieSearchLink/>
             ) : (
               ""
             )}
