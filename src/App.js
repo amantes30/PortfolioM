@@ -3,6 +3,8 @@ import ItemList from "./ItemList";
 import "./style.css";
 import { useEffect, useState } from "react";
 import User from "./models/user.ts";
+import Header from "./components/Header.js";
+import Footer from "./components/Footer.js";
 
 function App() {
   const [user, setUser] = useState(new User());
@@ -24,12 +26,9 @@ function App() {
         loop
         playsInline
       ></video>
-      <header>
-        <div className="logo-img">
-          <img src="logo.png" alt="" />
-        </div>
-      </header>
+      <Header />
       {user.firstname ? <ItemList user={user} /> : ""}
+      <Footer />
     </>
   );
 }
