@@ -110,6 +110,7 @@ header {
     flex-direction: column;
     list-style: none;
     gap: 10px;
+    padding: 0;
 }
 .item:not(.opened) > div{
     display: none;
@@ -291,6 +292,7 @@ header {
     flex-direction: column;
     align-items: center;
     gap: 30px;
+    height: -webkit-fill-available;
 }
 .project-dropdown-select{
     padding: 5px;

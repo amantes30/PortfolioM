@@ -1,8 +1,13 @@
 
 function MovieSearchLink(){
+    const frameStyle = {
+        width : '90%',
+        height : '100%'
+    }
     return (
     <>
-     <a href="https://amantes30.github.io/MovieSearch/"><h3>Movie Search Website</h3></a>
+     
+     <iframe style={frameStyle} src="https://amantes30.github.io/MovieSearch/"></iframe>
     </>
     )
 }
