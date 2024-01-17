@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { MoviePlayer } from "./components/MoviePlayer";
-import WeatherForecastProject from "./components/WeatherForecastProject";
-import MovieSearchLink from "./components/MovieSearchLink";
+import { MoviePlayer } from "./MoviePlayer";
+import WeatherForecastProject from "./WeatherForecastProject";
+import MovieSearchLink from "./MovieSearchLink";
 function Item({ user, type, title }) {
   var item;
 
@@ -34,7 +34,7 @@ function Item({ user, type, title }) {
       <button className="closeitembtn s-btn" type="button" onClick={closeItem}>
         X
       </button>
-      <h1 className="item-label-text">{title} </h1>
+      <h1 className="item-label-text unclickable">{title} </h1>
       {item}
     </div>
   );
@@ -152,10 +152,10 @@ function ExperienceItem({ user }) {
 function NameItem({ user }) {
   return (
     <>
-      <section id="profile-pic">
+      <section id="profile-pic" className="unclickable">
         <img src={`${user["profileimgurl"]}`} alt="" />
       </section>
-      <section>
+      <section className="unclickable">
         <h1>{`${user["firstname"]} ${user["lastname"]}`}</h1>
         <p>{user["profession"]}</p>
       </section>

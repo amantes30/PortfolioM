@@ -1,6 +1,6 @@
 import axios from "axios";
-import ItemList from "./ItemList";
-import "./style.css";
+import ItemList from "./components/ItemList.js";
+import "./styles/style.css";
 import { useEffect, useState } from "react";
 import User from "./models/user.ts";
 import Header from "./components/Header.js";

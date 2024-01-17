@@ -1,7 +1,10 @@
 import Item from "./Item";
 
 function ItemList({ user }) {
-
+  function opener(e) {
+    e.target.classList.toggle("opened", true);
+  }
+  
   return (
     <>
       <div className="wrapper">      
