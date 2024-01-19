@@ -8,8 +8,9 @@ import Footer from "./components/Footer.js";
 
 function App() {
   const [user, setUser] = useState(new User());
+  
   useEffect(() => {
-    axios.get("/data.json").then((response) => {
+    axios.get(`${process.env.REACT_APP_MY_DATA}.json`).then((response) => {
       const data = response.data;
 
       setUser(data[0]);
