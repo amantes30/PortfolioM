@@ -14,7 +14,8 @@ function ItemList({ user }) {
         <Item key={4} user={user} type={"aboutme"} title={"About me"}/>       
         <Item key={5} user={user} type={"name"} />
         <Item key={6} user={user} type={"contactinfo"} title={"Contact"}/>   
-        <Item key={7} user={user} type={"hobbies"} title={"Hobbies"}/>   
+        <Item key={7} user={user} type={"hobbies"} title={"Hobbies"}/>
+        <Item key={7} user={user} type={"languages"} title={"Languages"}/>   
         <div id="additembtn" className="item " onClick={(e) => openFrom(e)}>
           <h1>+</h1>
         </div>

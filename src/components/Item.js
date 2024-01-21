@@ -28,6 +28,9 @@ function Item({ user, type, title }) {
     case "hobbies":
       item = <Hobbies key={14} user={user} />;
       break;
+    case "languages":
+      item = <Langauges key={15} user={user}/>
+      break;
   }
   return (
     <div className={type + " item"} onClick={opener}>
@@ -43,15 +46,28 @@ export default Item;
 function closeItem(e) {
   e.target.parentNode.classList.toggle("opened", false);
 }
-
+function Langauges({ user }){
+  const { languages } = user;
+  var list = [];
+  var keyy = 30;
+  languages.map((lang) =>{
+    list.push(<li key={keyy}>{lang}</li>)
+    keyy++;
+  })
+  return(
+    <div>
+      <ul>{list}</ul>
+    </div>
+  )
+}
 function Hobbies({ user }) {
   const { hobbies } = user;
   var list = [];
-  var keyy= 15;
+  var keyy = 16;
   hobbies.map((hobbie) => {
     keyy++;
-    
-    return list.push(<li key={keyy} >{hobbie}</li>);
+
+    return list.push(<li key={keyy}>{hobbie}</li>);
   });
   return (
     <>
@@ -66,7 +82,9 @@ function ContactItem({ user }) {
   var list = [];
   var keyy = 30;
   contacts.map((contact) => {
-    if(!contact) {return "";}
+    if (!contact) {
+      return "";
+    }
     keyy++;
     return list.push(
       <li key={keyy}>
@@ -101,7 +119,11 @@ function ProjectsItem() {
   return (
     <>
       <div>
-        <select defaultValue={2} className="project-dropdown-select" onChange={(e) => vala(e)}>
+        <select
+          defaultValue={2}
+          className="project-dropdown-select"
+          onChange={(e) => vala(e)}
+        >
           <option>Movie Player</option>
           <option>Movie Search</option>
           <option>Virtual Room (Unity 3D)</option>
@@ -113,9 +135,9 @@ function ProjectsItem() {
             {viewProject === "Movie Player" ? (
               <MoviePlayer />
             ) : viewProject === "7-Day weather forecast" ? (
-              <WeatherForecastProject/>
+              <WeatherForecastProject />
             ) : viewProject === "Movie Search" ? (
-              <MovieSearchLink/>
+              <MovieSearchLink />
             ) : (
               ""
             )}
@@ -128,13 +150,15 @@ function ProjectsItem() {
 function ExperienceItem({ user }) {
   const { experiences } = user;
   var list = [];
-  var keyy= 14;
+  var keyy = 14;
   experiences.map((experience) => {
     keyy++;
     return list.push(
       <li key={keyy}>
-        <a href={"http://" + experience.link}><h2>{experience.organization}</h2></a>
-        
+        <a href={"http://" + experience.link}>
+          <h2>{experience.organization}</h2>
+        </a>
+
         {experience["job"]}
         <p>{experience.description}</p>
       </li>
@@ -158,6 +182,7 @@ function NameItem({ user }) {
       <section className="unclickable">
         <h1>{`${user["firstname"]} ${user["lastname"]}`}</h1>
         <p>{user["profession"]}</p>
+        <p>{user['nationality']}</p>
       </section>
     </>
   );
@@ -165,12 +190,12 @@ function NameItem({ user }) {
 function SkillItem({ user }) {
   const { skills } = user;
   var list = [];
-  var keyy= 22;
+  var keyy = 22;
   skills.forEach((skill) => {
     keyy++;
     list.push(
       <li key={keyy}>
-        <a href={skill.link}key={keyy}>
+        <a href={skill.link} key={keyy}>
           <img className="skill-icons" src={skill.icon} alt={skill.text}></img>
         </a>
       </li>
@@ -180,7 +205,6 @@ function SkillItem({ user }) {
     <>
       <div className="skillitemist">
         <ul>{list}</ul>
-        
 
         {/* <p>3D modelling (3ds Max)</p> */}
       </div>

@@ -4,6 +4,7 @@
         "lastname": "",
         "profession": "Software Engineer",
         "profileimgurl": "/unsplash.jpg",
+        "nationality": "Ethiopian",
         "skills": [
             {
                 "text" : "HTML",
@@ -101,6 +102,11 @@
             "Table Tennis",
             "Music",
             "Video Editing"
+        ],
+        "languages": [
+            "Amharic",
+            "English",
+            "Chinese"
         ]
     }
 ]
