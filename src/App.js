@@ -8,11 +8,11 @@ import Footer from "./components/Footer.js";
 
 function App() {
   const [user, setUser] = useState(new User());
-  
+ 
   useEffect(() => {
     axios.get(`${process.env.REACT_APP_MY_DATA}.json`).then((response) => {
       const data = response.data;
-
+      
       setUser(data[0]);
     });
   }, []);
@@ -28,7 +28,7 @@ function App() {
         playsInline
       ></video>
       <Header />
-      {user.firstname ? <ItemList user={user} /> : ""}
+      {user.idinfo ? <ItemList user={user} /> : ""}
       <Footer />
     </>
   );

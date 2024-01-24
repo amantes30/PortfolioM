@@ -8,28 +8,28 @@ function Item({ user, type, title }) {
   // eslint-disable-next-line default-case
   switch (type) {
     case "name":
-      item = <NameItem key={8} user={user} />;
+      item = <NameItem key={8} idinfo={user} />;
       break;
     case "skills":
-      item = <SkillItem key={9} user={user} />;
+      item = <SkillItem key={9} skills={user} />;
       break;
     case "experience":
-      item = <ExperienceItem key={10} user={user} />;
+      item = <ExperienceItem key={10} experiences={user} />;
       break;
     case "projects":
       item = <ProjectsItem key={11} />;
       break;
     case "aboutme":
-      item = <AboutMeItem key={12} user={user} />;
+      item = <AboutMeItem key={12} aboutme={user} />;
       break;
     case "contactinfo":
-      item = <ContactItem key={13} user={user} />;
+      item = <ContactItem key={13} contacts={user} />;
       break;
     case "hobbies":
-      item = <Hobbies key={14} user={user} />;
+      item = <Hobbies key={14} hobbies={user} />;
       break;
     case "languages":
-      item = <Langauges key={15} user={user}/>
+      item = <Langauges key={15} languages={user}/>
       break;
   }
   return (
@@ -46,8 +46,8 @@ export default Item;
 function closeItem(e) {
   e.target.parentNode.classList.toggle("opened", false);
 }
-function Langauges({ user }){
-  const { languages } = user;
+function Langauges({ languages }){
+  
   var list = [];
   var keyy = 30;
   languages.map((lang) =>{
@@ -60,8 +60,8 @@ function Langauges({ user }){
     </div>
   )
 }
-function Hobbies({ user }) {
-  const { hobbies } = user;
+function Hobbies({ hobbies }) {
+  
   var list = [];
   var keyy = 16;
   hobbies.map((hobbie) => {
@@ -77,8 +77,8 @@ function Hobbies({ user }) {
     </>
   );
 }
-function ContactItem({ user }) {
-  const { contacts } = user;
+function ContactItem({ contacts }) {
+  
   var list = [];
   var keyy = 30;
   contacts.map((contact) => {
@@ -100,11 +100,11 @@ function ContactItem({ user }) {
     </>
   );
 }
-function AboutMeItem({ user }) {
+function AboutMeItem({ aboutme }) {
   return (
     <>
       <div className="aboutmetext">
-        <p>{user["aboutme"]}</p>
+        <p>{aboutme}</p>
       </div>
     </>
   );
@@ -147,8 +147,7 @@ function ProjectsItem() {
     </>
   );
 }
-function ExperienceItem({ user }) {
-  const { experiences } = user;
+function ExperienceItem({ experiences }) {
   var list = [];
   var keyy = 14;
   experiences.map((experience) => {
@@ -173,22 +172,23 @@ function ExperienceItem({ user }) {
     </>
   );
 }
-function NameItem({ user }) {
+function NameItem({ idinfo }) {
+  var data = idinfo[0];
   return (
     <>
       <section id="profile-pic" className="unclickable">
-        <img src={`${user["profileimgurl"]}`} alt="" />
+        <img src={`${data["profileimgurl"]}`} alt="" />
       </section>
       <section className="unclickable">
-        <h1>{`${user["firstname"]} ${user["lastname"]}`}</h1>
-        <p>{user["profession"]}</p>
-        <p>{user['nationality']}</p>
+        <h1>{`${data["firstname"]} ${data["lastname"]}`}</h1>
+        <p>{data["profession"]}</p>
+        <p>{data['nationality']}</p>
       </section>
     </>
   );
 }
-function SkillItem({ user }) {
-  const { skills } = user;
+function SkillItem({ skills }) {
+  
   var list = [];
   var keyy = 22;
   skills.forEach((skill) => {

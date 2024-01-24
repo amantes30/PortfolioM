@@ -79,8 +79,8 @@ header {
     min-width: 332px;    
     box-shadow: 0px 3px 5px rgb(156, 156, 156);   
     
-    transition: width 1s;
-    transition: height 1s;
+    transition: width 2s ease-in-out;
+    transition: height 2s ease-in-out;
 }
 
 .item:hover {
@@ -105,6 +105,8 @@ header {
     height: 80%;
     max-width: unset;
     max-height: unset;
+    transition: width 150ms ease-in-out;
+    transition: height 150ms ease-in-out;
 }
 .item.opened ul{
     width: 90%;
@@ -116,7 +118,13 @@ header {
     gap: 10px;
     padding: 0;
 }
+.item.opened >div{
+    width: 90%;
+    display: flex;
+    justify-content: center;
+}
 .item:not(.opened) > div{
+
     display: none;
 }
 .item.opened .closeitembtn {
@@ -132,6 +140,8 @@ header {
     width: 60px;
     height: 60px;
     pointer-events: none;
+    transition: width 50ms ease-in-out;
+    transition: height 50ms ease-in-out;
 }
 
 #profile-pic img {

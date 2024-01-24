@@ -1,8 +1,6 @@
 class User {
-  firstname: string;
-  lastname: string;
-  profession: string;
-  profileimgurl: string;
+  idinfo : idinfo[];
+  
   skills: Skill[];
   experiences: Experience[];
   projects: string;
@@ -10,16 +8,20 @@ class User {
   contact: string[];
   hobbies: string[];
   constructor(
+    idinfo:{},
+    aboutme: string,
+    experiences: [],
+    skills: []
+  ) {}
+}
+class idinfo {
+  constructor(
     firstname: string,
     lastname: string,
     profession: string,
-    profileimgurl: string,
-    aboutme: string,
-    experiences: [],
-    skills:[]
+    profileimgurl: string
   ) {}
 }
-
 class Experience {
   constructor(
     public organization: string,
@@ -27,11 +29,7 @@ class Experience {
     public description: string
   ) {}
 }
-class Skill{
-    constructor(
-        public text : string,
-        public icon : string,
-        public type : string
-    ){}
+class Skill {
+  constructor(public text: string, public icon: string, public type: string) {}
 }
 export default User;
