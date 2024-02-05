@@ -196,7 +196,7 @@ function SkillItem({ skills }) {
     list.push(
       <li key={keyy}>
         <a href={skill.link} key={keyy}>
-          <img className="skill-icons" src={skill.icon} alt={skill.text}></img>
+          <img className="skill-icons shadowed" src={skill.icon} alt={skill.text}></img>
         </a>
       </li>
     );
