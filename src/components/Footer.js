@@ -3,6 +3,7 @@ function Footer() {
     <footer>
       <a href="https://github.com/amantes30">
         <svg
+          fill="white"
           height="32"
           aria-hidden="true"
           viewBox="0 0 16 16"

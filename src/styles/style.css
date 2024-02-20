@@ -1,15 +1,15 @@
 body {
     margin: 0;
-    
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    color: black;
+    color: #e6e4f7;
     margin: 0;
     padding: 0;
     display: grid;
     height: 100dvh;
     width: 100dvw;
     font-family: system-ui;
+    background-color: #0a090c;
 
   }
 
@@ -24,7 +24,7 @@ font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
 }
 header {
     text-align: center;
-    background-color: rgb(233, 252, 252);
+    background-color: rgb(15 13 41);
     box-shadow: 0px 5px 10px gray;
     display: flex;
     justify-content: center;
@@ -99,7 +99,7 @@ header {
     box-shadow: 12px 5px 15px rgb(156, 156, 156);
     cursor: pointer;
     transform: translateY(-10px);
-    background: linear-gradient(0.5turn, rgb(233, 232, 232), #ffffff, rgb(255, 255, 255));
+    background: linear-gradient(0.5turn, rgb(54, 54, 54), #3d3c3c, rgb(42, 42, 61));
 }
 .item.opened:hover {
     transform: none;
@@ -112,7 +112,7 @@ header {
 }
 
 .item.opened {
-    background: linear-gradient(0.5turn, rgb(233, 232, 232), #ffffff, rgb(255, 255, 255));
+    background: linear-gradient(0.5turn, rgb(54, 54, 54), #3d3c3c, rgb(42, 42, 61));
     flex-direction: column;
     position: absolute;
     border-radius: 5%;
@@ -319,6 +319,7 @@ header {
     align-self: center;
 }
 .item-label-text{
+    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
     align-self: flex-end;
 }
 .contact-list{
@@ -337,7 +338,7 @@ footer {
     justify-content: center;
     align-items: center;
     gap: 20px;
-    background-color: rgb(233, 252, 252);
+    background-color: rgb(15 13 41);
 }
 .shadowed{
     filter: drop-shadow(0px 1px 4px black);
