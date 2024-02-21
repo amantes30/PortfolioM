@@ -116,6 +116,7 @@ header {
 }
 
 .item.opened {
+    display: flex;    
     background: linear-gradient(0.5turn, rgb(54, 54, 54), #3d3c3c, rgb(42, 42, 61));
     flex-direction: column;
     position: absolute;
@@ -128,6 +129,8 @@ header {
     transition: height 150ms ease-in-out;
     z-index: 1;
     box-shadow: none;
+    
+    overflow-y: scroll;
     
 }
 .item.opened ul{
@@ -159,8 +162,8 @@ header {
 }
 
 .item.opened #profile-pic {
-    width: 300px;
-    height: 300px;
+    width: 200px;
+    height: 200px;
 }
 
 #profile-pic {
