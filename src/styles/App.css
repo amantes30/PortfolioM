@@ -1,2 +1,31 @@
-
+#pop-up-bar{
+    position: absolute;
+    width: 90%;
+    background-color: #c6c5ff;
+    border-radius: 10px;
+    color: black;
+    z-index: 1;
+    top: 10%;
+    max-width: 500px;
+    padding: 0px 5px;
+    animation: pop-up 1s linear forwards, pop-up-exit 3s 3s linear forwards;
+    transform: translateX(-519px);
+}
+@keyframes pop-up {
+    from{
+        transform: translateX(-519px);
+    }
+    to{
+        transform: translateX(0px);
+    }  
+}
+@keyframes pop-up-exit {
+    from{
+        transform: translateX(0px);
+    }
+    to{
+        transform: translateX(-519px);
+       
+    }  
+}
 

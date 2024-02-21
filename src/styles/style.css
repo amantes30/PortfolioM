@@ -1,3 +1,7 @@
+a{
+    text-decoration: underline;
+    color: unset;
+}
 body {
     margin: 0;
     -webkit-font-smoothing: antialiased;
@@ -87,7 +91,7 @@ header {
     margin-top: 5px;
     overflow-y: hidden;
     min-width: 332px;    
-    box-shadow: 0px 3px 5px rgb(156, 156, 156);   
+    box-shadow: 0px 0px 9px rgb(156, 156, 156);   
     transition: 2ms ease-in-out;
     transition: width 2s ease-in-out;
     transition: height 2s ease-in-out;
@@ -148,7 +152,10 @@ header {
     display: none;
 }
 .item.opened .closeitembtn {
+    background-color: #1c0404;
     display: block;
+    color: #fd5c5c;
+    cursor: pointer;
 }
 
 .item.opened #profile-pic {
@@ -168,7 +175,7 @@ header {
     width: 100%;
     height: 100%;
     border-radius: 50px;
-    box-shadow: 0px 5px 10px gray;
+    box-shadow: 0px 0px 0px 5px currentColor;
 }
 
 .unclickable{
@@ -340,9 +347,16 @@ footer {
     gap: 20px;
     background-color: rgb(15 13 41);
 }
+footer>a{
+    
+}
 .shadowed{
     filter: drop-shadow(0px 1px 4px black);
 }
+.hobbies ul, .languages ul{
+    align-items: center;
+}
+
 @media (max-width: 768px) {
     .projects.item.opened > div > ul > li > div{
         

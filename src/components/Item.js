@@ -72,7 +72,7 @@ function Hobbies({ hobbies }) {
   return (
     <>
       <div>
-        <ul>{list}</ul>
+        <ul><h3 style={{display:"contents"}}>{list}</h3></ul>
       </div>
     </>
   );
@@ -180,7 +180,8 @@ function NameItem({ idinfo }) {
         <img src={`${data["profileimgurl"]}`} alt="" />
       </section>
       <section className="unclickable">
-        <h1>{`${data["firstname"]} ${data["lastname"]}`}</h1>
+        <img src="/Amanuel.png" width={"150px"}></img>
+        {/* <h1>{`${data["firstname"]} ${data["lastname"]}`}</h1> */}
         <p>{data["profession"]}</p>
         <p>{data['nationality']}</p>
       </section>

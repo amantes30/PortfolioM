@@ -1,6 +1,7 @@
 import axios from "axios";
 import ItemList from "./components/ItemList.js";
 import "./styles/style.css";
+import "./styles/App.css"
 import { useEffect, useState } from "react";
 import User from "./models/user.ts";
 import Header from "./components/Header.js";
@@ -19,6 +20,10 @@ function App() {
 
   return (
     <>
+    <div id="pop-up-bar">
+      <p>New Message</p>
+      <p>Hiii, by the way, this is just to show off I can do pop-up notification :)</p>
+    </div>
     <div  id="bg-video">
     <img src="/logo1.png"/>
     </div>

@@ -25,6 +25,15 @@ function Footer() {
           data-bm="29"
         />
       </a>
+      <a href="https://twitter.com/omstudiome">
+      <img
+          src="/icons/Twitter.png"
+          height="20"
+          width="20"
+          alt="Twitter Link"
+          className="shadowed"
+        />
+      </a>
     </footer>
   );
 }
