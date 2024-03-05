@@ -2,6 +2,7 @@ import { useState } from "react";
 import { MoviePlayer } from "./MoviePlayer";
 import WeatherForecastProject from "./WeatherForecastProject";
 import MovieSearchLink from "./MovieSearchLink";
+import PhotograptherPortfolio from "./PhotograptherPortfolio";
 function Item({ user, type, title }) {
   var item;
 
@@ -128,19 +129,21 @@ function ProjectsItem() {
           <option>Movie Search</option>
           <option>Virtual Room (Unity 3D)</option>
           <option>7-Day weather forecast</option>
+          <option>Photographer Portfolio</option>
         </select>
         <ul style={{ overflow: "auto" }}>
           <li>
             <h2>{viewProject}</h2>
-            {viewProject === "Movie Player" ? (
+            {
+              viewProject === "Movie Player" ? (
               <MoviePlayer />
             ) : viewProject === "7-Day weather forecast" ? (
               <WeatherForecastProject />
             ) : viewProject === "Movie Search" ? (
               <MovieSearchLink />
-            ) : (
-              ""
-            )}
+            ) : viewProject === "Photographer Portfolio"? (
+              <PhotograptherPortfolio/>
+            ):""}
           </li>
         </ul>
       </div>
