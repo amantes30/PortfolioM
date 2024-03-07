@@ -6,6 +6,7 @@ import PhotograptherPortfolio from "./PhotograptherPortfolio";
 function Item({ user, type, title }) {
   var item;
 
+
   // eslint-disable-next-line default-case
   switch (type) {
     case "name":
@@ -34,19 +35,14 @@ function Item({ user, type, title }) {
       break;
   }
   return (
-    <div className={type + " item"} onClick={opener}>
-      <button className="closeitembtn s-btn" type="button" onClick={closeItem}>
-        X
-      </button>
+    <div className={type + " item hidden"}>
       <h1 className="item-label-text unclickable">{title} </h1>
       {item}
     </div>
   );
 }
 export default Item;
-function closeItem(e) {
-  e.target.parentNode.classList.toggle("opened", false);
-}
+
 function Langauges({ languages }){
   
   var list = [];

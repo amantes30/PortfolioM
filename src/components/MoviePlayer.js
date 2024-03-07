@@ -9,7 +9,7 @@ export function MoviePlayer(){
     return (
       <>
        <form>
-                <input name="movieId"></input>
+                
                 <button onClick={(e)=>{ e.preventDefault(); getMovie(e)}}>Play it!</button>
               </form>
               <div style={{width:"90%"}}>

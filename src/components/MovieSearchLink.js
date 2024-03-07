@@ -7,7 +7,7 @@ function MovieSearchLink(){
     return (
     <>
      
-     <iframe style={frameStyle} src="https://amantes30.github.io/MovieSearch/"></iframe>
+     <h3>Link to Website</h3>
     </>
     )
 }

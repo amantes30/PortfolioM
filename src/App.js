@@ -24,17 +24,9 @@ function App() {
       <p>New Message</p>
       <p>Hiii, by the way, this is just to show off I can do pop-up notification :)</p>
     </div>
-    <div  id="bg-video">
+    <div  id="bg-logo">
     <img src="/logo1.png"/>
     </div>
-      {/* <video
-        src="/logo.mp4"
-        id="bg-video"
-        muted
-        autoPlay
-        loop
-        playsInline
-      ></video> */}
       <Header />
       {user.idinfo ? <ItemList user={user} /> : ""}
       <Footer />
