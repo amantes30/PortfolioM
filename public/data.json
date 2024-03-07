@@ -81,11 +81,11 @@
         "organization": "VSWork Netowkring Technology",
         "link": "www.vswork.com",
         "job": "VR Game Developer Intern (2020 - 2022)",
-        "description": "Using company SDK, VSVRSDK, in order to develop a multiplayer enviroment for customers to play in"
+        "description": "Using company SDK, VSVRSDK, in developing a multiplayer enviroment."
       }
     ],
     "projects": "",
-    "aboutme": "A student in Nanjing University of Aeronautics and Astronautics, seeking opportunities to develop and use my programming skills in the real world.",
+    "aboutme": "A student in Nanjing University of Aeronautics and Astronautics, seeking a challenging role to leverage my skills and contribute to real-world projects.",
     "contacts": [
       {
         "icon": "/icons/telephone.svg",
@@ -97,6 +97,10 @@
       }
     ],
     "hobbies": ["Gaming", "Soccer", "Table Tennis", "Music", "Video Editing"],
-    "languages": ["Amharic", "English", "Chinese"]
+    "languages": ["Amharic", "English", "Chinese"],
+    "Certifications": [
+      "FreeCodeCamp",
+      "Udemy"
+    ]
   }
 ]
