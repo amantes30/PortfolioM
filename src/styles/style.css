@@ -12,7 +12,7 @@ body {
   display: grid;
   height: 100dvh;
   width: 100dvw;
-  font-family: system-ui;
+  font-family: Yeezy;
   background-color: #0a090c;
 }
 
@@ -77,30 +77,24 @@ header {
     align-items: center;
     border-radius: 5%;
     width: 80%;
-    height: 100%;
+    height: fit-content;
     max-width: unset;
     max-height: unset;
     transition: width 150ms ease-in-out;
     transition: height 150ms ease-in-out;
     z-index: 1;
     box-shadow: none;
-    overflow-y: scroll;
+   opacity: 0;
     
     animation: appear linear forwards;
-    animation-timeline: view(95% 1px);
+    animation-timeline: view(99% 5px);
  
 }
 .item.skills{
     opacity: 1;
     animation: unset;
 }
-.item:hover {
-  transition: 150ms ease-in-out;
-  box-shadow: 12px 5px 15px rgb(156, 156, 156);
-  cursor: pointer;
-  transform: translateY(-10px);
-  
-}
+
 .item ul {
     width: 90%;
     display: flex;
@@ -177,17 +171,7 @@ header {
  
 }
 
-.aboutmetext {
-  display: flex;
-  font-size: 1.1em;
-  width: 80%;
-  max-width: 390px;
-  font-style: italic;
-  overflow-y: auto;
-  height: 66%;
-  max-height: 420px;
-  align-items: center;
-}
+
 
 
 
@@ -201,7 +185,8 @@ header {
   align-self: center;
 }
 .item-label-text {
-  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-family: Yeezy;
+  
   
 }
 .contact-list {
@@ -220,17 +205,14 @@ footer {
   justify-content: center;
   align-items: center;
   gap: 20px;
-  background-color: rgb(15 13 41);
+  
 }
 footer > a {
 }
 .shadowed {
   filter: drop-shadow(0px 1px 4px black);
 }
-.hobbies ul,
-.languages ul {
-  align-items: center;
-}
+
 
 @media (max-width: 768px) {
   .projects.item.opened > div > ul > li > div {

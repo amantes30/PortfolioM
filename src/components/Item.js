@@ -24,9 +24,6 @@ function Item({ user, type, title }) {
     case "aboutme":
       item = <AboutMeItem key={12} aboutme={user} />;
       break;
-    case "contactinfo":
-      item = <ContactItem key={13} contacts={user} />;
-      break;
     case "hobbies":
       item = <Hobbies key={14} hobbies={user} />;
       break;
