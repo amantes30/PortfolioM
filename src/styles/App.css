@@ -2,6 +2,10 @@
     font-family: Yeezy;
     src: url('/public/fonts/yeezy_tstar-bold-webfont.ttf');
 }
+@font-face {
+    font-family: Valo;
+    src: url('/public/fonts/LastResort.ttf');
+}
 #pop-up-bar{
     position: absolute;
     width: 90%;

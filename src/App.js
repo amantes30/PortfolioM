@@ -9,7 +9,8 @@ import Footer from "./components/Footer.js";
 
 function App() {
   const [user, setUser] = useState(new User());
- 
+  
+  
   useEffect(() => {
     axios.get(`${process.env.REACT_APP_MY_DATA}.json`).then((response) => {
       const data = response.data;
@@ -24,9 +25,7 @@ function App() {
       <p>New Message</p>
       <p>Hiii, by the way, this is just to show off I can do pop-up notification :)</p>
     </div>
-    <div  id="bg-logo">
-    <img src="/logo1.png"/>
-    </div>
+    
       <Header />
       {user.idinfo ? <ItemList user={user} /> : ""}
       <Footer />

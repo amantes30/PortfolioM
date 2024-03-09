@@ -1,11 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MoviePlayer } from "./MoviePlayer";
 import WeatherForecastProject from "./WeatherForecastProject";
 import MovieSearchLink from "./MovieSearchLink";
 import PhotograptherPortfolio from "./PhotograptherPortfolio";
 function Item({ user, type, title }) {
   var item;
-
 
   // eslint-disable-next-line default-case
   switch (type) {
@@ -28,7 +27,7 @@ function Item({ user, type, title }) {
       item = <Hobbies key={14} hobbies={user} />;
       break;
     case "languages":
-      item = <Langauges key={15} languages={user}/>
+      item = <Langauges key={15} languages={user} />;
       break;
   }
   return (
@@ -40,22 +39,20 @@ function Item({ user, type, title }) {
 }
 export default Item;
 
-function Langauges({ languages }){
-  
+function Langauges({ languages }) {
   var list = [];
   var keyy = 30;
-  languages.map((lang) =>{
-    list.push(<li key={keyy}>{lang}</li>)
+  languages.map((lang) => {
+    list.push(<li key={keyy}>{lang}</li>);
     keyy++;
-  })
-  return(
+  });
+  return (
     <div>
       <ul>{list}</ul>
     </div>
-  )
+  );
 }
 function Hobbies({ hobbies }) {
-  
   var list = [];
   var keyy = 16;
   hobbies.map((hobbie) => {
@@ -66,13 +63,19 @@ function Hobbies({ hobbies }) {
   return (
     <>
       <div>
-        <ul><h3 style={{display:"contents"}}>{list}</h3></ul>
+        <ul>
+          <h3 style={{ display: "contents" }}>
+            <div>
+              <img src="/image/val-logo-small.png"></img>
+            </div>
+            {list}
+          </h3>
+        </ul>
       </div>
     </>
   );
 }
 function ContactItem({ contacts }) {
-  
   var list = [];
   var keyy = 30;
   contacts.map((contact) => {
@@ -98,46 +101,64 @@ function AboutMeItem({ aboutme }) {
   return (
     <>
       <div className="aboutmetext">
-        <p>{aboutme}</p>
+        <h1>{aboutme}</h1>
       </div>
     </>
   );
 }
 function ProjectsItem() {
-  const [viewProject, setView] = useState("Video Player");
-
-  function vala(e) {
-    console.dir(e.target.value);
-    setView(e.target.value);
+  const [viewProject, setView] = useState(4);
+  const [myitem, setmyitem] = useState("");  
+  useEffect(()=>{
+    SelectItem(viewProject);
+  }, [viewProject])
+  
+  function SelectItem(num){
+    console.log(num)
+    switch (num) {
+      case 0:
+        setmyitem(<MovieSearchLink />)        
+        break;
+      case 1:
+        setmyitem(<MoviePlayer />)  
+        break;
+      case 2:
+        setmyitem(<WeatherForecastProject />)     
+        break;
+      case 3:
+        setmyitem(<WeatherForecastProject />)        
+        break;
+      case 4:
+        setmyitem(<PhotograptherPortfolio />)                
+        break;
+      default:
+        setmyitem(<PhotograptherPortfolio />)        
+        break;
+    }
+    setView(parseInt(num))
+   
+   
   }
+  
+ 
+
   return (
     <>
       <div>
         <select
-          defaultValue={2}
+          title="project-select"
+          defaultValue={viewProject}
           className="project-dropdown-select"
-          onChange={(e) => vala(e)}
+          onChange={(e) => setView(parseInt(e.target.value))}
         >
-          <option>Movie Player</option>
-          <option>Movie Search</option>
-          <option>Virtual Room (Unity 3D)</option>
-          <option>7-Day weather forecast</option>
-          <option>Photographer Portfolio</option>
+          <option value={0}>Movie Player</option>
+          <option value={1}>Movie Search</option>
+          <option value={2}>Virtual Room (Unity 3D)</option>
+          <option value={3}>7-Day weather forecast</option>
+          <option value={4}>Photographer Portfolio</option>
         </select>
         <ul style={{ overflow: "auto" }}>
-          <li>
-            <h2>{viewProject}</h2>
-            {
-              viewProject === "Movie Player" ? (
-              <MoviePlayer />
-            ) : viewProject === "7-Day weather forecast" ? (
-              <WeatherForecastProject />
-            ) : viewProject === "Movie Search" ? (
-              <MovieSearchLink />
-            ) : viewProject === "Photographer Portfolio"? (
-              <PhotograptherPortfolio/>
-            ):""}
-          </li>
+          <li>{myitem}</li>
         </ul>
       </div>
     </>
@@ -179,13 +200,12 @@ function NameItem({ idinfo }) {
         <img src="/Amanuel.png" width={"150px"}></img>
         {/* <h1>{`${data["firstname"]} ${data["lastname"]}`}</h1> */}
         <p>{data["profession"]}</p>
-        <p>{data['nationality']}</p>
+        <p>{data["nationality"]}</p>
       </section>
     </>
   );
 }
 function SkillItem({ skills }) {
-  
   var list = [];
   var keyy = 22;
   skills.forEach((skill) => {
@@ -193,7 +213,11 @@ function SkillItem({ skills }) {
     list.push(
       <li key={keyy}>
         <a href={skill.link} key={keyy}>
-          <img className="skill-icons shadowed" src={skill.icon} alt={skill.text}></img>
+          <img
+            className="skill-icons shadowed"
+            src={skill.icon}
+            alt={skill.text}
+          ></img>
         </a>
       </li>
     );

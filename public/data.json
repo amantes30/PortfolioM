@@ -5,7 +5,6 @@
         "firstname": "Amanuel",
         "lastname": "",
         "profession": "Software Engineer",
-        "profileimgurl": "/unsplash.jpg",
         "nationality": "Ethiopian"
       }],
     "skills": [
@@ -96,7 +95,7 @@
         "value": "amantes30@omstudio.me"
       }
     ],
-    "hobbies": ["Gaming", "Soccer", "Table Tennis", "Music", "Video Editing"],
+    "hobbies": ["Soccer", "Table Tennis", "Music", "Video Editing"],
     "languages": ["Amharic", "English", "Chinese"],
     "Certifications": [
       "FreeCodeCamp",

@@ -8,13 +8,13 @@ function ItemList({ user }) {
   return (
     <>
       <div className="wrapper">
-      <Item key={4} user={user.aboutme} type={"aboutme"} title={"About me"} />
+        <Item key={4} user={user.aboutme} type={"aboutme"} title={""} />
         <Item key={1} user={user.skills} type={"skills"} title={"Skills"} />
         <Item
           key={2}
           user={user.experiences}
           type={"experience"}
-          title={"Experience"}
+          title={"Work Experience"}
         />
         <Item
           key={3}

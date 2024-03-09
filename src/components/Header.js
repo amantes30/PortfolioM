@@ -2,7 +2,7 @@ function Header() {
   return (
     <header>
       <div className="logo-img">
-        <img src="logo.png" alt="" />
+        <img src="/image/logo.png" alt="" />
       </div>
     </header>
   );
