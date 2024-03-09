@@ -1,10 +1,6 @@
 import Item from "./Item";
 
 function ItemList({ user }) {
-  function opener(e) {
-    e.target.classList.toggle("opened", true);
-  }
-
   return (
     <>
       <div className="wrapper">
@@ -22,8 +18,7 @@ function ItemList({ user }) {
           type={"projects"}
           title={"Projects"}
         />
-       
-      
+
         <Item key={7} user={user.hobbies} type={"hobbies"} title={"Hobbies"} />
         <Item
           key={8}
@@ -32,13 +27,8 @@ function ItemList({ user }) {
           title={"Languages"}
         />
       </div>
-     
     </>
   );
 }
 export default ItemList;
 
-function openFrom(e) {
-  const form = document.querySelector("#addcontentform");
-  alert("Only admin can add contents to this site");
-}

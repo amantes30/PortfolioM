@@ -93,7 +93,7 @@ header {
  
 }
 .item.aboutme{
-  height: 100dvh;
+  height: 79dvh;
 }
 
 .item ul {
@@ -207,9 +207,14 @@ footer {
   justify-content: center;
   align-items: center;
   gap: 20px;
+  height: fit-content;
   
 }
 footer > a {
+  height: 100%;
+}
+footer > a > img{
+  height: 90%;
 }
 .shadowed {
   filter: drop-shadow(0px 1px 4px black);

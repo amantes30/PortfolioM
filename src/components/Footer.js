@@ -4,7 +4,7 @@ function Footer() {
       <a href="https://github.com/amantes30">
         <svg
           fill="white"
-          height="32"
+          
           aria-hidden="true"
           viewBox="0 0 16 16"
           version="1.1"
@@ -17,8 +17,7 @@ function Footer() {
       </a>
       <a href="https://www.youtube.com/@legionn40">
         <img
-          src="https://ts4.cn.mm.bing.net/th?id=ODLS.5c8f1d09-db58-4a40-b9b2-72e5280f5f31&amp;w=32&amp;h=32&amp;qlt=90&amp;pcl=fffffa&amp;o=6&amp;pid=1.2"
-          height="32"
+          src="/icons/youtube.png"          
           width="32"
           alt="Global web icon"
           className="rms_img shadowed"
@@ -28,8 +27,17 @@ function Footer() {
       <a href="https://twitter.com/omstudiome">
       <img
           src="/icons/Twitter.png"
-          height="20"
+          
           width="20"
+          alt="Twitter Link"
+          className="shadowed"
+        />
+      </a>
+      <a href="">
+      <img
+          src="/icons/wechat.png"
+          
+          width="35"
           alt="Twitter Link"
           className="shadowed"
         />

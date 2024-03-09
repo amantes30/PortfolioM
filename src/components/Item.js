@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { v4 as uuidv4 } from "uuid";
 import { MoviePlayer } from "./MoviePlayer";
 import WeatherForecastProject from "./WeatherForecastProject";
 import MovieSearchLink from "./MovieSearchLink";
@@ -9,25 +10,25 @@ function Item({ user, type, title }) {
   // eslint-disable-next-line default-case
   switch (type) {
     case "name":
-      item = <NameItem key={8} idinfo={user} />;
+      item = <NameItem key={uuidv4()} idinfo={user} />;
       break;
     case "skills":
-      item = <SkillItem key={9} skills={user} />;
+      item = <SkillItem key={uuidv4()} skills={user} />;
       break;
     case "experience":
-      item = <ExperienceItem key={10} experiences={user} />;
+      item = <ExperienceItem key={uuidv4()} experiences={user} />;
       break;
     case "projects":
-      item = <ProjectsItem key={11} />;
+      item = <ProjectsItem key={uuidv4()} />;
       break;
     case "aboutme":
-      item = <AboutMeItem key={12} aboutme={user} />;
+      item = <AboutMeItem key={uuidv4()} aboutme={user} />;
       break;
     case "hobbies":
-      item = <Hobbies key={14} hobbies={user} />;
+      item = <Hobbies key={uuidv4()} hobbies={user} />;
       break;
     case "languages":
-      item = <Langauges key={15} languages={user} />;
+      item = <Langauges key={uuidv4()} languages={user} />;
       break;
   }
   return (
@@ -41,10 +42,10 @@ export default Item;
 
 function Langauges({ languages }) {
   var list = [];
-  var keyy = 30;
+ 
   languages.map((lang) => {
-    list.push(<li key={keyy}>{lang}</li>);
-    keyy++;
+    list.push(<li key={uuidv4()}>{lang}</li>);
+    
   });
   return (
     <div>
@@ -52,51 +53,29 @@ function Langauges({ languages }) {
     </div>
   );
 }
-function Hobbies({ hobbies }) {
-  var list = [];
-  var keyy = 16;
-  hobbies.map((hobbie) => {
-    keyy++;
-
-    return list.push(<li key={keyy}>{hobbie}</li>);
-  });
-  return (
-    <>
-      <div>
-        <ul>
-          <h3 style={{ display: "contents" }}>
-            <div>
-              <img src="/image/val-logo-small.png"></img>
-            </div>
-            {list}
-          </h3>
-        </ul>
-      </div>
-    </>
-  );
-}
-function ContactItem({ contacts }) {
-  var list = [];
-  var keyy = 30;
-  contacts.map((contact) => {
-    if (!contact) {
-      return "";
-    }
-    keyy++;
-    return list.push(
-      <li key={keyy}>
-        <img alt="" className="icon" src={contact.icon} /> {contact.value}
+function Hobbies() {
+  
+  const hobbiesList = ["/image/val-logo-small.png", "/icons/3dsmax.png", 
+  "/image/blender.png", "/icons/twitch.png"
+];
+  const list = hobbiesList.map((iconUrl) => {
+    
+    let altName = iconUrl.split('/')[2].split('.')[0];
+    return (
+      <li style={{ height: "60px"}} key={uuidv4()}>
+        <img alt={altName} style={{width:"100%", height: "100%"}} src={iconUrl}></img>
       </li>
     );
   });
   return (
     <>
       <div>
-        <ul className="contact-list">{list}</ul>
+        <ul>{list}</ul>
       </div>
     </>
   );
 }
+
 function AboutMeItem({ aboutme }) {
   return (
     <>
@@ -108,39 +87,35 @@ function AboutMeItem({ aboutme }) {
 }
 function ProjectsItem() {
   const [viewProject, setView] = useState(4);
-  const [myitem, setmyitem] = useState("");  
-  useEffect(()=>{
+  const [myitem, setmyitem] = useState("");
+  useEffect(() => {
     SelectItem(viewProject);
-  }, [viewProject])
-  
-  function SelectItem(num){
-    console.log(num)
+  }, [viewProject]);
+
+  function SelectItem(num) {
+    console.log(num);
     switch (num) {
       case 0:
-        setmyitem(<MovieSearchLink />)        
+        setmyitem(<MovieSearchLink />);
         break;
       case 1:
-        setmyitem(<MoviePlayer />)  
+        setmyitem(<MoviePlayer />);
         break;
       case 2:
-        setmyitem(<WeatherForecastProject />)     
+        setmyitem(<WeatherForecastProject />);
         break;
       case 3:
-        setmyitem(<WeatherForecastProject />)        
+        setmyitem(<WeatherForecastProject />);
         break;
       case 4:
-        setmyitem(<PhotograptherPortfolio />)                
+        setmyitem(<PhotograptherPortfolio />);
         break;
       default:
-        setmyitem(<PhotograptherPortfolio />)        
+        setmyitem(<PhotograptherPortfolio />);
         break;
     }
-    setView(parseInt(num))
-   
-   
+    setView(parseInt(num));
   }
-  
- 
 
   return (
     <>
@@ -166,11 +141,11 @@ function ProjectsItem() {
 }
 function ExperienceItem({ experiences }) {
   var list = [];
-  var keyy = 14;
+  
   experiences.map((experience) => {
-    keyy++;
+    
     return list.push(
-      <li key={keyy}>
+      <li key={uuidv4()}>
         <a href={"http://" + experience.link}>
           <h2>{experience.organization}</h2>
         </a>
@@ -207,12 +182,12 @@ function NameItem({ idinfo }) {
 }
 function SkillItem({ skills }) {
   var list = [];
-  var keyy = 22;
+  
   skills.forEach((skill) => {
-    keyy++;
+    
     list.push(
-      <li key={keyy}>
-        <a href={skill.link} key={keyy}>
+      <li key={uuidv4()}>
+        <a href={skill.link} key={uuidv4()}>
           <img
             className="skill-icons shadowed"
             src={skill.icon}
@@ -231,7 +206,4 @@ function SkillItem({ skills }) {
       </div>
     </>
   );
-}
-function opener(e) {
-  e.target.classList.toggle("opened", true);
 }
