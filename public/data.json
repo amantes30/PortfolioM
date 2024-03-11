@@ -10,67 +10,67 @@
     "skills": [
       {
         "text": "HTML",
-        "icon": "/icons/html.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/html.svg",
         "type": "frontend",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "CSS",
-        "icon": "/icons/css.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/css.svg",
         "type": "frontend",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "EJS",
-        "icon": "/icons/html.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/html.svg",
         "type": "frontend",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "Python",
-        "icon": "/icons/python.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/python.svg",
         "type": "frontend",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "Javascript",
-        "icon": "/icons/javascript.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/javascript.svg",
         "type": "frontend",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "NodeJS",
-        "icon": "/icons/nodejs.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/nodejs.svg",
         "type": "frontend",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "React",
-        "icon": "/icons/logo192.png",
+        "icon": "https://amantes30.github.io/icons/PNG/logo192.png",
         "type": "frontend",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "SQL",
-        "icon": "/icons/sql.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/sql.svg",
         "type": "db",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "MongoDB",
-        "icon": "/icons/mongo.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/mongo.svg",
         "type": "db",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "Unity",
-        "icon": "/icons/unity.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/unity.svg",
         "type": "game",
         "link": "https://github.com/amantes30?tab=repositories&q=&type=&language=c%23&sort="
       },
       {
         "text": "3dsMax",
-        "icon": "/icons/3dsmax.png",
+        "icon": "https://amantes30.github.io/icons/PNG/3dsmax.png",
         "type": "design",
         "link": "https://github.com/amantes30?tab=repositories"
       }

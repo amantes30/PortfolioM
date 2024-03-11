@@ -17,7 +17,7 @@ function Footer() {
       </a>
       <a href="https://www.youtube.com/@legionn40">
         <img
-          src="/icons/youtube.png"          
+          src="https://amantes30.github.io/icons/PNG/youtube.png"          
           width="32"
           alt="Global web icon"
           className="rms_img shadowed"
@@ -26,7 +26,7 @@ function Footer() {
       </a>
       <a href="https://twitter.com/omstudiome">
       <img
-          src="/icons/Twitter.png"
+          src="https://amantes30.github.io/icons/PNG/twitter.png"
           
           width="20"
           alt="Twitter Link"
@@ -35,7 +35,7 @@ function Footer() {
       </a>
       <a href="">
       <img
-          src="/icons/wechat.png"
+          src="https://amantes30.github.io/icons/PNG/wechat.png"
           
           width="35"
           alt="Twitter Link"

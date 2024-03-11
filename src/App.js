@@ -21,10 +21,10 @@ function App() {
 
   return (
     <>
-    <div id="pop-up-bar">
+    {/* <div id="pop-up-bar">
       <p>New Message</p>
       <p>Hiii, by the way, this is just to show off I can do pop-up notification :)</p>
-    </div>
+    </div> */}
     
       <Header />
       {user.idinfo ? <ItemList user={user} /> : ""}

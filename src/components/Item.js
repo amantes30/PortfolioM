@@ -9,9 +9,6 @@ function Item({ user, type, title }) {
 
   // eslint-disable-next-line default-case
   switch (type) {
-    case "name":
-      item = <NameItem key={uuidv4()} idinfo={user} />;
-      break;
     case "skills":
       item = <SkillItem key={uuidv4()} skills={user} />;
       break;
@@ -32,8 +29,10 @@ function Item({ user, type, title }) {
       break;
   }
   return (
-    <div className={type + " item hidden"}>
-      <h1 className="item-label-text unclickable">{title} </h1>
+    <div className={type + " item"}>
+      <section>
+        <h1 className="item-label-text">{title} </h1>
+      </section>
       {item}
     </div>
   );
@@ -42,46 +41,50 @@ export default Item;
 
 function Langauges({ languages }) {
   var list = [];
- 
+
   languages.map((lang) => {
     list.push(<li key={uuidv4()}>{lang}</li>);
-    
   });
   return (
-    <div>
-      <ul>{list}</ul>
+    <div className="item-content">
+      <div>
+        <ul>{list}</ul>
+      </div>
     </div>
   );
 }
 function Hobbies() {
-  
-  const hobbiesList = ["/image/val-logo-small.png", "/icons/3dsmax.png", 
-  "/image/blender.png", "/icons/twitch.png"
-];
+  const hobbiesList = [
+    "https://amantes30.github.io/icons/PNG/val-logo-small.png",
+    "https://amantes30.github.io/icons/PNG/3dsmax.png",
+    "https://amantes30.github.io/icons/PNG/blender.png",
+    "https://amantes30.github.io/icons/PNG/twitch.png",
+  ];
   const list = hobbiesList.map((iconUrl) => {
-    
-    let altName = iconUrl.split('/')[2].split('.')[0];
+    let altName = iconUrl.split("/")[2].split(".")[0];
     return (
-      <li style={{ height: "60px"}} key={uuidv4()}>
-        <img alt={altName} style={{width:"100%", height: "100%"}} src={iconUrl}></img>
+      <li key={uuidv4()}>
+        <a href="" key={uuidv4()}>
+          <img
+            className="skill-icons shadowed"
+            alt={altName}
+            src={iconUrl}
+          ></img>
+        </a>
       </li>
     );
   });
   return (
-    <>
-      <div>
-        <ul>{list}</ul>
-      </div>
-    </>
+    <div className="item-content">
+      <ul className="hobbieslist">{list}</ul>
+    </div>
   );
 }
 
 function AboutMeItem({ aboutme }) {
   return (
     <>
-      <div className="aboutmetext">
-        <h1>{aboutme}</h1>
-      </div>
+      <h1>{aboutme}</h1>
     </>
   );
 }
@@ -118,32 +121,29 @@ function ProjectsItem() {
   }
 
   return (
-    <>
-      <div>
-        <select
-          title="project-select"
-          defaultValue={viewProject}
-          className="project-dropdown-select"
-          onChange={(e) => setView(parseInt(e.target.value))}
-        >
-          <option value={0}>Movie Player</option>
-          <option value={1}>Movie Search</option>
-          <option value={2}>Virtual Room (Unity 3D)</option>
-          <option value={3}>7-Day weather forecast</option>
-          <option value={4}>Photographer Portfolio</option>
-        </select>
-        <ul style={{ overflow: "auto" }}>
-          <li>{myitem}</li>
-        </ul>
-      </div>
-    </>
+    <div className="item-content">
+      <select
+        title="project-select"
+        defaultValue={viewProject}
+        className="project-dropdown-select"
+        onChange={(e) => setView(parseInt(e.target.value))}
+      >
+        <option value={0}>Movie Player</option>
+        <option value={1}>Movie Search</option>
+        <option value={2}>Virtual Room (Unity 3D)</option>
+        <option value={3}>7-Day weather forecast</option>
+        <option value={4}>Photographer Portfolio</option>
+      </select>
+      <ul style={{ overflow: "auto" }}>
+        <li>{myitem}</li>
+      </ul>
+    </div>
   );
 }
 function ExperienceItem({ experiences }) {
   var list = [];
-  
+
   experiences.map((experience) => {
-    
     return list.push(
       <li key={uuidv4()}>
         <a href={"http://" + experience.link}>
@@ -157,50 +157,78 @@ function ExperienceItem({ experiences }) {
   });
 
   return (
-    <>
+    <div className="item-content">
       <div className="experiencelist">
         <ul>{list}</ul>
       </div>
-    </>
+    </div>
   );
 }
-function NameItem({ idinfo }) {
-  var data = idinfo[0];
-  return (
-    <>
-      <section id="profile-pic" className="unclickable">
-        <img src={`${data["profileimgurl"]}`} alt="" />
-      </section>
-      <section className="unclickable">
-        <img src="/Amanuel.png" width={"150px"}></img>
-        {/* <h1>{`${data["firstname"]} ${data["lastname"]}`}</h1> */}
-        <p>{data["profession"]}</p>
-        <p>{data["nationality"]}</p>
-      </section>
-    </>
-  );
-}
+
 function SkillItem({ skills }) {
   var list = [];
-  
+  var list2 = [];
+  var list3 = [];
   skills.forEach((skill) => {
-    
-    list.push(
-      <li key={uuidv4()}>
-        <a href={skill.link} key={uuidv4()}>
-          <img
-            className="skill-icons shadowed"
-            src={skill.icon}
-            alt={skill.text}
-          ></img>
-        </a>
-      </li>
-    );
+    switch (skill.type) {
+      case "frontend":
+        list.push(
+          <li key={uuidv4()}>
+          <a href={skill.link} key={uuidv4()}>
+            <img
+              className="skill-icons shadowed"
+              src={skill.icon}
+              alt={skill.text}
+            ></img>
+          </a>
+        </li>
+        )
+        break;
+      case "db":
+        list2.push(
+          <li key={uuidv4()}>
+          <a href={skill.link} key={uuidv4()}>
+            <img
+              className="skill-icons shadowed"
+              src={skill.icon}
+              alt={skill.text}
+            ></img>
+          </a>
+        </li>)
+        break;
+      case "game":
+        list3.push(
+          <li key={uuidv4()}>
+          <a href={skill.link} key={uuidv4()}>
+            <img
+              className="skill-icons shadowed"
+              src={skill.icon}
+              alt={skill.text}
+            ></img>
+          </a>
+        </li>)
+        break;
+        default: break;
+    }
+ 
   });
   return (
     <>
-      <div className="skillitemist">
-        <ul>{list}</ul>
+      <div className="item-content">
+        <section className="skill-section">
+          <h2>Web Development</h2>
+          <ul className="skillitemist">{list}</ul>
+        </section>
+
+        <section className="skill-section">
+          <h2>DBMS</h2>
+          <ul className="skillitemist">{list2}</ul>
+        </section>
+      
+        <section className="skill-section">
+          <h2>Game Dev</h2>
+          <ul className="skillitemist">{list3}</ul>
+        </section>
 
         {/* <p>3D modelling (3ds Max)</p> */}
       </div>

@@ -2,10 +2,7 @@
     font-family: Yeezy;
     src: url('/public/fonts/yeezy_tstar-bold-webfont.ttf');
 }
-@font-face {
-    font-family: Valo;
-    src: url('/public/fonts/LastResort.ttf');
-}
+
 #pop-up-bar{
     position: absolute;
     width: 90%;
@@ -19,6 +16,37 @@
     animation: pop-up 1s linear forwards, pop-up-exit 3s 3s linear forwards;
     transform: translateX(-519px);
 }
+.unclickable {
+    pointer-events: none;
+  }
+  
+  .p-btn {
+    align-self: center;
+    font-size: large;
+    border: none;
+    border-radius: 15px;
+    padding: 1rem;
+    transition: 150ms ease-in-out;
+  }
+  
+  .p-btn:hover {
+    box-shadow: 12px 3px 5px green;
+    color: green;
+  }
+  
+  .s-btn {
+    align-self: center;
+    font-size: large;
+    border: none;
+    border-radius: 15px;
+    padding: 1rem;
+    transition: 150ms ease-in-out;
+  }
+  
+  .s-btn:hover {
+    box-shadow: 12px 3px 5px red;
+    color: red;
+  }
 @keyframes pop-up {
     from{
         transform: translateX(-519px);

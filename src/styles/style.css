@@ -69,133 +69,120 @@ header {
   justify-self:flex-end;
   overflow: hidden;
   overflow-y: scroll;
+  scroll-snap-type: y mandatory;
   
 }
 
 .item {
     display: flex;  
-    flex-direction: column;    
-    justify-content: flex-start;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
     border-radius: 5%;
     width: 80%;
-    height: fit-content;
+    height: 80dvh;
     max-width: unset;
     max-height: unset;
-    transition: width 150ms ease-in-out;
-    transition: height 150ms ease-in-out;
+    
     z-index: 1;
     box-shadow: none;
-   opacity: 0;
-    
+    opacity: 0;
+    -webkit-animation: appear linear forwards;
     animation: appear linear forwards;
+    
     animation-timeline: view(99% 5px);
+    scroll-snap-align: center;
+    
  
 }
-.item.aboutme{
-  height: 79dvh;
-}
 
-.item ul {
-    width: 90%;
+.item .item-label-text {
+  font-family: Yeezy;
+  align-self: center;
+  pointer-events: none;
+  font-size: 2.5em;
+}
+.item-content{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  flex-wrap: wrap;
+  overflow: hidden;
+  text-align: center;
+  overflow-y: auto;
+}
+.skill-section{
+  width: 100%;
     display: flex;
     justify-content: center;
-    height: 90%;
-    list-style: none;
-    gap: 10px;
-    padding: 0;
-    flex-wrap: wrap;
-    
+    flex-direction: column;
     align-items: center;
 }
 
-.item > div {
-  width: 90%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  
-}
+.skillitemist, .hobbieslist {
 
-.unclickable {
-  pointer-events: none;
-}
-
-.p-btn {
-  align-self: center;
-  font-size: large;
-  border: none;
-  border-radius: 15px;
-  padding: 1rem;
-  transition: 150ms ease-in-out;
-}
-
-.p-btn:hover {
-  box-shadow: 12px 3px 5px green;
-  color: green;
-}
-
-.s-btn {
-  align-self: center;
-  font-size: large;
-  border: none;
-  border-radius: 15px;
-  padding: 1rem;
-  transition: 150ms ease-in-out;
-}
-
-.s-btn:hover {
-  box-shadow: 12px 3px 5px red;
-  color: red;
-}
-
-.skill-icons {
-  transition: 150mx ease-in-out;
-}
-.skill-icons {
-  width: 40px;
-  height: 40px;
-}
-.skillitemist ul {
-
-     /* display: flex; */
-     width: 100%;
+     display: flex; 
+     width: 90%;
+     min-width: 400px;
      /* flex-wrap: wrap; */
      flex-direction: row;
-     height: 20%;
-     gap: 11px;
+     height: 70px;
+     gap: 10px;
      flex-wrap: nowrap;
      align-items: center;
-     justify-content: center;
-     overflow: auto;
+     justify-content: flex-start;
+     overflow: hidden;
+     overflow-x: auto;
+     list-style: none;
+     max-height: 300px;
+     padding: 15px 0;
+     margin: 0;
 }
-
+.skillitemist li, .hobbieslist li{
+  width: 30%;
+  height: 100%;
+  min-width: 40px;
+  max-width: 40px;
+  display: flex;
+  
+  
+}
+.skillitemist li a, .hobbieslist li a{
+  width: 100%;
+  height: 100%;
+  display: block;
+  
+}
+.skill-icons{
+  width: 100%;
+  max-height: 100%;
+  transition: 150ms ease-in-out;
+  object-fit: contain;
+  display: flex;
+}
 
 
 
 
 .project-dropdown-select {
-  padding: 5px;
+  padding: 15px;
   border-radius: 5px;
   
   text-align: center;
   background-color: transparent;
   color: white;
   font-size: 1.25em;
+  width: 100%;
 }
 .project-dropdown-select option{
+  
   background-color: black;
   color: white;
 }
-.item .item-label-text {
-  align-self: center;
-}
-.item-label-text {
-  font-family: Yeezy;
-  
-  
-}
+
+
 
 .icon {
   width: 20px;
@@ -208,6 +195,8 @@ footer {
   align-items: center;
   gap: 20px;
   height: fit-content;
+  position: absolute;
+  bottom: 0;
   
 }
 footer > a {
@@ -265,11 +254,14 @@ footer > a > img{
 @keyframes appear {
   from {
     transform: translateX(320px);
+    -webkit-transform: translateX(320px);
     scale: 0.7;
     opacity: 0;
+   
   }
   to {
     transform: translateX(0);
+    -webkit-transform: translateX(0);
     opacity: 1;
     scale: 1;
   }
