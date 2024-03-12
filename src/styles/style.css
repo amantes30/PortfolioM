@@ -3,19 +3,17 @@ a {
   color: unset;
 }
 body {
-  margin: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color: #e6e4f7;
   margin: 0;
-  padding: 0;
-  display: grid;
-  height: 100dvh;
-  width: 100dvw;
+  padding: 0;  
   font-family: Yeezy;
   background-color: #0a090c;
 }
-
+li{
+  list-style: none;
+}
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;
@@ -23,7 +21,10 @@ code {
 #root {
   width: 100dvw;
   height: 100dvh;
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
 }
 #bg-logo {
   position: absolute;
@@ -45,32 +46,28 @@ header {
   box-shadow: 0px 1px 10px gray;
   display: flex;
   justify-content: center;
-  max-height: 68px;
+  align-items: center; 
   z-index: 1;
+  padding: 0;
+  margin: 0;
+  position: relative;  
 }
 
 .logo-img {
-  height: 100%;
-  max-width: 170px;
-  display: flex;
+  max-width: 170px;  
 }
 .logo-img img {
+  object-fit: contain;
   width: 100%;
 }
 /* main content*/
 .wrapper {
-  width: 50dvw;
-  height: 80dvh;
+  width: 50dvw;  
   display: block;
-  flex-direction: column;
-  justify-content: center;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-self:flex-end;
   overflow: hidden;
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
-  
+  align-self: flex-end;  
 }
 
 .item {
@@ -81,19 +78,13 @@ header {
     border-radius: 5%;
     width: 80%;
     height: 80dvh;
-    max-width: unset;
-    max-height: unset;
-    
     z-index: 1;
     box-shadow: none;
     opacity: 0;
     -webkit-animation: appear linear forwards;
-    animation: appear linear forwards;
-    
+    animation: appear linear forwards;    
     animation-timeline: view(99% 5px);
     scroll-snap-align: center;
-    
- 
 }
 
 .item .item-label-text {
@@ -122,11 +113,9 @@ header {
 }
 
 .skillitemist, .hobbieslist {
-
      display: flex; 
      width: 90%;
      min-width: 400px;
-     /* flex-wrap: wrap; */
      flex-direction: row;
      height: 70px;
      gap: 10px;
@@ -144,90 +133,61 @@ header {
   width: 30%;
   height: 100%;
   min-width: 40px;
-  max-width: 40px;
-  display: flex;
-  
-  
+  max-width: 40px;  
 }
 .skillitemist li a, .hobbieslist li a{
-  width: 100%;
-  height: 100%;
-  display: block;
-  
+  width: 100%; 
+  display: block;  
 }
 .skill-icons{
-  width: 100%;
-  max-height: 100%;
-  transition: 150ms ease-in-out;
-  object-fit: contain;
-  display: flex;
+  width: 100%;  
+  object-fit: contain;  
 }
 
 
 
 
 .project-dropdown-select {
+  font-family: Yeezy;
   padding: 15px;
-  border-radius: 5px;
-  
+  border-radius: 5px;  
   text-align: center;
   background-color: transparent;
   color: white;
   font-size: 1.25em;
-  width: 100%;
+  width: 90%;
 }
 .project-dropdown-select option{
-  
+  font-family: Yeezy;
   background-color: black;
   color: white;
 }
 
 
 
-.icon {
-  width: 20px;
-  height: 20px;
-}
+
 footer {
   width: 100dvw;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 20px;
-  height: fit-content;
-  position: absolute;
-  bottom: 0;
-  
+  position: relative;  
 }
-footer > a {
-  height: 100%;
-}
-footer > a > img{
-  height: 90%;
+footer > a > img{ 
+  object-fit: contain;
 }
 .shadowed {
   filter: drop-shadow(0px 1px 4px black);
 }
-
-
 @media (max-width: 768px) {
-  .projects.item.opened > div > ul > li > div {
-    height: unset;
-  }
+
   .wrapper{
     width: 90dvw;
+    align-self: center;
   }
   .item {
-    width: 100%;
-    max-width: unset;
-    min-width: unset;
-    height: fit-content;
-
-    height: fit-content;
-    border-radius: 10px;
-  }
-  .item.opened {
-    flex-direction: column;
+    width: 100%;   
   }
   .item-label-text {
     font-size: x-large;
@@ -242,15 +202,7 @@ footer > a > img{
   }
 }
 /* ANIMATIONS */
-@keyframes rotate {
-  from {
 
-    transform: rotateZ(0deg);
-  }
-  to {
-    transform: rotateZ(360deg);
-  }
-}
 @keyframes appear {
   from {
     transform: translateX(320px);
@@ -266,14 +218,7 @@ footer > a > img{
     scale: 1;
   }
 }
-@keyframes disappear {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
+
 /* CUSTOM SCROLLBAL */
 ::-webkit-scrollbar {
   width: 5px;
