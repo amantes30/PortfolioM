@@ -115,7 +115,7 @@ header {
 .skillitemist, .hobbieslist {
      display: flex; 
      width: 90%;
-     min-width: 400px;
+     
      flex-direction: row;
      height: 70px;
      gap: 10px;

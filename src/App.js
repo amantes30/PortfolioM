@@ -13,10 +13,10 @@ function App() {
 
   const getData = async () => {
     axios
-      .get("https://omstudioapi.onrender.com/whoami")
+      .get("https://omstudioapi.onrender.com/amantes30/info")
       .then((res) => {
-        console.log(res.data);
-        const data = res.data;
+        console.log(res.data[0]);
+        const data = res.data[0];
         setUser(data);
       })
       .catch((err) => {
