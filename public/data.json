@@ -1,0 +1,106 @@
+[
+  {
+    "idinfo": 
+      [{
+        "firstname": "Amanuel",
+        "lastname": "",
+        "profession": "Software Engineer",
+        "profileimgurl": "/unsplash.jpg",
+        "nationality": "Ethiopian"
+      }],
+    "skills": [
+      {
+        "text": "HTML",
+        "icon": "/icons/html.svg",
+        "type": "frontend",
+        "link": "https://github.com/amantes30?tab=repositories"
+      },
+      {
+        "text": "CSS",
+        "icon": "/icons/css.svg",
+        "type": "frontend",
+        "link": "https://github.com/amantes30?tab=repositories"
+      },
+      {
+        "text": "EJS",
+        "icon": "/icons/html.svg",
+        "type": "frontend",
+        "link": "https://github.com/amantes30?tab=repositories"
+      },
+      {
+        "text": "Python",
+        "icon": "/icons/python.svg",
+        "type": "frontend",
+        "link": "https://github.com/amantes30?tab=repositories"
+      },
+      {
+        "text": "Javascript",
+        "icon": "/icons/javascript.svg",
+        "type": "frontend",
+        "link": "https://github.com/amantes30?tab=repositories"
+      },
+      {
+        "text": "NodeJS",
+        "icon": "/icons/nodejs.svg",
+        "type": "frontend",
+        "link": "https://github.com/amantes30?tab=repositories"
+      },
+      {
+        "text": "React",
+        "icon": "/icons/logo192.png",
+        "type": "frontend",
+        "link": "https://github.com/amantes30?tab=repositories"
+      },
+      {
+        "text": "SQL",
+        "icon": "/icons/sql.svg",
+        "type": "db",
+        "link": "https://github.com/amantes30?tab=repositories"
+      },
+      {
+        "text": "MongoDB",
+        "icon": "/icons/mongo.svg",
+        "type": "db",
+        "link": "https://github.com/amantes30?tab=repositories"
+      },
+      {
+        "text": "Unity",
+        "icon": "/icons/unity.svg",
+        "type": "game",
+        "link": "https://github.com/amantes30?tab=repositories&q=&type=&language=c%23&sort="
+      },
+      {
+        "text": "3dsMax",
+        "icon": "/icons/3dsmax.png",
+        "type": "design",
+        "link": "https://github.com/amantes30?tab=repositories"
+      }
+    ],
+    "experiences": [
+      {
+        "organization": "Nanjing Weisaike Network Technology Co., Ltd. (VS · work)",
+        "link": "www.vswork.com",
+        "job": "VR Game Developer Intern (2020 - 2022)",
+        "description": "Using company SDK, VSVRSDK, in developing a multiplayer enviroment."
+      }
+    ],
+    "projects": "",
+    "aboutme": "A student in Nanjing University of Aeronautics and Astronautics, seeking a challenging role to leverage my skills and contribute to real-world projects.",
+    "contacts": [
+      {
+        "icon": "/icons/telephone.svg",
+        "value": "+8618551778718"
+      },
+      {
+        "icon": "/icons/mail.svg",
+        "value": "amantes30@omstudio.me"
+      }
+    ],
+    "hobbies": ["Gaming", "Soccer", "Table Tennis", "Music", "Video Editing"],
+    "languages": ["Amharic", "English", "Chinese"],
+    "Certifications": [
+      "FreeCodeCamp",
+      "Udemy"
+    ]
+  }
+]
