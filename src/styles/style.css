@@ -25,6 +25,7 @@ code {
   flex-direction: column;
   align-items: stretch;
   justify-content: space-between;
+  color: white;
 }
 #bg-logo {
   position: absolute;
@@ -164,8 +165,20 @@ header {
 }
 
 
-
-
+.load-wrapper{
+  position: absolute;
+  z-index: 3;
+  width: 100dvw;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+}
+.load-wrapper.off{
+  display: none;
+}
 footer {
   width: 100dvw;
   display: flex;
