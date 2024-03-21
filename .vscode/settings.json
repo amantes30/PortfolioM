@@ -1,7 +1,8 @@
 {
     "appService.zipIgnorePattern": [
         "node_modules{,/**}",
-        ".vscode{,/**}"
+        ".vscode{,/**}",
+        ".env"
     ],
     "appService.defaultWebAppToDeploy": "/subscriptions/90bf36b6-d794-471d-afd0-6d782ac38b08/resourceGroups/omstudio2_group/providers/Microsoft.Web/sites/omstudio2",
     "appService.deploySubpath": "."
