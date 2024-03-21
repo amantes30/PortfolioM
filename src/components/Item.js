@@ -84,7 +84,7 @@ function Hobbies() {
 function AboutMeItem({ aboutme }) {
   return (
     <>
-      <h1>Hi! my name is <code>Amanuel.</code>{aboutme}</h1>
+      <h1>{aboutme}</h1>
       
     </>
   );
