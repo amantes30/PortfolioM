@@ -14,7 +14,7 @@ function App() {
   const [loading, setLoader] = useState(true);
   const getData = async () => {
     axios
-      .get("https://api.omstudio.me/amantes30/info")
+      .get("https://apii.amantes30.com/amantes30/info")
       .then((res) => {
         console.log(res.data[0]);
         const data = res.data[0];
