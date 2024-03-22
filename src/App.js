@@ -11,15 +11,13 @@ import 'bootstrap/dist/js/bootstrap.bundle.js'
 
 function App() {
   const [user, setUser] = useState(new User());
-  const [loading, setLoader] = useState(true);
+  const [loading, setLoadStatus] = useState(true);
   const getData = async () => {
     axios
       .get("https://apii.amantes30.com/info")
-      .then((res) => {
-        console.log(res.data[0]);
-        const data = res.data[0];
-        setLoader(false)
-        setUser(data);
+      .then((res) => {        
+        setLoadStatus(false)
+        setUser(res.data[0]);
       })
       .catch((err) => {
         console.log("Error " + err);
@@ -27,7 +25,7 @@ function App() {
   };
   function LoadingScreen(){
     return(
-      <div className={loading? "load-wrapper" : 'load-wrapper off'}>
+      <div className="load-wrapper">
         <div className="spinner-grow text-primary" role="status">
         <span className="visually-hidden">Loading</span>
         </div>
@@ -41,7 +39,8 @@ function App() {
 
   return (
     <>
-    <LoadingScreen/>
+    {loading && <LoadingScreen/>}
+  
       <Header />
       {user.idinfo ? <ItemList user={user} /> : ""}
       <Footer />

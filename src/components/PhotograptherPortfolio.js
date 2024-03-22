@@ -5,12 +5,8 @@ function PhotograptherPortfolio() {
   };
   return (
     <>
-      <h2>Photograpther Portfolio</h2>
       <div
         style={{
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "center",
           width: "100%",
         }}
       >

@@ -16,6 +16,7 @@
     animation: pop-up 1s linear forwards, pop-up-exit 3s 3s linear forwards;
     transform: translateX(-519px);
 }
+
 .unclickable {
     pointer-events: none;
   }

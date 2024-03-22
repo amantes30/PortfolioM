@@ -84,7 +84,7 @@ function Hobbies() {
 function AboutMeItem({ aboutme }) {
   return (
     <>
-      <h1>{aboutme}</h1>
+      <h1 id="aboutmetext">Amanuel<span>{aboutme}</span></h1>
       
     </>
   );

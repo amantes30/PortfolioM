@@ -38,7 +38,7 @@ function Footer() {
           src="https://amantes30.github.io/icons/PNG/wechat.png"
           
           width="35"
-          alt="Twitter Link"
+          alt="Wechat Link"
           className="shadowed"
         />
       </a>

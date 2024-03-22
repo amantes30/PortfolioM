@@ -26,6 +26,7 @@ code {
   align-items: stretch;
   justify-content: space-between;
   color: white;
+  background-color: #0a090c;
 }
 #bg-logo {
   position: absolute;
@@ -42,9 +43,17 @@ code {
   margin: 0 auto;
   animation: rotate 2s linear infinite;
 }
+#aboutmetext{
+  font-family: 'Yeezy';
+  font-size: 9em;
+}
+#aboutmetext span{
+  font-size: 2rem;
+  display: block;
+}
 header {
   text-align: center;
-  box-shadow: 0px 1px 10px gray;
+ 
   display: flex;
   justify-content: center;
   align-items: center; 
@@ -69,6 +78,9 @@ header {
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
   align-self: flex-end;  
+  z-index: 1;
+    background-color: black;
+    
 }
 
 .item {
@@ -76,8 +88,8 @@ header {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    border-radius: 5%;
-    width: 80%;
+   
+    width: 100%;
     height: 80dvh;
     z-index: 1;
     box-shadow: none;
@@ -86,8 +98,21 @@ header {
     animation: appear linear forwards;    
     animation-timeline: view(99% 5px);
     scroll-snap-align: center;
+   
+    box-sizing: border-box;
+  
 }
-
+.item.aboutme{
+  background-color: transparent;
+}
+.pfp{
+  -webkit-animation: zoomin linear forwards;
+  animation: zoomin linear forwards;    
+  animation-timeline: view(10% 900px);
+  scroll-snap-align: center;
+  height: 80dvh;
+  filter: drop-shadow(5px 5px 5px #0a090c);
+}
 .item .item-label-text {
   font-family: Yeezy;
   align-self: center;
@@ -206,6 +231,12 @@ footer > a > img{
     font-size: x-large;
     font-weight: 400;
   }
+  #aboutmetext{
+    font-size: 4em;
+  }
+  #aboutmetext span{
+    font-size: 1rem;
+  }
   .item.name {
     width: 90%;
   }
@@ -231,7 +262,18 @@ footer > a > img{
     scale: 1;
   }
 }
-
+@keyframes zoomin {
+  from {
+   
+    scale: 1;
+   
+  }
+  to {
+    scale: 3;
+   filter: blur(5px);
+    
+  }
+}
 /* CUSTOM SCROLLBAL */
 ::-webkit-scrollbar {
   width: 5px;
