@@ -92,7 +92,7 @@ header {
     justify-content: center;
     align-items: center;   
     width: 100%;
-    height: 80dvh;
+    height: 80%;
     z-index: 1;
     box-shadow: none;
     opacity: 0;
@@ -217,7 +217,7 @@ header {
   display: none;
 }
 footer {
-  width: 100dvw;
+  width: 100%;
   display: flex;
   justify-content: flex-start;
   align-items: center;
@@ -234,7 +234,7 @@ footer > a > img{
 @media (max-width: 768px) {
 
   .wrapper{
-    width: 90dvw;
+    width: 90%;
     align-self: center;
   }
   .item {
