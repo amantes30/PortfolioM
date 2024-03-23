@@ -84,6 +84,15 @@ function Hobbies() {
 function AboutMeItem({ aboutme }) {
   return (
     <>
+    <div className="pfp">
+        <img
+          style={{objectFit:"cover"}}
+          width={"100%"}
+          height={"100%"}
+          alt="pfp"
+          src="/image/1024x1024.png"
+        ></img>
+      </div>
       <h1 id="aboutmetext">Amanuel<span>{aboutme}</span></h1>
       
     </>
@@ -99,22 +108,16 @@ function ProjectsItem() {
   function SelectItem(num) {
     console.log(num);
     switch (num) {
-      case 0:
+      case 1:
         setmyitem(<MovieSearchLink />);
         break;
-      case 1:
-        setmyitem(<MoviePlayer />);
-        break;
       case 2:
-        setmyitem(<WeatherForecastProject />);
+        setmyitem(<MoviePlayer />);
         break;
       case 3:
         setmyitem(<WeatherForecastProject />);
         break;
       case 4:
-        setmyitem(<PhotograptherPortfolio />);
-        break;
-      default:
         setmyitem(<PhotograptherPortfolio />);
         break;
     }
@@ -129,9 +132,8 @@ function ProjectsItem() {
         className="project-dropdown-select"
         onChange={(e) => setView(parseInt(e.target.value))}
       >
-        <option value={0}>Movie Player</option>
         <option value={1}>Movie Search</option>
-        <option value={2}>Virtual Room (Unity 3D)</option>
+        <option value={2}>Movie Player</option>
         <option value={3}>7-Day weather forecast</option>
         <option value={4}>Photographer Portfolio</option>
       </select>
@@ -174,7 +176,7 @@ function SkillItem({ skills }) {
     switch (skill.type) {
       case "frontend":
         list.push(
-          <li key={uuidv4()}>
+          <li key={uuidv4()} className={skill.text + "logo"}>
           <a href={skill.link} key={uuidv4()}>
             <img
               className="skill-icons shadowed"

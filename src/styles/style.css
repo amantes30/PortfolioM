@@ -52,15 +52,18 @@ code {
   display: block;
 }
 header {
-  text-align: center;
- 
+  text-align: center; 
   display: flex;
   justify-content: center;
   align-items: center; 
   z-index: 1;
   padding: 0;
   margin: 0;
-  position: relative;  
+  position: absolute;  
+  right: 0;
+  z-index: 2;
+  
+ 
 }
 
 .logo-img {
@@ -72,14 +75,14 @@ header {
 }
 /* main content*/
 .wrapper {
-  width: 50dvw;  
+  width: 100dvw;  
   display: block;
   overflow: hidden;
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
-  align-self: flex-end;  
+  align-self: flex-start;  
   z-index: 1;
-    background-color: black;
+  
     
 }
 
@@ -87,8 +90,7 @@ header {
     display: flex;  
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-   
+    align-items: center;   
     width: 100%;
     height: 80dvh;
     z-index: 1;
@@ -96,10 +98,10 @@ header {
     opacity: 0;
     -webkit-animation: appear linear forwards;
     animation: appear linear forwards;    
-    animation-timeline: view(99% 5px);
-    scroll-snap-align: center;
-   
+    animation-timeline: view(100% 5%);
+       
     box-sizing: border-box;
+    position: relative;
   
 }
 .item.aboutme{
@@ -107,11 +109,15 @@ header {
 }
 .pfp{
   -webkit-animation: zoomin linear forwards;
-  animation: zoomin linear forwards;    
-  animation-timeline: view(10% 900px);
-  scroll-snap-align: center;
-  height: 80dvh;
+  animation: zoomin linear forwards;
+  animation-timeline: view(1% 100%);
+
+  width: 50%;
   filter: drop-shadow(5px 5px 5px #0a090c);
+  z-index: 0;
+  position: absolute;
+  top: 10px;
+  right: 0;
 }
 .item .item-label-text {
   font-family: Yeezy;
@@ -130,6 +136,10 @@ header {
   text-align: center;
   overflow-y: auto;
 }
+.projects .item-content > ul{
+  width: 90%;
+  max-width: 1000px;
+}
 .skill-section{
   width: 100%;
     display: flex;
@@ -143,11 +153,11 @@ header {
      width: 90%;
      
      flex-direction: row;
-     height: 70px;
+     
      gap: 10px;
      flex-wrap: nowrap;
      align-items: center;
-     justify-content: flex-start;
+     justify-content: center;
      overflow: hidden;
      overflow-x: auto;
      list-style: none;
@@ -158,8 +168,9 @@ header {
 .skillitemist li, .hobbieslist li{
   width: 30%;
   height: 100%;
-  min-width: 40px;
-  max-width: 40px;  
+  /* min-width: 40px; */
+  max-width: 60px;
+  
 }
 .skillitemist li a, .hobbieslist li a{
   width: 100%; 
@@ -182,6 +193,7 @@ header {
   color: white;
   font-size: 1.25em;
   width: 90%;
+  max-width: 500px;
 }
 .project-dropdown-select option{
   font-family: Yeezy;
@@ -207,10 +219,11 @@ header {
 footer {
   width: 100dvw;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: 20px;
-  position: relative;  
+  position: absolute;  
+  bottom: 0;
 }
 footer > a > img{ 
   object-fit: contain;
@@ -244,14 +257,17 @@ footer > a > img{
     width: 250px;
     height: 250px;
   }
+  .pfp{
+    width: 80%;
+  }
 }
 /* ANIMATIONS */
 
 @keyframes appear {
   from {
-    transform: translateX(320px);
-    -webkit-transform: translateX(320px);
-    scale: 0.7;
+    transform: translateX(720px);
+    -webkit-transform: translateX(720px);
+    scale: 0.5;
     opacity: 0;
    
   }
@@ -263,22 +279,20 @@ footer > a > img{
   }
 }
 @keyframes zoomin {
-  from {
-   
+  from {   
     scale: 1;
    
   }
   to {
-    scale: 3;
-   filter: blur(5px);
-    
+    scale: 2.5;
+   filter: blur(5px);    
   }
 }
 /* CUSTOM SCROLLBAL */
 ::-webkit-scrollbar {
   width: 5px;
   height: 8px;
-  background-color: #aaa;
+  background-color: transparent;
 }
 
 ::-webkit-scrollbar-button {
@@ -290,5 +304,5 @@ footer > a > img{
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #2b28ff;
+  background-color: #db8f2a;
 }

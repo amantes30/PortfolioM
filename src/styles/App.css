@@ -2,7 +2,9 @@
     font-family: Yeezy;
     src: url('/public/fonts/yeezy_tstar-bold-webfont.ttf');
 }
-
+.Reactlogo{
+  animation:  rotate 4s linear infinite;
+}
 #pop-up-bar{
     position: absolute;
     width: 90%;
@@ -65,4 +67,13 @@
        
     }  
 }
-
+@keyframes rotate {
+    from{
+      
+        transform: rotateX(0deg);
+    }
+    to{
+        transform: rotate(360deg);
+       
+    }  
+}
