@@ -12,6 +12,7 @@ import 'bootstrap/dist/js/bootstrap.bundle.js'
 function App() {
   const [user, setUser] = useState(new User());
   const [loading, setLoadStatus] = useState(true);
+  
   const getData = async () => {
     axios
       .get("https://apii.amantes30.com/info")
@@ -23,24 +24,13 @@ function App() {
         console.log("Error " + err);
       });
   };
-  function LoadingScreen(){
-    return(
-      <div className="load-wrapper">
-        <div className="spinner-grow text-primary" role="status">
-        <span className="visually-hidden">Loading</span>
-        </div>
-      </div>
-    )
-  }
-
   useEffect(() => {
     getData()
   }, []);
 
   return (
     <>
-    {loading && <LoadingScreen/>}
-  
+    {loading && <LoadingScreen/>}  
       <Header />
       {user.idinfo ? <ItemList user={user} /> : ""}
       <Footer />
@@ -49,3 +39,12 @@ function App() {
 }
 
 export default App;
+function LoadingScreen(){
+  return(
+    <div className="load-wrapper">
+      <div className="spinner-grow text-primary" role="status">
+      <span className="visually-hidden">Loading</span>
+      </div>
+    </div>
+  )
+}

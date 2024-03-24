@@ -7,11 +7,10 @@ export function MoviePlayer() {
     setMovieUrl(id);
   }
   return (
-    <>
-     
-      <div style={{ width: "90%" }}>
+    <>     
+      <div style={{ height: '500px', }}>
         <iframe
-          style={{ width: "90%", height: "100%", borderRadius: "50px" }}
+          style={{ width: "100%", height: "100%", borderRadius: "50px" }}
           allowFullScreen
           src={"https://vidsrc.to/embed/movie/" + movieUrl}
         ></iframe>

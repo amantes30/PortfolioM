@@ -4,56 +4,8 @@ import { MoviePlayer } from "./MoviePlayer";
 import WeatherForecastProject from "./WeatherForecastProject";
 import MovieSearchLink from "./MovieSearchLink";
 import PhotograptherPortfolio from "./PhotograptherPortfolio";
-function Item({ user, type, title }) {
-  var item;
 
-  // eslint-disable-next-line default-case
-  switch (type) {
-    case "skills":
-      item = <SkillItem key={uuidv4()} skills={user} />;
-      break;
-    case "experience":
-      item = <ExperienceItem key={uuidv4()} experiences={user} />;
-      break;
-    case "projects":
-      item = <ProjectsItem key={uuidv4()} />;
-      break;
-    case "aboutme":
-      item = <AboutMeItem key={uuidv4()} aboutme={user} />;
-      break;
-    case "hobbies":
-      item = <Hobbies key={uuidv4()} hobbies={user} />;
-      break;
-    case "languages":
-      item = <Langauges key={uuidv4()} languages={user} />;
-      break;
-  }
-  return (
-    <div className={type + " item"}>
-      <section>
-        <h1 className="item-label-text">{title} </h1>
-      </section>
-      {item}
-    </div>
-  );
-}
-export default Item;
-
-function Langauges({ languages }) {
-  var list = [];
-
-  languages.map((lang) => {
-    list.push(<li key={uuidv4()}>{lang}</li>);
-  });
-  return (
-    <div className="item-content">
-      <div>
-        <ul>{list}</ul>
-      </div>
-    </div>
-  );
-}
-function Hobbies() {
+export function Hobbies() {
   const hobbiesList = [
     "https://amantes30.github.io/icons/PNG/val-logo-small.png",
     "https://amantes30.github.io/icons/PNG/3dsmax.png",
@@ -75,30 +27,31 @@ function Hobbies() {
     );
   });
   return (
-    <div className="item-content">
+    <div className="item hobbies-item">
       <ul className="hobbieslist">{list}</ul>
     </div>
   );
 }
 
-function AboutMeItem({ aboutme }) {
+export function AboutMeItem({ aboutme }) {
   return (
-    <>
-    <div className="pfp">
+    <div className="item aboutme-item">
+      <div className="pfp">
         <img
-          style={{objectFit:"cover"}}
+          style={{ objectFit: "cover" }}
           width={"100%"}
           height={"100%"}
           alt="pfp"
           src="/image/1024x1024.png"
         ></img>
       </div>
-      <h1 id="aboutmetext">Amanuel<span>{aboutme}</span></h1>
-      
-    </>
+      <h1 id="aboutmetext">
+        Amanuel<span>{aboutme}</span>
+      </h1>
+    </div>
   );
 }
-function ProjectsItem() {
+export function ProjectsItem() {
   const [viewProject, setView] = useState(4);
   const [myitem, setmyitem] = useState("");
   useEffect(() => {
@@ -125,7 +78,7 @@ function ProjectsItem() {
   }
 
   return (
-    <div className="item-content">
+    <div className="item projects-item">
       <select
         title="project-select"
         defaultValue={viewProject}
@@ -137,19 +90,17 @@ function ProjectsItem() {
         <option value={3}>7-Day weather forecast</option>
         <option value={4}>Photographer Portfolio</option>
       </select>
-      <ul style={{ overflow: "auto" }}>
-        <li>{myitem}</li>
-      </ul>
+      {myitem}
     </div>
   );
 }
-function ExperienceItem({ experiences }) {
+export function ExperienceItem({ experiences }) {
   var list = [];
 
   experiences.map((experience) => {
     return list.push(
       <li key={uuidv4()}>
-        <a href={"http://" + experience.link}>
+        <a style={{color: "white"}} href={"http://" + experience.link}>
           <h2>{experience.organization}</h2>
         </a>
 
@@ -160,15 +111,13 @@ function ExperienceItem({ experiences }) {
   });
 
   return (
-    <div className="item-content">
-      <div className="experiencelist">
-        <ul>{list}</ul>
-      </div>
+    <div className="item experience-item">      
+        <ul>{list}</ul>     
     </div>
   );
 }
 
-function SkillItem({ skills }) {
+export function SkillItem({ skills }) {
   var list = [];
   var list2 = [];
   var list3 = [];
@@ -177,47 +126,49 @@ function SkillItem({ skills }) {
       case "frontend":
         list.push(
           <li key={uuidv4()} className={skill.text + "logo"}>
-          <a href={skill.link} key={uuidv4()}>
-            <img
-              className="skill-icons shadowed"
-              src={skill.icon}
-              alt={skill.text}
-            ></img>
-          </a>
-        </li>
-        )
+            <a href={skill.link} key={uuidv4()}>
+              <img
+                className="skill-icons shadowed"
+                src={skill.icon}
+                alt={skill.text}
+              ></img>
+            </a>
+          </li>
+        );
         break;
       case "db":
         list2.push(
           <li key={uuidv4()}>
-          <a href={skill.link} key={uuidv4()}>
-            <img
-              className="skill-icons shadowed"
-              src={skill.icon}
-              alt={skill.text}
-            ></img>
-          </a>
-        </li>)
+            <a href={skill.link} key={uuidv4()}>
+              <img
+                className="skill-icons shadowed"
+                src={skill.icon}
+                alt={skill.text}
+              ></img>
+            </a>
+          </li>
+        );
         break;
       case "game":
         list3.push(
           <li key={uuidv4()}>
-          <a href={skill.link} key={uuidv4()}>
-            <img
-              className="skill-icons shadowed"
-              src={skill.icon}
-              alt={skill.text}
-            ></img>
-          </a>
-        </li>)
+            <a href={skill.link} key={uuidv4()}>
+              <img
+                className="skill-icons shadowed"
+                src={skill.icon}
+                alt={skill.text}
+              ></img>
+            </a>
+          </li>
+        );
         break;
-        default: break;
+      default:
+        break;
     }
- 
   });
   return (
     <>
-      <div className="item-content">
+      <div className="item skill-item">
         <section className="skill-section">
           <h2>Web Development</h2>
           <ul className="skillitemist">{list}</ul>
@@ -227,7 +178,7 @@ function SkillItem({ skills }) {
           <h2>DBMS</h2>
           <ul className="skillitemist">{list2}</ul>
         </section>
-      
+
         <section className="skill-section">
           <h2>Game Dev</h2>
           <ul className="skillitemist">{list3}</ul>

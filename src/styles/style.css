@@ -1,17 +1,17 @@
-a {
-  text-decoration: underline;
-  color: unset;
+* {
+  box-sizing: content-box;
 }
+
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color: #e6e4f7;
   margin: 0;
-  padding: 0;  
+  padding: 0;
   font-family: Yeezy;
   background-color: #0a090c;
 }
-li{
+li {
   list-style: none;
 }
 code {
@@ -43,31 +43,23 @@ code {
   margin: 0 auto;
   animation: rotate 2s linear infinite;
 }
-#aboutmetext{
-  font-family: 'Yeezy';
+#aboutmetext {
+  font-family: "Yeezy";
   font-size: 9em;
+  transform: translateX(-1000px);
+  animation: pop-in-top 1s linear forwards;
 }
-#aboutmetext span{
+#aboutmetext span {
   font-size: 2rem;
   display: block;
 }
 header {
-  text-align: center; 
-  display: flex;
-  justify-content: center;
-  align-items: center; 
-  z-index: 1;
-  padding: 0;
-  margin: 0;
-  position: absolute;  
+  position: absolute;
   right: 0;
   z-index: 2;
-  
- 
 }
-
 .logo-img {
-  max-width: 170px;  
+  max-width: 170px;
 }
 .logo-img img {
   object-fit: contain;
@@ -75,57 +67,42 @@ header {
 }
 /* main content*/
 .wrapper {
-  width: 100dvw;  
-  display: block;
+  width: 100%;
   overflow: hidden;
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
-  align-self: flex-start;  
-  z-index: 1;
-  
-    
 }
 
 .item {
-    display: flex;  
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;   
-    width: 100%;
-    height: 80%;
-    z-index: 1;
-    box-shadow: none;
-    opacity: 0;
-    -webkit-animation: appear linear forwards;
-    animation: appear linear forwards;    
-    animation-timeline: view(100% 5%);
-       
-    box-sizing: border-box;
-    position: relative;
-  
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 80%;
+  z-index: 1;
+  box-shadow: none;
+  opacity: 0;
+  -webkit-animation: appear linear forwards;
+  animation: appear linear forwards;
+  animation-timeline: view(100% 5%);
+
+  box-sizing: border-box;
+  position: relative;
 }
-.item.aboutme{
-  background-color: transparent;
-}
-.pfp{
+
+.pfp {
   -webkit-animation: zoomin linear forwards;
   animation: zoomin linear forwards;
-  animation-timeline: view(1% 100%);
-
+  animation-timeline: view(10% 90%);
   width: 50%;
   filter: drop-shadow(5px 5px 5px #0a090c);
-  z-index: 0;
+  z-index: -1;
   position: absolute;
-  top: 10px;
-  right: 0;
 }
 .item .item-label-text {
-  font-family: Yeezy;
-  align-self: center;
-  pointer-events: none;
-  font-size: 2.5em;
 }
-.item-content{
+.item-content {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -136,58 +113,44 @@ header {
   text-align: center;
   overflow-y: auto;
 }
-.projects .item-content > ul{
-  width: 90%;
-  max-width: 1000px;
-}
-.skill-section{
-  width: 100%;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-}
 
-.skillitemist, .hobbieslist {
-     display: flex; 
-     width: 90%;
-     
-     flex-direction: row;
-     
-     gap: 10px;
-     flex-wrap: nowrap;
-     align-items: center;
-     justify-content: center;
-     overflow: hidden;
-     overflow-x: auto;
-     list-style: none;
-     max-height: 300px;
-     padding: 15px 0;
-     margin: 0;
-}
-.skillitemist li, .hobbieslist li{
-  width: 30%;
-  height: 100%;
-  /* min-width: 40px; */
-  max-width: 60px;
+.skill-section {
+  width: 100%;
+  display: flex;  
+  flex-direction: column;
+  align-items: center;
   
 }
-.skillitemist li a, .hobbieslist li a{
-  width: 100%; 
-  display: block;  
+
+.skillitemist,
+.hobbieslist {
+  display: flex;
+  width: 90%;
+  flex-direction: row;
+  gap: 10px;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  overflow-x: auto;
+  list-style: none; 
+  padding: 15px 0;
+  margin: 0;
 }
-.skill-icons{
-  width: 100%;  
-  object-fit: contain;  
+.skillitemist li,
+.hobbieslist li {
+  width: fit-content;
+  max-width: 50px;
 }
-
-
-
+.skill-icons {
+  width: 100%;
+  object-fit: contain;
+}
 
 .project-dropdown-select {
   font-family: Yeezy;
   padding: 15px;
-  border-radius: 5px;  
+  border-radius: 5px;
   text-align: center;
   background-color: transparent;
   color: white;
@@ -195,14 +158,13 @@ header {
   width: 90%;
   max-width: 500px;
 }
-.project-dropdown-select option{
+.project-dropdown-select option {
   font-family: Yeezy;
   background-color: black;
   color: white;
 }
 
-
-.load-wrapper{
+.load-wrapper {
   position: absolute;
   z-index: 3;
   width: 100dvw;
@@ -213,51 +175,52 @@ header {
   -webkit-backdrop-filter: blur(15px);
   backdrop-filter: blur(15px);
 }
-.load-wrapper.off{
+.load-wrapper.off {
   display: none;
 }
+
 footer {
   width: 100%;
   display: flex;
   justify-content: flex-start;
   align-items: center;
   gap: 20px;
-  position: absolute;  
+  position: absolute;
   bottom: 0;
 }
-footer > a > img{ 
+footer > a {
+  padding: 10px;
   object-fit: contain;
 }
 .shadowed {
   filter: drop-shadow(0px 1px 4px black);
 }
 @media (max-width: 768px) {
-
-  .wrapper{
+  .wrapper {
     width: 90%;
     align-self: center;
   }
   .item {
-    width: 100%;   
+    width: 100%;
   }
   .item-label-text {
     font-size: x-large;
     font-weight: 400;
   }
-  #aboutmetext{
+  #aboutmetext {
     font-size: 4em;
   }
-  #aboutmetext span{
+  #aboutmetext span {
     font-size: 1rem;
   }
   .item.name {
     width: 90%;
   }
-  #bg-logo img{
+  #bg-logo img {
     width: 250px;
     height: 250px;
   }
-  .pfp{
+  .pfp {
     width: 80%;
   }
 }
@@ -265,11 +228,10 @@ footer > a > img{
 
 @keyframes appear {
   from {
-    transform: translateX(720px);
-    -webkit-transform: translateX(720px);
-    scale: 0.5;
+    transform: translateX(520px);
+    -webkit-transform: translateX(520px);
+    scale: 0;
     opacity: 0;
-   
   }
   to {
     transform: translateX(0);
@@ -279,13 +241,17 @@ footer > a > img{
   }
 }
 @keyframes zoomin {
-  from {   
+  from {
     scale: 1;
-   
   }
   to {
     scale: 2.5;
-   filter: blur(5px);    
+    filter: blur(5px);
+  }
+}
+@keyframes pop-in-top {
+  to{
+    transform: translate(0);
   }
 }
 /* CUSTOM SCROLLBAL */

@@ -5,17 +5,22 @@ function PhotograptherPortfolio() {
   };
   return (
     <>
-      <div
+      <figure 
         style={{
-          width: "100%",
+          width: "90%",
+          maxWidth: '1000px'
         }}
       >
         <div>
           <img style={imgStyle} src="/image/yosias G.png"></img>
         </div>
-        <a href="https://yozz1.pages.dev">Visit Website</a>
-      </div>
+        <figcaption>
+          <p>Website using React framework. This website uses Unsplash API to retrieve client's pictures and showcase in the portfolio</p>
+          <a href="https://yozz1.pages.dev">Visit Website</a>
+        </figcaption>
+      </figure>
     </>
   );
 }
 export default PhotograptherPortfolio;
+ 

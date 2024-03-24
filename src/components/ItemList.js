@@ -1,30 +1,14 @@
-import Item from "./Item";
+import { AboutMeItem, ExperienceItem, Hobbies, ProjectsItem, SkillItem } from "./Item";
 
 function ItemList({ user }) {
   return (
-    <>
-    
+    <>    
       <div className="wrapper">
-      
-     
-        <Item key={4} user={user.aboutme} type={"aboutme"} title={""} />
-
-        <Item key={1} user={user.skills} type={"skills"} title={"Skills"} />
-        <Item
-          key={2}
-          user={user.experiences}
-          type={"experience"}
-          title={"Work Experience"}
-        />
-        <Item
-          key={3}
-          user={user.projects}
-          type={"projects"}
-          title={"Projects"}
-        />
-
-        <Item key={7} user={user.hobbies} type={"hobbies"} title={"Hobbies"} />
-       
+        <AboutMeItem aboutme={user.aboutme}/>
+        <SkillItem skills={user.skills}/>
+        <ExperienceItem experiences={user.experiences}/>
+        <ProjectsItem projects={user.projects}/>     
+        <Hobbies hobbies={user.hobbies}/>       
       </div>
     </>
   );
