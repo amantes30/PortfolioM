@@ -2,6 +2,7 @@ function PhotograptherPortfolio() {
   const imgStyle = {
     width: "100%",
     height: "100%",
+    borderRadius: "20px"
   };
   return (
     <>

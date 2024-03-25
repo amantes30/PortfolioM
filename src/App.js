@@ -6,18 +6,18 @@ import { useEffect, useState } from "react";
 import User from "./models/user.ts";
 import Header from "./components/Header.js";
 import Footer from "./components/Footer.js";
-import 'bootstrap/dist/css/bootstrap.css'
-import 'bootstrap/dist/js/bootstrap.bundle.js'
+import "bootstrap/dist/css/bootstrap.css";
+import "bootstrap/dist/js/bootstrap.bundle.js";
 
 function App() {
   const [user, setUser] = useState(new User());
   const [loading, setLoadStatus] = useState(true);
-  
+
   const getData = async () => {
     axios
       .get("https://apii.amantes30.com/info")
-      .then((res) => {        
-        setLoadStatus(false)
+      .then((res) => {
+        setLoadStatus(false);
         setUser(res.data[0]);
       })
       .catch((err) => {
@@ -25,12 +25,12 @@ function App() {
       });
   };
   useEffect(() => {
-    getData()
+    getData();
   }, []);
 
   return (
     <>
-    {loading && <LoadingScreen/>}  
+      {loading && <LoadingScreen />}
       <Header />
       {user.idinfo ? <ItemList user={user} /> : ""}
       <Footer />
@@ -39,12 +39,12 @@ function App() {
 }
 
 export default App;
-function LoadingScreen(){
-  return(
+function LoadingScreen() {
+  return (
     <div className="load-wrapper">
       <div className="spinner-grow text-primary" role="status">
-      <span className="visually-hidden">Loading</span>
+        <span className="visually-hidden">Loading</span>
       </div>
     </div>
-  )
+  );
 }

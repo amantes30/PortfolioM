@@ -1,13 +1,26 @@
 
 function MovieSearchLink(){
-    const frameStyle = {
-        width : '90%',
-        height : '100%'
-    }
+    const imgStyle = {
+        width: "100%",
+        height: "100%",
+        borderRadius: "20px"
+      };
     return (
-    <>
-     
-     <h3>Link to Website</h3>
+    <>     
+     <figure 
+        style={{
+          width: "90%",
+          maxWidth: '1000px'
+        }}
+      >
+        <div>
+          <img style={imgStyle} src="/image/yosias G.png"></img>
+        </div>
+        <figcaption>
+          <p>Website using React framework. This website uses Unsplash API to retrieve client's pictures and showcase in the portfolio</p>
+          <a href="https://yozz1.pages.dev">Visit Website</a>
+        </figcaption>
+      </figure>
     </>
     )
 }
