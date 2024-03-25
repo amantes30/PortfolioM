@@ -14,11 +14,11 @@ function MovieSearchLink(){
         }}
       >
         <div>
-          <img style={imgStyle} src="/image/yosias G.png"></img>
+          <img style={imgStyle} src="/image/moviesearch.png"></img>
         </div>
         <figcaption>
           <p>Website using React framework. This website uses Unsplash API to retrieve client's pictures and showcase in the portfolio</p>
-          <a href="https://yozz1.pages.dev">Visit Website</a>
+          <a href="https://amantes30.github.io/MovieSearch/">Visit Website</a>
         </figcaption>
       </figure>
     </>
