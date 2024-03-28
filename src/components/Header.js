@@ -2,7 +2,7 @@ function Header() {
   return (
     <header>
       <div className="logo-img">
-        <img src="https://amantes30.github.io/icons/PNG/logo.png" alt="" />
+        <img src="image/logo.svg" alt="" />
       </div>
     </header>
   );

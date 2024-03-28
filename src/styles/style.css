@@ -11,6 +11,9 @@ body {
   font-family: Yeezy;
   background-color: #0a090c;
 }
+p{
+  font-family: sans-serif;
+}
 li {
   list-style: none;
 }
@@ -50,6 +53,9 @@ header {
 .logo-img img {
   object-fit: contain;
   width: 100%;
+  outline-color: azure;
+  outline: #e6e4f7;
+  filter: drop-shadow(1px 1px 10px white);
 }
 /* main content*/
 .wrapper {
@@ -96,12 +102,26 @@ header {
   width: 90%;
   gap: 10px;
   justify-content: center;
-  overflow: hidden;
-  overflow-x: auto;
+ 
 }
-.skillitemist li,
-.hobbieslist li {
+.skillitemist li{
   max-width: 50px;
+}
+.hobbieslist{
+  flex-direction: column;
+  overflow: auto;
+  padding: 0;
+}
+.hobbieslist li{
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  height: 20%;
+  
+}
+.hobbieslist li > section{
+  width: 50%;
+
 }
 .skill-icons {
   width: 100%;

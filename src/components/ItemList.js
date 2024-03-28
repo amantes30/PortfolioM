@@ -8,7 +8,7 @@ function ItemList({ user }) {
         <SkillItem skills={user.skills}/>
         <ExperienceItem experiences={user.experiences}/>
         <ProjectsItem projects={user.projects}/>     
-        <Hobbies hobbies={user.hobbies}/>       
+        {/* <Hobbies hobbies={user.hobbies}/>        */}
       </div>
     </>
   );

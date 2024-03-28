@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
-import { MoviePlayer } from "./MoviePlayer";
-import WeatherForecastProject from "./WeatherForecastProject";
-import MovieSearchLink from "./MovieSearchLink";
-import PhotograptherPortfolio from "./PhotograptherPortfolio";
+import { MoviePlayer } from "./Projects/MoviePlayer";
+import WeatherForecastProject from "./Projects/WeatherForecastProject";
+import MovieSearchLink from "./Projects/MovieSearchLink";
+import PhotograptherPortfolio from "./Projects/PhotograptherPortfolio";
 
 export function Hobbies() {
   const hobbiesList = [
@@ -16,13 +16,20 @@ export function Hobbies() {
     let altName = iconUrl.split("/")[2].split(".")[0];
     return (
       <li key={uuidv4()}>
-        <a href="" key={uuidv4()}>
-          <img
-            className="skill-icons shadowed"
-            alt={altName}
-            src={iconUrl}
-          ></img>
-        </a>
+        <section style={{height: '100%'}}>
+          <div style={{height: '100%'}} ><img style={{height: '100%'}} src="/image/yosias G.png"></img></div>
+        </section>
+        <section style={{}}>
+          {" "}
+          <a style={{width: '100px'}} href="" key={uuidv4()}>
+            <img
+              style={{maxWidth: '100px'}}
+              className="skill-icons shadowed"
+              alt={altName}
+              src={iconUrl}
+            ></img>
+          </a>
+        </section>
       </li>
     );
   });
@@ -100,7 +107,7 @@ export function ExperienceItem({ experiences }) {
   experiences.map((experience) => {
     return list.push(
       <li key={uuidv4()}>
-        <a style={{color: "white"}} href={"http://" + experience.link}>
+        <a style={{ color: "white" }} href={"http://" + experience.link}>
           <h2>{experience.organization}</h2>
         </a>
 
@@ -111,8 +118,8 @@ export function ExperienceItem({ experiences }) {
   });
 
   return (
-    <div className="item experience-item">      
-        <ul>{list}</ul>     
+    <div className="item experience-item">
+      <ul>{list}</ul>
     </div>
   );
 }

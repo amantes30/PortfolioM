@@ -1,3 +1,5 @@
+import VSButton from "../VSButton";
+
 function WeatherForecastProject() {
   const imgStyle = {
     width: "100%",
@@ -10,6 +12,7 @@ function WeatherForecastProject() {
         style={{
           width: "90%",
           maxWidth: "1000px",
+          textAlign:"center"
         }}
       >
         <div>
@@ -17,12 +20,10 @@ function WeatherForecastProject() {
         </div>
         <figcaption>
           <p>
-            Website using React framework. This website uses 7Timer API to
+            This website uses 7Timer API to
             retrieve 7 day weather forecast for different cities
           </p>
-          <a href="https://weather-forecast-eta-seven.vercel.app">
-            Visit Website
-          </a>
+          <VSButton link={"https://weather-forecast-eta-seven.vercel.app"} />
         </figcaption>
       </figure>
     </>

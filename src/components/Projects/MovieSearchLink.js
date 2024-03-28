@@ -1,3 +1,4 @@
+import VSButton from "../VSButton";
 
 function MovieSearchLink(){
     const imgStyle = {
@@ -10,15 +11,16 @@ function MovieSearchLink(){
      <figure 
         style={{
           width: "90%",
-          maxWidth: '1000px'
+          maxWidth: '1000px',
+          textAlign:"center"
         }}
       >
         <div>
           <img style={imgStyle} src="/image/moviesearch.png"></img>
         </div>
         <figcaption>
-          <p>Website using React framework. This website uses Unsplash API to retrieve client's pictures and showcase in the portfolio</p>
-          <a href="https://amantes30.github.io/MovieSearch/">Visit Website</a>
+          <p>This website uses TVMaze API to retrieve client's pictures and showcase in the portfolio</p>
+          <VSButton link={"https://amantes30.github.io/MovieSearch/"} />
         </figcaption>
       </figure>
     </>
