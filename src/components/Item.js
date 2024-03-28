@@ -60,7 +60,7 @@ export function AboutMeItem({ aboutme }) {
 }
 export function ProjectsItem() {
   const [viewProject, setView] = useState(4);
-  const [myitem, setmyitem] = useState("");
+  let [myitem, setmyitem] = useState("");
   useEffect(() => {
     SelectItem(viewProject);
   }, [viewProject]);
@@ -86,6 +86,7 @@ export function ProjectsItem() {
 
   return (
     <div className="item projects-item">
+       <h1 className="title">Projects</h1>
       <select
         title="project-select"
         defaultValue={viewProject}
@@ -119,6 +120,7 @@ export function ExperienceItem({ experiences }) {
 
   return (
     <div className="item experience-item">
+      <h1 className="title">Internships</h1>
       <ul>{list}</ul>
     </div>
   );
