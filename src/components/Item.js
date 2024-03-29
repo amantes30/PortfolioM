@@ -180,7 +180,7 @@ export function SkillItem({ skills }) {
       <div className="item skill-item">
         <section className="skill-section">
           <h2>Web Development</h2>
-          <ul className="skillitemist">{list}</ul>
+          <ul className="skillitemist scrollable">{list}{list}</ul>
         </section>
 
         <section className="skill-section">

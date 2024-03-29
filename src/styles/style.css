@@ -87,31 +87,61 @@ header {
   animation: appear linear forwards;
   animation-timeline: view(100% 5%);
   box-sizing: border-box;
+  scroll-snap-align: center;
   position: relative;
 }
 .title{
   font-family: 'Yeezy';
 }
-.skill-item{
-  gap: 2rem;
 
-}
 .skill-section {
   width: 100%;
- font-family: 'Yeezy';
+  font-family: 'Yeezy';
+  /* margin: auto; */
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
 }
 
 .skillitemist,
 .hobbieslist {
   display: flex;
-  width: 90%;
+  width: 100%;
   gap: 10px;
   justify-content: center;
+}
+.skillitemist{  
+  max-width: 400px;
+  overflow: hidden;
+  box-sizing: content-box;
+  padding: 15px;
+  background: linear-gradient(to right, #0a090c 5% , transparent 20%, transparent 80%, #0a090c 90%);
+}
+.skillitemist.scrollable{
+  justify-content: flex-start;
+}
+.skillitemist.scrollable li{
  
+  box-sizing: content-box;
+  animation: scroll linear 5s infinite;
+}
+@keyframes scroll {
+  from{
+    transform: translateX(0);
+  }
+  to{
+    transform: translateX(-420px);
+  }
+  
 }
 .skillitemist li{
   max-width: 50px;
+  min-width: 50px;
+  z-index: -1;
+  
 }
+
 .hobbieslist{
   flex-direction: column;
   overflow: auto;
@@ -247,6 +277,7 @@ footer > a {
     transform: translate(0);
   }
 }
+
 /* CUSTOM SCROLLBAL */
 ::-webkit-scrollbar {
   width: 5px;
