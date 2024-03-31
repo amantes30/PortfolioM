@@ -120,11 +120,23 @@ header {
 }
 .skillitemist.scrollable{
   justify-content: flex-start;
+  pointer-events: none;
 }
+
 .skillitemist.scrollable li{
  
   box-sizing: content-box;
   animation: scroll linear 5s infinite;
+}
+.bi-linkedin{
+  cursor: pointer;
+}
+.LI-profile-badge.off{
+  transform: scaleX(0);
+}
+.LI-profile-badge{
+  position: absolute;
+  bottom: 20px;
 }
 @keyframes scroll {
   from{

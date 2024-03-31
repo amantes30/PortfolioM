@@ -19,7 +19,7 @@ function MovieSearchLink(){
           <img style={imgStyle} src="/image/moviesearch.png"></img>
         </div>
         <figcaption>
-          <p>This website uses TVMaze API to retrieve client's pictures and showcase in the portfolio</p>
+          <p>This website uses TVMaze API to search for movies</p>
           <VSButton link={"https://amantes30.github.io/MovieSearch/"} />
         </figcaption>
       </figure>
