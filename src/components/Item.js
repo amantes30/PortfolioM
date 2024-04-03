@@ -40,20 +40,21 @@ export function Hobbies() {
   );
 }
 
-export function AboutMeItem({ aboutme }) {
+export function AboutMeItem({ username, profession }) {
+  // fix to get name and profession
   return (
     <div className="item aboutme-item">
       <div className="pfp">
         <img
-          style={{ objectFit: "cover" }}
+          style={{ objectFit: "cover", pointerEvents:"none" }}
           width={"100%"}
           height={"100%"}
           alt="pfp"
           src="/image/1024x1024.png"
         ></img>
       </div>
-      <h1 id="aboutmetext">
-        Amanuel<span>{aboutme}</span>
+      <h1 className="gradient-colored-text" id="aboutmetext">
+        {username}<span>{profession}</span>
       </h1>
     </div>
   );
@@ -86,7 +87,7 @@ export function ProjectsItem() {
 
   return (
     <div className="item projects-item">
-       <h1 className="title">Projects</h1>
+       <h1 className="title gradient-colored-text">Projects</h1>
       <select
         title="project-select"
         defaultValue={viewProject}
@@ -120,7 +121,7 @@ export function ExperienceItem({ experiences }) {
 
   return (
     <div className="item experience-item">
-      <h1 className="title">Internships</h1>
+      <h1 className="title gradient-colored-text">Internship</h1>
       <ul>{list}</ul>
     </div>
   );
@@ -179,17 +180,17 @@ export function SkillItem({ skills }) {
     <>
       <div className="item skill-item">
         <section className="skill-section">
-          <h2>Web Development</h2>
+          <h2 className="gradient-colored-text">Web Development</h2>
           <ul className="skillitemist scrollable">{list}{list}</ul>
         </section>
 
         <section className="skill-section">
-          <h2>DBMS</h2>
+          <h2 className="gradient-colored-text">DBMS</h2>
           <ul className="skillitemist">{list2}</ul>
         </section>
 
         <section className="skill-section">
-          <h2>Game Dev</h2>
+          <h2 className="gradient-colored-text">Game Dev</h2>
           <ul className="skillitemist">{list3}</ul>
         </section>
 

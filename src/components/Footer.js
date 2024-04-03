@@ -20,7 +20,7 @@ function Footer() {
         </svg>
 
         <div
-          class="badge-base LI-profile-badge off"
+          className="badge-base LI-profile-badge off"
           data-locale="en_US"
           data-size="medium"
           data-theme="light"
@@ -29,7 +29,7 @@ function Footer() {
           data-version="v1"
         >
           <a
-            class="badge-base__link LI-simple-link"
+            className="badge-base__link LI-simple-link"
             href="https://cn.linkedin.com/in/amantes30?trk=profile-badge"
           ></a>
         </div>

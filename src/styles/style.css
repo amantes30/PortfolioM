@@ -11,7 +11,7 @@ body {
   font-family: Yeezy;
   background-color: #0a090c;
 }
-p{
+p {
   font-family: sans-serif;
 }
 li {
@@ -36,11 +36,21 @@ header {
   right: 0;
   z-index: 1;
 }
+.gradient-colored-text{
+  background: linear-gradient(to right, rgb(245, 173, 125) 0%, rgb(255, 246, 231) 50%, rgb(245, 173, 125) 80%);  
+  background-repeat: no-repeat;
+  background-clip: text;
+  color: transparent;
+  pointer-events: none;
+  letter-spacing: 5px;
+}
 #aboutmetext {
   font-family: "Yeezy";
   font-size: 9em;
   transform: translateX(-1000px);
   animation: pop-in-top 1s linear forwards;
+  
+  pointer-events: none;
 }
 #aboutmetext span {
   font-size: 2rem;
@@ -59,19 +69,21 @@ header {
 }
 /* main content*/
 .wrapper {
-  width: 100%;
+  width: 100dvw;
+  height: 100dvh;
   overflow: hidden;
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
 }
 .pfp {
-  -webkit-animation: zoomin linear forwards;
+   -webkit-animation: zoomin linear forwards;
   animation: zoomin linear forwards;
-  animation-timeline: view(10% 90%);
-  width: 50%;
+  animation-timeline: view(10% 90%); 
+  width: 40%;
   z-index: -1;
   position: absolute;
   top: 0;
+  pointer-events: none;
 }
 .item {
   display: flex;
@@ -82,21 +94,30 @@ header {
   height: 100%;
   z-index: 1;
   box-shadow: none;
-  opacity: 0;
-  -webkit-animation: appear linear forwards;
-  animation: appear linear forwards;
-  animation-timeline: view(100% 5%);
-  box-sizing: border-box;
-  scroll-snap-align: center;
+  
+scroll-snap-align: center;  
+  
+  /* animation-timeline: view(100% 5%); */
+  
+   
   position: relative;
+  
 }
-.title{
-  font-family: 'Yeezy';
+.item.show {
+  
+ animation: appear 250ms linear forwards ;  
+ 
+}
+.item:not(.show) {
+  animation: disappear 250ms linear forwards;
+}
+.title {
+  font-family: "Yeezy";
 }
 
 .skill-section {
   width: 100%;
-  font-family: 'Yeezy';
+  font-family: "Yeezy";
   /* margin: auto; */
   display: flex;
   justify-content: center;
@@ -111,72 +132,72 @@ header {
   gap: 10px;
   justify-content: center;
 }
-.skillitemist{  
+.skillitemist {
   max-width: 400px;
   overflow: hidden;
   box-sizing: content-box;
   padding: 15px;
-  background: linear-gradient(to right, #0a090c 5% , transparent 20%, transparent 80%, #0a090c 90%);
+  background: linear-gradient(
+    to right,
+    #0a090c 5%,
+    transparent 20%,
+    transparent 80%,
+    #0a090c 90%
+  );
 }
-.skillitemist.scrollable{
+.skillitemist.scrollable {
   justify-content: flex-start;
   pointer-events: none;
 }
 
-.skillitemist.scrollable li{
- 
+.skillitemist.scrollable li {
   box-sizing: content-box;
   animation: scroll linear 5s infinite;
 }
-.bi-linkedin{
+.bi-linkedin {
   cursor: pointer;
 }
-.LI-profile-badge.off{
+.LI-profile-badge.off {
   transform: scaleX(0);
 }
-.LI-profile-badge{
+.LI-profile-badge {
   position: absolute;
   bottom: 20px;
 }
 @keyframes scroll {
-  from{
+  from {
     transform: translateX(0);
   }
-  to{
+  to {
     transform: translateX(-420px);
   }
-  
 }
-.skillitemist li{
+.skillitemist li {
   max-width: 50px;
   min-width: 50px;
   z-index: -1;
-  
 }
 
-.hobbieslist{
+.hobbieslist {
   flex-direction: column;
   overflow: auto;
   padding: 0;
 }
-.hobbieslist li{
+.hobbieslist li {
   width: 100%;
   display: flex;
   flex-direction: row;
   height: 20%;
-  
 }
-.hobbieslist li > section{
+.hobbieslist li > section {
   width: 50%;
-
 }
 .skill-icons {
   width: 100%;
   object-fit: contain;
 }
-.projects-item{
- 
- gap: 15px;
+.projects-item {
+  gap: 15px;
 }
 .project-dropdown-select {
   font-family: Yeezy;
@@ -203,7 +224,6 @@ header {
   display: flex;
   justify-content: center;
   align-items: center;
-  
 }
 .load-wrapper.off {
   display: none;
@@ -239,6 +259,7 @@ footer > a {
   }
   #aboutmetext {
     font-size: 4em;
+    
   }
   #aboutmetext span {
     font-size: 1rem;
@@ -254,8 +275,8 @@ footer > a {
     animation: unset;
     width: 80%;
   }
-  .pfp img{
-    border-radius: 50%;
+  .pfp img {
+    border-radius: 25%;
     outline: auto;
   }
 }
@@ -265,14 +286,22 @@ footer > a {
   from {
     transform: translateX(520px);
     -webkit-transform: translateX(520px);
-    scale: 0;
-    opacity: 0;
-  }
+    
+  } 
   to {
     transform: translateX(0);
     -webkit-transform: translateX(0);
     opacity: 1;
     scale: 1;
+  }
+}
+@keyframes disappear {
+  to {
+    
+    transform: translateX(-220px);    
+    -webkit-transform: translateX(-220px);
+    scale: 0;
+    opacity: 0;
   }
 }
 @keyframes zoomin {
@@ -281,7 +310,7 @@ footer > a {
   }
   to {
     scale: 2.5;
-    filter:opacity(0)
+    filter: opacity(0);
   }
 }
 @keyframes pop-in-top {
@@ -306,5 +335,6 @@ footer > a {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: blue;
+  background: linear-gradient(to top, rgb(245, 173, 125) 0%, rgb(255, 246, 231) 50%, rgb(245, 173, 125) 80%);  
+  
 }

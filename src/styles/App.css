@@ -30,14 +30,15 @@
     border-radius: 15px;
     padding: 1rem;
     text-decoration: none;
-    color: currentColor;
+    color: rgb(245, 173, 125);
     border: 1px solid;
     transition: 150ms ease-in-out;
+    
   }
   
   .p-btn:hover {
-    box-shadow: 12px 3px 5px rgb(0, 128, 128);
-    color: rgb(0, 128, 128);
+    box-shadow: 1px 3px 5px rgb(245, 173, 125);
+    color: rgb(245, 173, 125);
   }
   
   .s-btn {
