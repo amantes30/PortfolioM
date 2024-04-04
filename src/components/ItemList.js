@@ -13,8 +13,18 @@ function ItemList({ user }) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         entry.target.classList.toggle("show", entry.isIntersecting);
-        if(entry.isIntersecting) {observer.unobserve(entry.target)}
         
+        if(entry.isIntersecting) {
+          console.log(entry.target.id)  
+          if(entry.target.id != "first-item"){
+            document.querySelector(".name-card").classList.add("open")
+          } 
+          else{
+            document.querySelector(".name-card").classList.remove("open")
+          } 
+          //observer.unobserve(entry.target)
+        }
+         
       });
     },{
       root: document.querySelector(".wrapper"),

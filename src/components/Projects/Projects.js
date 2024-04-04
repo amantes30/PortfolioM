@@ -4,13 +4,14 @@ export function MoviePlayer() {
   let movieUrl = "tt0133093";
   return (
     <>
-      <div style={{ height: "500px" }}>
+      <div style={{ width: "90%", maxWidth: '500px', height: '300px'}}>
         <iframe
           style={{ width: "100%", height: "100%", borderRadius: "50px" }}
           allowFullScreen
           src={"https://vidsrc.to/embed/movie/" + movieUrl}
         ></iframe>
       </div>
+      <p>This player is powered by a third party company. Please beware of the Ads</p>
     </>
   );
 }
