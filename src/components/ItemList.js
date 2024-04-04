@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import {
   AboutMeItem,
   ExperienceItem,
-  Hobbies,
   ProjectsItem,
   SkillItem,
 } from "./Item";
@@ -10,8 +9,7 @@ import {
 function ItemList({ user }) {
  
   useEffect(()=>{
-    const items = document.querySelectorAll(".item");
-    
+    const items = document.querySelectorAll(".item");    
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         entry.target.classList.toggle("show", entry.isIntersecting);
@@ -23,7 +21,6 @@ function ItemList({ user }) {
       rootMargin: '-100px',
     });
     items.forEach((item) => {
-      console.log(item);
       observer.observe(item);
     });
   }, [])
@@ -34,7 +31,6 @@ function ItemList({ user }) {
         <SkillItem skills={user.skills} />
         <ExperienceItem experiences={user.experiences} />
         <ProjectsItem projects={user.projects} />
-        {/* <Hobbies hobbies={user.hobbies}/>        */}
       </div>
     </>
   );

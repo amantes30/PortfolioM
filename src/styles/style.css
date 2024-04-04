@@ -1,89 +1,84 @@
-* {
-  box-sizing: content-box;
-}
-
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  color: #e6e4f7;
-  margin: 0;
-  padding: 0;
-  font-family: Yeezy;
-  background-color: #0a090c;
-}
-p {
-  font-family: sans-serif;
-}
-li {
-  list-style: none;
-}
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-    monospace;
-}
-#root {
-  width: 100dvw;
-  height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: space-between;
-  color: white;
-  background-color: #0a090c;
-}
-header {
-  position: absolute;
-  right: 0;
-  z-index: 1;
-}
-.gradient-colored-text{
-  background: linear-gradient(to right, rgb(245, 173, 125) 0%, rgb(255, 246, 231) 50%, rgb(245, 173, 125) 80%);  
+.gradient-colored-text {
+  background: linear-gradient(
+    to right,
+    rgb(245, 173, 125) 0%,
+    rgb(255, 246, 231) 50%,
+    rgb(245, 173, 125) 80%
+  );
   background-repeat: no-repeat;
   background-clip: text;
   color: transparent;
-  pointer-events: none;
   letter-spacing: 5px;
 }
 #aboutmetext {
-  font-family: "Yeezy";
   font-size: 9em;
-  transform: translateX(-1000px);
+  transform: translateY(-1000px);
   animation: pop-in-top 1s linear forwards;
-  
   pointer-events: none;
 }
-#aboutmetext span {
-  font-size: 2rem;
-  display: block;
+@keyframes pop-in-top {
+  to {
+    transform: translate(0);
+  }
 }
-
+#aboutmetext span {
+}
+#intro-text {
+  font-size: 2rem;
+  
+  z-index: 0;
+  filter: blur(0px);
+    color: white;
+ animation: anim 4s linear 4s infinite;
+}
+#intro-text.off {
+  filter: blur(10px);
+  color: transparent;
+}
+@keyframes anim {
+  0% {
+    filter: blur(0px);
+    color: white;
+  }
+ 
+  100% {
+    filter: blur(10px);
+    color: transparent;
+  }
+}
 .logo-img {
   max-width: 170px;
 }
 .logo-img img {
-  object-fit: contain;
+  object-fit: cover;
   width: 100%;
-  outline-color: azure;
-  outline: #e6e4f7;
-  filter: drop-shadow(1px 1px 10px white);
+  filter: drop-shadow(1px 1px 1px white);
 }
 /* main content*/
 .wrapper {
-  width: 100dvw;
-  height: 100dvh;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
 }
 .pfp {
-   -webkit-animation: zoomin linear forwards;
+  -webkit-animation: zoomin linear forwards;
   animation: zoomin linear forwards;
-  animation-timeline: view(10% 90%); 
-  width: 40%;
-  z-index: -1;
+  animation-timeline: view(10% 90%);
+  width: 50%;
   position: absolute;
   top: 0;
   pointer-events: none;
+}
+@keyframes zoomin {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 2.5;
+    filter: opacity(0);
+  }
 }
 .item {
   display: flex;
@@ -94,45 +89,48 @@ header {
   height: 100%;
   z-index: 1;
   box-shadow: none;
-  
-scroll-snap-align: center;  
-  
-  /* animation-timeline: view(100% 5%); */
-  
-   
+  scroll-snap-align: center;
   position: relative;
-  
 }
 .item.show {
-  
- animation: appear 250ms linear forwards ;  
- 
+  animation: appear 250ms linear forwards;
 }
 .item:not(.show) {
   animation: disappear 250ms linear forwards;
 }
-.title {
-  font-family: "Yeezy";
+@keyframes appear {
+  from {
+    transform: translateX(520px);
+    -webkit-transform: translateX(520px);
+  }
+  to {
+    transform: translateX(0);
+    -webkit-transform: translateX(0);
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes disappear {
+  to {
+    transform: translateX(-220px);
+    -webkit-transform: translateX(-220px);
+    scale: 0;
+    opacity: 0;
+  }
 }
 
 .skill-section {
   width: 100%;
-  font-family: "Yeezy";
-  /* margin: auto; */
   display: flex;
   justify-content: center;
   flex-direction: column;
   align-items: center;
 }
 
-.skillitemist,
-.hobbieslist {
+.skillitemist {
   display: flex;
-  width: 100%;
   gap: 10px;
   justify-content: center;
-}
-.skillitemist {
   max-width: 400px;
   overflow: hidden;
   box-sizing: content-box;
@@ -154,15 +152,14 @@ scroll-snap-align: center;
   box-sizing: content-box;
   animation: scroll linear 5s infinite;
 }
-.bi-linkedin {
-  cursor: pointer;
+.skillitemist li {
+  max-width: 50px;
+  min-width: 50px;
+  z-index: 1;
 }
-.LI-profile-badge.off {
-  transform: scaleX(0);
-}
-.LI-profile-badge {
-  position: absolute;
-  bottom: 20px;
+.skill-icons {
+  width: 100%;
+  object-fit: cover;
 }
 @keyframes scroll {
   from {
@@ -172,48 +169,22 @@ scroll-snap-align: center;
     transform: translateX(-420px);
   }
 }
-.skillitemist li {
-  max-width: 50px;
-  min-width: 50px;
-  z-index: -1;
-}
 
-.hobbieslist {
-  flex-direction: column;
-  overflow: auto;
-  padding: 0;
-}
-.hobbieslist li {
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  height: 20%;
-}
-.hobbieslist li > section {
-  width: 50%;
-}
-.skill-icons {
-  width: 100%;
-  object-fit: contain;
-}
 .projects-item {
   gap: 15px;
 }
 .project-dropdown-select {
-  font-family: Yeezy;
   padding: 15px;
   border-radius: 5px;
   text-align: center;
   background-color: transparent;
   color: white;
-  font-size: 1.25em;
+  font-size: 1.5em;
   width: 90%;
   max-width: 500px;
 }
 .project-dropdown-select option {
-  font-family: Yeezy;
   background-color: black;
-  color: white;
 }
 
 .load-wrapper {
@@ -232,19 +203,29 @@ scroll-snap-align: center;
 footer {
   width: 100%;
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
-  gap: 20px;
   position: absolute;
   bottom: 0;
   z-index: 1;
 }
 footer > a {
   padding: 10px;
-  object-fit: contain;
+  object-fit: cover;
+  cursor: pointer;
 }
 .shadowed {
-  filter: drop-shadow(0px 1px 4px black);
+  filter: drop-shadow(0px 0px 4px rgb(99, 98, 98));
+}
+.bi-linkedin {
+  cursor: pointer;
+}
+.LI-profile-badge.off {
+  transform: scaleX(0);
+}
+.LI-profile-badge {
+  position: absolute;
+  bottom: 20px;
 }
 @media (max-width: 768px) {
   .wrapper {
@@ -259,7 +240,6 @@ footer > a {
   }
   #aboutmetext {
     font-size: 4em;
-    
   }
   #aboutmetext span {
     font-size: 1rem;
@@ -267,74 +247,30 @@ footer > a {
   .item.name {
     width: 90%;
   }
-  #bg-logo img {
-    width: 250px;
-    height: 250px;
-  }
   .pfp {
     animation: unset;
-    width: 80%;
+    width: 100%;
   }
   .pfp img {
-    border-radius: 25%;
+    border-radius: 20%;
     outline: auto;
-  }
-}
-/* ANIMATIONS */
-
-@keyframes appear {
-  from {
-    transform: translateX(520px);
-    -webkit-transform: translateX(520px);
-    
-  } 
-  to {
-    transform: translateX(0);
-    -webkit-transform: translateX(0);
-    opacity: 1;
-    scale: 1;
-  }
-}
-@keyframes disappear {
-  to {
-    
-    transform: translateX(-220px);    
-    -webkit-transform: translateX(-220px);
-    scale: 0;
-    opacity: 0;
-  }
-}
-@keyframes zoomin {
-  from {
-    scale: 1;
-  }
-  to {
-    scale: 2.5;
-    filter: opacity(0);
-  }
-}
-@keyframes pop-in-top {
-  to {
-    transform: translate(0);
   }
 }
 
 /* CUSTOM SCROLLBAL */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 8px;
+  width: 15px;
   background-color: transparent;
 }
 
 ::-webkit-scrollbar-button {
   display: none;
 }
-
-::-webkit-scrollbar-corner {
-  display: none;
-}
-
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to top, rgb(245, 173, 125) 0%, rgb(255, 246, 231) 50%, rgb(245, 173, 125) 80%);  
-  
+  background: linear-gradient(
+    to top,
+    rgb(245, 173, 125) 0%,
+    rgb(255, 246, 231) 50%,
+    rgb(245, 173, 125) 80%
+  );
 }

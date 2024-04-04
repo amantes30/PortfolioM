@@ -1,83 +1,91 @@
 @font-face {
-    font-family: Yeezy;
-    src: url('/public/fonts/yeezy_tstar-bold-webfont.ttf');
+  font-family: Yeezy;
+  src: url("/public/fonts/yeezy_tstar-bold-webfont.ttf");
 }
-.Reactlogo a img{
-  animation:  rotate 4s linear infinite;
+* {
+  box-sizing: border-box;
 }
-#pop-up-bar{
-    position: absolute;
-    width: 90%;
-    background-color: #c6c5ff;
-    border-radius: 10px;
-    color: black;
-    z-index: 1;
-    top: 10%;
-    max-width: 500px;
-    padding: 0px 5px;
-    animation: pop-up 1s linear forwards, pop-up-exit 3s 3s linear forwards;
-    transform: translateX(-519px);
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #e6e4f7;
+  margin: 0;
+  padding: 0;
+  background-color: #0a090c;
+}
+
+#root {
+  width: 100dvw;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  color: white;
+  background-color: #0a090c;
+}
+header {
+  position: absolute;
+  right: 0;
+}
+p {
+  font-family: sans-serif;
+  letter-spacing: 2px;
+}
+li {
+  list-style: none;
+}
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+h1,
+h2 {
+  font-family: "Yeezy";
+}
+.Reactlogo a img {
+  animation: rotate 4s linear infinite;
+}
+@keyframes rotate {
+  from {
+    transform: rotateX(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .unclickable {
-    pointer-events: none;
-  }
-  
-  .p-btn {
-    align-self: center;
-    
-    border: none;
-    border-radius: 15px;
-    padding: 1rem;
-    text-decoration: none;
-    color: rgb(245, 173, 125);
-    border: 1px solid;
-    transition: 150ms ease-in-out;
-    
-  }
-  
-  .p-btn:hover {
-    box-shadow: 1px 3px 5px rgb(245, 173, 125);
-    color: rgb(245, 173, 125);
-  }
-  
-  .s-btn {
-    align-self: center;
-    font-size: large;
-    border: none;
-    border-radius: 15px;
-    padding: 1rem;
-    transition: 150ms ease-in-out;
-  }
-  
-  .s-btn:hover {
-    box-shadow: 12px 3px 5px red;
-    color: red;
-  }
-@keyframes pop-up {
-    from{
-        transform: translateX(-519px);
-    }
-    to{
-        transform: translateX(0px);
-    }  
+  pointer-events: none;
 }
-@keyframes pop-up-exit {
-    from{
-        transform: translateX(0px);
-    }
-    to{
-        transform: translateX(-519px);
-       
-    }  
+
+.p-btn {
+  align-self: center;
+
+  border: none;
+  border-radius: 15px;
+  padding: 1rem;
+  text-decoration: none;
+  color: rgb(245, 173, 125);
+  border: 1px solid;
+  transition: 150ms ease-in-out;
 }
-@keyframes rotate {
-    from{
-      
-        transform: rotateX(0deg);
-    }
-    to{
-        transform: rotate(360deg);
-       
-    }  
+
+.p-btn:hover {
+  box-shadow: 1px 3px 5px rgb(245, 173, 125);
+  color: rgb(245, 173, 125);
+}
+
+.s-btn {
+  align-self: center;
+  font-size: large;
+  border: none;
+  border-radius: 15px;
+  padding: 1rem;
+  transition: 150ms ease-in-out;
+}
+
+.s-btn:hover {
+  box-shadow: 12px 3px 5px red;
+  color: red;
 }

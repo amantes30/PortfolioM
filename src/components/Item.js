@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
-import { MoviePlayer } from "./Projects/MoviePlayer";
-import WeatherForecastProject from "./Projects/WeatherForecastProject";
-import MovieSearchLink from "./Projects/MovieSearchLink";
-import PhotograptherPortfolio from "./Projects/PhotograptherPortfolio";
+import {
+  MoviePlayer,
+  WeatherForecastProject,
+  PhotograptherPortfolio,
+  MovieSearchLink,
+} from "./Projects/Projects";
 
 export function Hobbies() {
   const hobbiesList = [
@@ -16,14 +18,16 @@ export function Hobbies() {
     let altName = iconUrl.split("/")[2].split(".")[0];
     return (
       <li key={uuidv4()}>
-        <section style={{height: '100%'}}>
-          <div style={{height: '100%'}} ><img style={{height: '100%'}} src="/image/yosias G.png"></img></div>
+        <section style={{ height: "100%" }}>
+          <div style={{ height: "100%" }}>
+            <img style={{ height: "100%" }} src="/image/yosias G.png"></img>
+          </div>
         </section>
         <section style={{}}>
           {" "}
-          <a style={{width: '100px'}} href="" key={uuidv4()}>
+          <a style={{ width: "100px" }} href="" key={uuidv4()}>
             <img
-              style={{maxWidth: '100px'}}
+              style={{ maxWidth: "100px" }}
               className="skill-icons shadowed"
               alt={altName}
               src={iconUrl}
@@ -41,21 +45,64 @@ export function Hobbies() {
 }
 
 export function AboutMeItem({ username, profession }) {
+
+  
+  useEffect(()=>{
+    const intro = document.getElementById("intro-text");
+    
+  
+  const skillList = [
+    "Unity Game Developer",
+    "Web Developer",
+    "Master's Student",
+    "Software Engineer",
+  ];
+  function printwithInterval(items, index){
+    
+    if(index < items.length){     
+      setTimeout(()=>{        
+              
+     
+        
+        printwithInterval(items, index+1);
+        console.log(items[index]); 
+        intro.innerText = items[index]
+       
+      }, 4000)
+      
+    }
+    else{
+      intro.style.animation = "unset"
+    }
+  
+    
+   
+  }
+ printwithInterval(skillList, 0)
+  },[])
+  
+
+
   // fix to get name and profession
   return (
     <div className="item aboutme-item">
       <div className="pfp">
         <img
-          style={{ objectFit: "cover", pointerEvents:"none" }}
+          style={{ objectFit: "cover", pointerEvents: "none" }}
           width={"100%"}
           height={"100%"}
           alt="pfp"
           src="/image/1024x1024.png"
+          
         ></img>
       </div>
       <h1 className="gradient-colored-text" id="aboutmetext">
-        {username}<span>{profession}</span>
+        {username}
       </h1>
+      <p id="intro-text" className="gradient-colored-text"></p>
+      <script>
+        
+      </script>
     </div>
   );
 }
@@ -87,7 +134,7 @@ export function ProjectsItem() {
 
   return (
     <div className="item projects-item">
-       <h1 className="title gradient-colored-text">Projects</h1>
+      <h1 className="title gradient-colored-text">Projects</h1>
       <select
         title="project-select"
         defaultValue={viewProject}
@@ -181,7 +228,10 @@ export function SkillItem({ skills }) {
       <div className="item skill-item">
         <section className="skill-section">
           <h2 className="gradient-colored-text">Web Development</h2>
-          <ul className="skillitemist scrollable">{list}{list}</ul>
+          <ul className="skillitemist scrollable">
+            {list}
+            {list}
+          </ul>
         </section>
 
         <section className="skill-section">
