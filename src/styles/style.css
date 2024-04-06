@@ -43,10 +43,15 @@
 .profile-pic {
   width: 50px;
   height: 50px;
+ 
 }
 .profile-pic img {
   height: 100%;
+  width: 100%;
   object-fit: cover;
+  outline: inset;
+  outline-width: 3px;  
+  border-radius: 50%;
 }
 .info p {
   font-family: "Yeezy";
@@ -123,7 +128,7 @@
   -webkit-animation: zoomin linear forwards;
   animation: zoomin linear forwards;
   animation-timeline: view(10% 90%);
-  width: 50%;
+  width: 100%;
   position: absolute;
   top: 0;
   pointer-events: none;
@@ -259,7 +264,7 @@ footer {
   z-index: 1;
 }
 footer > a {
-  padding: 10px;
+  
   object-fit: cover;
   cursor: pointer;
 }
@@ -302,10 +307,11 @@ footer > a {
   }
   .pfp {
     animation: unset;
-    width: 90%;
+    width: 100%;
+    position: relative;
   }
   .pfp img {
-    border-radius: 20%;
+    border-radius: 10px;
     outline-color: rgb(245, 173, 125);
     outline-style: outset;
   }

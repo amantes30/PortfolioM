@@ -19,7 +19,7 @@ function Header() {
           <p>Age: 24</p>
         </div>
         <div className="listdropdown">
-          <p>I'm currently studying my MS degree in Computer Science at NUAA</p>
+          
         </div>
       </div>
       <div className="logo-img">
