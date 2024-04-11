@@ -14,8 +14,12 @@ function App() {
   const [loading, setLoadStatus] = useState(true);
 
   const getData = async () => {
+    const params = {
+      isAdmin: true,
+    };
+
     axios
-      .get("https://apii.amantes30.com/info")
+      .get("https://apii.amantes30.com/info", { params })
       .then((res) => {
         setLoadStatus(false);
         setUser(res.data[0]);
