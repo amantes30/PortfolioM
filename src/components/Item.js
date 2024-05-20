@@ -85,7 +85,7 @@ export function AboutMeItem({ username, profession }) {
 
   // fix to get name and profession
   return (
-    <div className="item aboutme-item" id="first-item">
+    <div className="item aboutme" >
       <div className="pfp">
         <img
           style={{ objectFit: "cover", pointerEvents: "none" }}
