@@ -35,8 +35,8 @@ header {
   z-index: 2;
 }
 p {
-  font-family: sans-serif;
-  letter-spacing: 2px;
+  font-family: "Yeezy";
+  letter-spacing: 1.5px;
 }
 li {
   list-style: none;
@@ -75,6 +75,7 @@ h2 {
   color: rgb(245, 173, 125);
   border: 1px solid;
   transition: 150ms ease-in-out;
+  
 }
 
 .p-btn:hover {

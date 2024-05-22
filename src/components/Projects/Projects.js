@@ -4,108 +4,78 @@ export function MoviePlayer() {
   let movieUrl = "tt0133093";
   return (
     <>
-      <div style={{ width: "90%", maxWidth: '500px', height: '300px'}}>
+      <div style={{ width: "90%", maxWidth: "500px", height: "300px" }}>
         <iframe
           style={{ width: "100%", height: "100%", borderRadius: "50px" }}
           allowFullScreen
           src={"https://vidsrc.to/embed/movie/" + movieUrl}
         ></iframe>
       </div>
-      <p>This player is powered by a third party company. Please beware of the Ads</p>
+      <p>
+        This player is powered by a third party company. Please beware of the
+        Ads
+      </p>
     </>
   );
 }
 
 export function MovieSearchLink() {
-  const imgStyle = {
-    width: "100%",
-    height: "100%",
-    borderRadius: "20px",
-    background:
-      "linear-gradient(to right, rgb(245, 173, 125) 0%, rgb(255, 246, 231) 50%, rgb(245, 173, 125) 80%)",
-    border: "1px solid transparent",
-  };
   return (
-    <>
-      <figure
-        style={{
-          width: "90%",
-          maxWidth: "1000px",
-          textAlign: "center",
-        }}
-      >
-        <div>
-          <img style={imgStyle} src="/image/moviesearch.png"></img>
-        </div>
-        <figcaption>
-          <p>This website uses TVMaze API to search for movies</p>
-          <VSButton link={"https://amantes30.github.io/MovieSearch/"} />
-        </figcaption>
-      </figure>
-    </>
+    <PreviewCard
+      description="This website uses TVMaze API to search for movies"
+      link="https://amantes30.github.io/MovieSearch/"
+      imageLink="/image/moviesearch.png"
+    />
   );
 }
 export function WeatherForecastProject() {
-  const imgStyle = {
-    width: "100%",
-    height: "100%",
-    borderRadius: "20px",
-    background:
-      "linear-gradient(to right, rgb(245, 173, 125) 0%, rgb(255, 246, 231) 50%, rgb(245, 173, 125) 80%)",
-    border: "2px solid transparent",
-  };
+  return (
+    <PreviewCard
+      description="This website uses 7Timer API to retrieve 7 day weather forecast for different cities"
+      link="https://weather-forecast-eta-seven.vercel.app"
+      imageLink="/image/weathersite.png"
+    />
+  );
+}
+export function PreviewCard({ description, imageLink, link }) {
   return (
     <>
       <figure
-        style={{
-          width: "90%",
-          maxWidth: "1000px",
-          textAlign: "center",
-        }}
+        className="project-preview"
+        onMouseOver={handleHover}
+        onMouseOut={handleHover}
       >
-        <div>
-          <img style={imgStyle} src="/image/weathersite.png"></img>
+        <div className="project-image">
+          <img src={imageLink}></img>
         </div>
-        <figcaption>
-          <p>
-            This website uses 7Timer API to retrieve 7 day weather forecast for
-            different cities
-          </p>
-          <VSButton link={"https://weather-forecast-eta-seven.vercel.app"} />
-        </figcaption>
+        <a href={link} target="_blank" rel="noopener noreferrer">
+          <figcaption>
+            <p>{description}</p>
+          </figcaption>
+        </a>
       </figure>
     </>
   );
 }
 export function PhotograptherPortfolio() {
-  const imgStyle = {
-    width: "100%",
-    height: "100%",
-    borderRadius: "20px",
-    background:
-      "linear-gradient(to right, rgb(245, 173, 125) 0%, rgb(255, 246, 231) 50%, rgb(245, 173, 125) 80%)",
-    border: "2px solid transparent",
-  };
   return (
-    <>
-      <figure
-        style={{
-          width: "90%",
-          maxWidth: "1000px",
-          textAlign: "center",
-        }}
-      >
-        <div>
-          <img style={imgStyle} src="/image/yosias G.png"></img>
-        </div>
-        <figcaption>
-          <p>
-            This website integrates Unsplash's API to retrieve client's pictures
-            and showcase in the portfolio
-          </p>
-          <VSButton link={"https://yozz1.pages.dev"} />
-        </figcaption>
-      </figure>
-    </>
+    <PreviewCard
+      description="This website integrates Unsplash's API to retrieve client's pictures and showcase in the portfolio"
+      link="https://yozz1.pages.dev"
+      imageLink="/image/yosias G.png"
+    />
   );
+}
+
+function handleHover(e) {
+  console.log(e.target);
+  if (e.type === "mouseover") {
+    //console.log("Mouse is still on the element");
+    if(e.target.classList.contains("on")) return;
+    e.target.classList.add("on");
+  } else if (e.type === "mouseout") {
+    //console.log("Mouse is no longer on the element");
+    if(!e.target.classList.contains("on")) return;
+    e.target.classList.remove("on");
+  }
 }

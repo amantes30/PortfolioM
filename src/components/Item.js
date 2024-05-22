@@ -120,7 +120,7 @@ export function ProjectsItem() {
         setmyitem(<MovieSearchLink />);
         break;
       case 2:
-        setmyitem(<MoviePlayer />);
+        setmyitem(<MovieSearchLink />);
         break;
       case 3:
         setmyitem(<WeatherForecastProject />);
@@ -135,7 +135,7 @@ export function ProjectsItem() {
   return (
     <div className="item projects-item">
       <h1 className="title gradient-colored-text">Projects</h1>
-      <select
+      {/* <select
         title="project-select"
         defaultValue={viewProject}
         className="project-dropdown-select"
@@ -145,8 +145,13 @@ export function ProjectsItem() {
         <option value={2}>Movie Player</option>
         <option value={3}>7-Day weather forecast</option>
         <option value={4}>Photographer Portfolio</option>
-      </select>
-      {myitem}
+      </select> */}
+      <ul className="project-list">
+        <li><PhotograptherPortfolio /></li>
+        <li><WeatherForecastProject/></li>
+        <li><MovieSearchLink /></li>
+      </ul>
+      {/* {myitem} */}
     </div>
   );
 }
@@ -160,8 +165,8 @@ export function ExperienceItem({ experiences }) {
           <h2>{experience.organization}</h2>
         </a>
 
-        {experience["job"]}
-        <p>{experience.description}</p>
+        <p>{experience["job"]}</p>
+        {experience.description}
       </li>
     );
   });
