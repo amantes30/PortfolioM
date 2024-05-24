@@ -84,8 +84,8 @@
 
   z-index: 0;
   filter: blur(0px);
-  color: white;
-  animation: anim 4s linear 4s infinite;
+
+  /* animation: anim 4s linear 4s infinite; */
 }
 #intro-text.off {
   filter: blur(10px);
@@ -130,6 +130,7 @@
   top: 0;
   pointer-events: none;
   object-fit: cover;
+  z-index: -1;
 }
 @keyframes zoomin {
   from {
@@ -204,6 +205,14 @@
 .skillitemist.scrollable {
   justify-content: flex-start;
   pointer-events: none;
+  border-image: linear-gradient(
+      to top,
+      #312f2b 5%,
+      #000000 15% 85%,
+      #312f2b 95%
+    )
+    30;
+  border-image-slice: 1 fill;
 }
 
 .skillitemist.scrollable li {
@@ -211,8 +220,8 @@
   animation: scroll linear 5s infinite;
 }
 .skillitemist li {
-  max-width: 50px;
-  min-width: 50px;
+  max-width: 60px;
+  min-width: 60px;
   z-index: 1;
 }
 .skill-icons {
@@ -291,8 +300,8 @@ footer > a {
   overflow-x: scroll;
   gap: 10px;
   padding: 5px;
-flex-wrap: wrap;
-justify-content: center;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 .project-list > li {
   width: 500px;
@@ -322,7 +331,7 @@ justify-content: center;
   width: 100%;
   position: relative;
 }
-.project-preview a{
+.project-preview a {
   text-decoration: none;
   color: white;
   position: absolute;
@@ -333,7 +342,7 @@ justify-content: center;
   justify-content: center;
   transition: 250ms ease-in-out;
   flex-wrap: wrap;
-  pointer-event:all;
+  pointer-event: all;
   transform-origin: left;
   padding: 10px;
   animation: disappear 250ms linear forwards;
@@ -353,22 +362,19 @@ justify-content: center;
   animation: disappear 250ms linear forwards; */
 }
 .project-preview.on a {
-  opacity: 1;  
-  animation: appearr 250ms linear forwards;;
+  opacity: 1;
+  animation: appearr 250ms linear forwards;
 }
 @keyframes appearr {
   to {
-    
     opacity: 1;
     backdrop-filter: brightness(0.2);
-    
   }
 }
 @keyframes disappear {
   to {
     opacity: 0;
     backdrop-filter: brightness(0);
-    
   }
 }
 .project-image {
@@ -417,6 +423,7 @@ justify-content: center;
   .pfp {
     animation: unset;
     width: 100%;
+    height: 50%;
     position: relative;
   }
   .pfp img {

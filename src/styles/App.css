@@ -48,6 +48,7 @@ code {
 h1,
 h2 {
   font-family: "Yeezy";
+  text-align: center;
 }
 .Reactlogo a img {
   animation: rotate 4s linear infinite;

@@ -32,6 +32,7 @@ function ItemList({ user }) {
         <AboutMeItem
           username={user.idinfo[0].firstname}
           profession={user.aboutme}
+          nationality={user.idinfo[0].nationality}
         />
         <SkillItem skills={user.skills} />
         <ExperienceItem experiences={user.experiences} />

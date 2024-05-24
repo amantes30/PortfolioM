@@ -44,41 +44,41 @@ export function Hobbies() {
   );
 }
 
-export function AboutMeItem({ username, profession }) {
+export function AboutMeItem({ username, profession, nationality }) {
 
   
   useEffect(()=>{
     const intro = document.getElementById("intro-text");
     
   
-  const skillList = [
-    "Unity Game Developer",
-    "Web Developer",
-    "Master's Student",
-    "Software Engineer",
-  ];
-  function printwithInterval(items, index){
+//   const skillList = [
+//     "Unity Game Developer",
+//     "Web Developer",
+//     "Master's Student",
+//     "Software Engineer",
+//   ];
+//   function printwithInterval(items, index){
     
-    if(index < items.length){     
-      setTimeout(()=>{        
+//     if(index < items.length){     
+//       setTimeout(()=>{        
               
      
         
-        printwithInterval(items, index+1);
-        console.log(items[index]); 
-        intro.innerText = items[index]
+//         printwithInterval(items, index+1);
+//         console.log(items[index]); 
+//         intro.innerText = items[index]
        
-      }, 4000)
+//       }, 4000)
       
-    }
-    else{
-      intro.style.animation = "unset"
-    }
+//     }
+//     else{
+//       intro.style.animation = "unset"
+//     }
   
     
    
-  }
- printwithInterval(skillList, 0)
+//   }
+//  printwithInterval(skillList, 0)
   },[])
   
 
@@ -99,10 +99,8 @@ export function AboutMeItem({ username, profession }) {
       <h1 className="gradient-colored-text" id="aboutmetext">
         {username}
       </h1>
-      <p id="intro-text" className="gradient-colored-text"></p>
-      <script>
-        
-      </script>
+      <h2 className="gradient-colored-text">{nationality}</h2>
+      <p id="intro-text" className="gradient-colored-text">Software Engineer</p>
     </div>
   );
 }
@@ -185,7 +183,7 @@ export function SkillItem({ skills }) {
   var list3 = [];
   skills.forEach((skill) => {
     switch (skill.type) {
-      case "frontend":
+      case "lang":
         list.push(
           <li key={uuidv4()} className={skill.text + "logo"}>
             <a href={skill.link} key={uuidv4()}>
@@ -198,7 +196,7 @@ export function SkillItem({ skills }) {
           </li>
         );
         break;
-      case "db":
+      case "framework":
         list2.push(
           <li key={uuidv4()}>
             <a href={skill.link} key={uuidv4()}>
@@ -211,7 +209,7 @@ export function SkillItem({ skills }) {
           </li>
         );
         break;
-      case "game":
+      case "tool":
         list3.push(
           <li key={uuidv4()}>
             <a href={skill.link} key={uuidv4()}>
@@ -232,7 +230,7 @@ export function SkillItem({ skills }) {
     <>
       <div className="item skill-item">
         <section className="skill-section">
-          <h2 className="gradient-colored-text">Web Development</h2>
+          <h2 className="gradient-colored-text">Programming languages</h2>
           <ul className="skillitemist scrollable">
             {list}
             {list}
@@ -240,12 +238,12 @@ export function SkillItem({ skills }) {
         </section>
 
         <section className="skill-section">
-          <h2 className="gradient-colored-text">DBMS</h2>
+          <h2 className="gradient-colored-text">Frameworks</h2>
           <ul className="skillitemist">{list2}</ul>
         </section>
 
         <section className="skill-section">
-          <h2 className="gradient-colored-text">Game Dev</h2>
+          <h2 className="gradient-colored-text">Tools</h2>
           <ul className="skillitemist">{list3}</ul>
         </section>
 
