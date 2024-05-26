@@ -304,7 +304,7 @@ footer > a {
   justify-content: center;
 }
 .project-list > li {
-  width: 500px;
+  width: 400px;
   max-width: 80%;
 
   max-height: 600px;
@@ -312,7 +312,7 @@ footer > a {
   pointer-events: all;
   outline: 1px solid rgb(245, 173, 125);
   outline-color: rgb(245, 173, 125);
-  height: 400px;
+  height: 300px;
   border-radius: 10px;
 }
 .project-list > li:hover {
@@ -378,7 +378,7 @@ footer > a {
   }
 }
 .project-image {
-  height: 400px;
+  height: 100%;
   width: 100%;
   position: absolute;
   z-index: -1;
@@ -433,6 +433,20 @@ footer > a {
   }
   #intro-text {
     font-size: large;
+  }
+  .project-list {
+    width: 90%;
+    justify-content: flex-start;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 30px;
+    padding: 20px;
+    scroll-snap-type: x mandatory;
+    
+  }
+  .project-list > li {
+    min-width: 250px;
+    scroll-snap-align: center;
   }
 }
 
