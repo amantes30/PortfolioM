@@ -224,6 +224,25 @@
   min-width: 60px;
   z-index: 1;
 }
+.item.experience-item img{
+  width: 40%;
+  max-width: 200px;
+  object-fit: cover;
+}
+.item.experience-item ul{
+  width: 90%;
+  display: flex;  
+  justify-content: center;
+  
+}
+.item.experience-item ul li{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
 .skill-icons {
   width: 100%;
   object-fit: cover;
