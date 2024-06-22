@@ -7,3 +7,4 @@
 # This is my portfolio
 
 ![example branch parameter.](https://github.com/amantes30/OMStudio/actions/workflows/nodejs.yml/badge.svg?branch=master)
+[![NodeJS Action](https://github.com/amantes30/OMStudio/actions/workflows/nodejs.yml/badge.svg?event=push)](https://github.com/amantes30/OMStudio/actions/workflows/nodejs.yml)
