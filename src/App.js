@@ -19,14 +19,14 @@ function App() {
 
   return (
     <>
-      <video
+      {/* <video
         src="/logo.mp4"
         id="bg-video"
         muted
         autoPlay
         loop
         playsInline
-      ></video>
+      ></video> */}
       <Header />
       {user.firstname ? <ItemList user={user} /> : ""}
       <Footer />
