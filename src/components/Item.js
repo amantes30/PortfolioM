@@ -155,16 +155,20 @@ export function ProjectsItem() {
 }
 export function ExperienceItem({ experiences }) {
   var list = [];
-
+  
   experiences.map((experience) => {
     return list.push(
       <li key={uuidv4()}>
-        <a style={{ color: "white" }} href={"http://" + experience.link}>
-          <h2>{experience.organization}</h2>
+        <img src="https://git.amantes30.com/PNG/vswork-logo2024.png"/>
+        <div>
+        <a style={{ color: "white", textDecoration:"none"}} href={"https://" + experience.link}>
+          <h3>{experience.organization}</h3>
         </a>
 
         <p>{experience["job"]}</p>
         {experience.description}
+        </div>
+       
       </li>
     );
   });
@@ -172,6 +176,7 @@ export function ExperienceItem({ experiences }) {
   return (
     <div className="item experience-item">
       <h1 className="title gradient-colored-text">Internship</h1>
+      <hr/>
       <ul>{list}</ul>
     </div>
   );
