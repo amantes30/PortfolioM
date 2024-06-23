@@ -62,6 +62,7 @@
     rgb(245, 173, 125) 80%
   );
   background-repeat: no-repeat;
+  -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   letter-spacing: 5px;
@@ -185,12 +186,14 @@
   flex-direction: column;
   align-items: center;
 }
-
+:root {
+  --auto-scroll-max-width: 400px;
+}
 .skillitemist {
   display: flex;
   gap: 10px;
   justify-content: center;
-  max-width: 400px;
+  max-width: var(--auto-scroll-max-width);
   overflow: hidden;
   box-sizing: content-box;
   padding: 15px;
@@ -205,14 +208,15 @@
 .skillitemist.scrollable {
   justify-content: flex-start;
   pointer-events: none;
-  border-image: linear-gradient(
+  /* border-image: linear-gradient(
       to top,
       #312f2b 5%,
       #000000 15% 85%,
       #312f2b 95%
     )
     30;
-  border-image-slice: 1 fill;
+  border-image-slice: 1 fill; */
+  
 }
 
 .skillitemist.scrollable li {

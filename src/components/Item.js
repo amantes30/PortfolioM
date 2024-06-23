@@ -99,8 +99,9 @@ export function AboutMeItem({ username, profession, nationality }) {
       <h1 className="gradient-colored-text" id="aboutmetext">
         {username}
       </h1>
-      <h2 className="gradient-colored-text">{nationality}</h2>
-      <p id="intro-text" className="gradient-colored-text">Software Engineer</p>
+      <h2 className="gradient-colored-text">{">"+nationality}</h2>
+      <h2 id="intro-text" className="gradient-colored-text">{">"}Software Engineer</h2>
+      <h2 className="gradient-colored-text">{">_"}</h2>
     </div>
   );
 }
@@ -203,7 +204,7 @@ export function SkillItem({ skills }) {
         break;
       case "framework":
         list2.push(
-          <li key={uuidv4()}>
+          <li key={uuidv4()} className={skill.text + "logo"}>
             <a href={skill.link} key={uuidv4()}>
               <img
                 className="skill-icons shadowed"
@@ -216,7 +217,7 @@ export function SkillItem({ skills }) {
         break;
       case "tool":
         list3.push(
-          <li key={uuidv4()}>
+          <li key={uuidv4()} className={skill.text + "logo"}>
             <a href={skill.link} key={uuidv4()}>
               <img
                 className="skill-icons shadowed"
@@ -249,7 +250,7 @@ export function SkillItem({ skills }) {
 
         <section className="skill-section">
           <h2 className="gradient-colored-text">Tools</h2>
-          <ul className="skillitemist">{list3}</ul>
+          <ul className="skillitemist scrollable">{list3}{list3}</ul>
         </section>
 
         {/* <p>3D modelling (3ds Max)</p> */}
