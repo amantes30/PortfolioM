@@ -12,6 +12,7 @@ body {
   margin: 0;
   padding: 0;
   background-color: #0a090c;
+  overflow: hidden;
 }
 
 #root {
@@ -26,7 +27,7 @@ body {
 }
 header {
   position: absolute;
-  right: 0;
+  
   width: 100%;
   display: flex;
   justify-content: space-between;

@@ -20,7 +20,7 @@
   opacity: 0;
   transition: 1s ease-in-out;
   cursor: pointer;
-  position: absolute;
+  position: relative;
   transform: translateY(-200px);
   pointer-events: all;
 }
@@ -28,6 +28,7 @@
   opacity: 1;
   transform: translateY(0);
 }
+
 .listdropdown {
   display: none;
 }
@@ -104,14 +105,55 @@
   }
 }
 .logo-img {
-  max-width: 170px;
-  position: absolute;
+  max-width: 100px;
+  position: relative;
   right: 0;
 }
 .logo-img img {
   object-fit: cover;
   width: 100%;
+  height: 100%;
   filter: drop-shadow(1px 1px 1px white);
+}
+.logo-img img:hover{
+  filter: drop-shadow(0px 0px 5px rgb(245, 173, 125));
+}
+.my-dropdown-menu{
+  position: relative;
+  height: 100%;
+}
+.my-dropdown-menu .opener{
+  cursor: pointer;
+  height: 100%;
+}
+
+.my-dropdown-menu .options-list{
+  position: absolute;
+  top: 100%;
+  padding: 0;
+  margin: 0;
+  width: 200px;
+  background: linear-gradient(to right, rgb(255 225 205 / 33%) 0%, rgb(255 246 231 / 34%) 50%, rgb(255 225 205 / 33%) 80%);
+  padding: 10px;
+  border-radius: 10px;
+  right: 0;
+  font-family: Yeezy;
+  transition: 250ms ease-in-out;
+}
+.my-dropdown-menu .options-list.off{
+  transform: translateX(500px);
+}
+.my-dropdown-menu .options-list li{
+  padding: 10px;
+  border-bottom: 1px solid white;
+}
+.my-dropdown-menu .options-list li a{
+  text-decoration: none;
+  color: gold;
+  
+}
+.my-dropdown-menu .options-list li a:hover{
+  color: white;
 }
 /* main content*/
 .wrapper {
@@ -353,6 +395,7 @@ footer > a {
   height: 100%;
   width: 100%;
   position: relative;
+  margin: 0;
 }
 .project-preview a {
   text-decoration: none;
@@ -427,6 +470,9 @@ footer > a {
     width: 100%;
     height: 100%;
   }
+  .logo-img {
+    max-width: 50px;
+  }
   .item:not(.show) {
     /* animation: unset */
   }
@@ -475,7 +521,7 @@ footer > a {
 
 /* CUSTOM SCROLLBAL */
 ::-webkit-scrollbar {
-  width: 15px;
+  width: 5px;
   background-color: transparent;
 }
 
