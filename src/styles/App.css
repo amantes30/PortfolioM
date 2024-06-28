@@ -24,14 +24,14 @@ body {
   justify-content: space-between;
   color: white;
   background-color: #0a090c;
+  overflow: hidden;
 }
 header {
-  position: absolute;
-  
+  position: absolute;  
   width: 100%;
   display: flex;
   justify-content: space-between;
-  padding: 10px;
+  padding: 5px;
   height: 100px;
   z-index: 2;
 }

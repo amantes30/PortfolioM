@@ -45,47 +45,38 @@ export function Hobbies() {
 }
 
 export function AboutMeItem({ username, profession, nationality }) {
-
-  
-  useEffect(()=>{
+  useEffect(() => {
     const intro = document.getElementById("intro-text");
-    
-  
-//   const skillList = [
-//     "Unity Game Developer",
-//     "Web Developer",
-//     "Master's Student",
-//     "Software Engineer",
-//   ];
-//   function printwithInterval(items, index){
-    
-//     if(index < items.length){     
-//       setTimeout(()=>{        
-              
-     
-        
-//         printwithInterval(items, index+1);
-//         console.log(items[index]); 
-//         intro.innerText = items[index]
-       
-//       }, 4000)
-      
-//     }
-//     else{
-//       intro.style.animation = "unset"
-//     }
-  
-    
-   
-//   }
-//  printwithInterval(skillList, 0)
-  },[])
-  
 
+    //   const skillList = [
+    //     "Unity Game Developer",
+    //     "Web Developer",
+    //     "Master's Student",
+    //     "Software Engineer",
+    //   ];
+    //   function printwithInterval(items, index){
+
+    //     if(index < items.length){
+    //       setTimeout(()=>{
+
+    //         printwithInterval(items, index+1);
+    //         console.log(items[index]);
+    //         intro.innerText = items[index]
+
+    //       }, 4000)
+
+    //     }
+    //     else{
+    //       intro.style.animation = "unset"
+    //     }
+
+    //   }
+    //  printwithInterval(skillList, 0)
+  }, []);
 
   // fix to get name and profession
   return (
-    <div className="item aboutme" >
+    <div className="item aboutme">
       <div className="pfp">
         <img
           style={{ objectFit: "cover", pointerEvents: "none" }}
@@ -93,14 +84,15 @@ export function AboutMeItem({ username, profession, nationality }) {
           height={"100%"}
           alt="pfp"
           src="/image/1024x1024.png"
-          
         ></img>
       </div>
       <h1 className="gradient-colored-text" id="aboutmetext">
         {username}
       </h1>
-      <h2 className="gradient-colored-text">{">"+nationality}</h2>
-      <h2 id="intro-text" className="gradient-colored-text">{">"}Software Engineer</h2>
+      <h2 className="gradient-colored-text">{">" + nationality}</h2>
+      <h2 id="intro-text" className="gradient-colored-text">
+        {">"}Software Engineer
+      </h2>
       <h2 className="gradient-colored-text">{">_"}</h2>
     </div>
   );
@@ -146,9 +138,15 @@ export function ProjectsItem() {
         <option value={4}>Photographer Portfolio</option>
       </select> */}
       <ul className="project-list">
-        <li><PhotograptherPortfolio /></li>
-        <li><WeatherForecastProject/></li>
-        <li><MovieSearchLink /></li>
+        <li>
+          <PhotograptherPortfolio />
+        </li>
+        <li>
+          <WeatherForecastProject />
+        </li>
+        <li>
+          <MovieSearchLink />
+        </li>
       </ul>
       {/* {myitem} */}
     </div>
@@ -156,20 +154,22 @@ export function ProjectsItem() {
 }
 export function ExperienceItem({ experiences }) {
   var list = [];
-  
+
   experiences.map((experience) => {
     return list.push(
       <li key={uuidv4()}>
-        <img src="https://git.amantes30.com/PNG/vswork-logo2024.png"/>
+        <img src="https://git.amantes30.com/PNG/vswork-logo2024.png" />
         <div>
-        <a style={{ color: "white", textDecoration:"none"}} href={"https://" + experience.link}>
-          <h3>{experience.organization}</h3>
-        </a>
+          <a
+            style={{ color: "white", textDecoration: "none" }}
+            href={"https://" + experience.link}
+          >
+            <h3>{experience.organization}</h3>
+          </a>
 
-        <p>{experience["job"]}</p>
-        {experience.description}
+          <p>{experience["job"]}</p>
+          {experience.description}
         </div>
-       
       </li>
     );
   });
@@ -177,7 +177,7 @@ export function ExperienceItem({ experiences }) {
   return (
     <div className="item experience-item">
       <h1 className="title gradient-colored-text">Internship</h1>
-      <hr/>
+      <hr />
       <ul>{list}</ul>
     </div>
   );
@@ -234,7 +234,11 @@ export function SkillItem({ skills }) {
   });
   return (
     <>
-      <div className="item skill-item">
+      <div className="item skills">
+        <div className="skills-animoji">
+          <img src="/image/animoji.png"></img>
+        </div>
+
         <section className="skill-section">
           <h2 className="gradient-colored-text">Programming languages</h2>
           <ul className="skillitemist scrollable">
@@ -250,7 +254,10 @@ export function SkillItem({ skills }) {
 
         <section className="skill-section">
           <h2 className="gradient-colored-text">Tools</h2>
-          <ul className="skillitemist scrollable">{list3}{list3}</ul>
+          <ul className="skillitemist scrollable">
+            {list3}
+            {list3}
+          </ul>
         </section>
 
         {/* <p>3D modelling (3ds Max)</p> */}

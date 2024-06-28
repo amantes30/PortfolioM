@@ -22,12 +22,14 @@ function Header() {
           <p>Amanuel</p>
           <p>Age: 24</p>
         </div>
-        <div className="listdropdown"></div>
+        
       </div>
       <div className="my-dropdown-menu">
         <div className="logo-img opener">
           <img src="https://git.amantes30.com/SVG/logo(new).svg" alt="" />
           <ul className="options-list off">
+            <p>Very Dangerous links :)</p>
+            <hr/>
             <li>
               <a href="#home">Home</a>
             </li>

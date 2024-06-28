@@ -20,7 +20,7 @@
   opacity: 0;
   transition: 1s ease-in-out;
   cursor: pointer;
-  position: relative;
+ 
   transform: translateY(-200px);
   pointer-events: all;
 }
@@ -142,6 +142,7 @@
 }
 .my-dropdown-menu .options-list.off{
   transform: translateX(500px);
+  display: none;
 }
 .my-dropdown-menu .options-list li{
   padding: 10px;
@@ -196,8 +197,8 @@
 
   position: relative;
 
-  transform: translateY(720px);
-  -webkit-transform: translateY(720px);
+  transform: translateX(720px);
+  -webkit-transform: translateX(720px);
 
   opacity: 0;
   scale: 1;
@@ -215,14 +216,14 @@
 }
 @keyframes appear {
   to {
-    transform: translateY(0);
-    -webkit-transform: translateY(0);
+    transform: translateX(0);
+    -webkit-transform: translateX(0);
     opacity: 1;
   }
 }
 
 .skill-section {
-  width: 100%;
+  width: 50%;
   display: flex;
   justify-content: center;
   flex-direction: column;
@@ -247,6 +248,9 @@
     #0a090c 90%
   );
 }
+.item.skills {
+  position: relative;
+}
 .skillitemist.scrollable {
   justify-content: flex-start;
   pointer-events: none;
@@ -260,7 +264,19 @@
   border-image-slice: 1 fill; */
   
 }
-
+.skills-animoji{
+  position: absolute;
+  width: 300px;
+  left: 0;
+  
+  transform: translateX(-300px);
+  animation: appear 250ms linear forwards;
+  animation-timeline: view(70% 20%);
+  
+}
+.skills-animoji img{
+  width: 100%;
+}
 .skillitemist.scrollable li {
   box-sizing: content-box;
   animation: scroll linear 5s infinite;
@@ -488,6 +504,10 @@ footer > a {
   }
   .item.name {
     width: 90%;
+  }
+  .skills-animoji{
+    left: unset;
+    width: 100px;
   }
   .pfp {
     animation: unset;
