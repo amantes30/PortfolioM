@@ -5,6 +5,7 @@ import {
   WeatherForecastProject,
   PhotograptherPortfolio,
   MovieSearchLink,
+  Translator,
 } from "./Projects/Projects";
 
 export function Hobbies() {
@@ -45,39 +46,9 @@ export function Hobbies() {
 }
 
 export function AboutMeItem({ username, profession, nationality }) {
-  useEffect(() => {
-    const intro = document.getElementById("intro-text");
-
-    //   const skillList = [
-    //     "Unity Game Developer",
-    //     "Web Developer",
-    //     "Master's Student",
-    //     "Software Engineer",
-    //   ];
-    //   function printwithInterval(items, index){
-
-    //     if(index < items.length){
-    //       setTimeout(()=>{
-
-    //         printwithInterval(items, index+1);
-    //         console.log(items[index]);
-    //         intro.innerText = items[index]
-
-    //       }, 4000)
-
-    //     }
-    //     else{
-    //       intro.style.animation = "unset"
-    //     }
-
-    //   }
-    //  printwithInterval(skillList, 0)
-  }, []);
-
-  // fix to get name and profession
   return (
     <div className="item aboutme">
-      <div className="pfp">
+      <div className="pfp" style={{animationTimeline: 'view(10% 90%)'}}>
         <img
           style={{ objectFit: "cover", pointerEvents: "none" }}
           width={"100%"}
@@ -89,9 +60,18 @@ export function AboutMeItem({ username, profession, nationality }) {
       <h1 className="gradient-colored-text" id="aboutmetext">
         {username}
       </h1>
-      <h2 className="gradient-colored-text">{">" + nationality}</h2>
+      <h2 className="gradient-colored-text degree" onMouseEnter={()=>{
+        document.getElementById("degree-img").style.scale = "1";
+      }
+      } onMouseLeave={()=>{
+        document.getElementById("degree-img").style.scale = "0";
+      }}>{">" + profession}
+        <div id="degree-img">
+          <img src="/image/degree.png" />
+        </div>
+      </h2>
       <h2 id="intro-text" className="gradient-colored-text">
-        {">"}Software Engineer
+        {">"}{nationality}
       </h2>
       <h2 className="gradient-colored-text">{">_"}</h2>
     </div>
@@ -126,17 +106,7 @@ export function ProjectsItem() {
   return (
     <div className="item projects-item">
       <h1 className="title gradient-colored-text">Projects</h1>
-      {/* <select
-        title="project-select"
-        defaultValue={viewProject}
-        className="project-dropdown-select"
-        onChange={(e) => setView(parseInt(e.target.value))}
-      >
-        <option value={1}>Movie Search</option>
-        <option value={2}>Movie Player</option>
-        <option value={3}>7-Day weather forecast</option>
-        <option value={4}>Photographer Portfolio</option>
-      </select> */}
+      <hr />
       <ul className="project-list">
         <li>
           <PhotograptherPortfolio />
@@ -146,6 +116,21 @@ export function ProjectsItem() {
         </li>
         <li>
           <MovieSearchLink />
+        </li>
+        <li>
+          <Translator />
+        </li>
+        <li>
+          <PhotograptherPortfolio />
+        </li>
+        <li>
+          <WeatherForecastProject />
+        </li>
+        <li>
+          <MovieSearchLink />
+        </li>
+        <li>
+          <Translator />
         </li>
       </ul>
       {/* {myitem} */}
@@ -235,7 +220,7 @@ export function SkillItem({ skills }) {
   return (
     <>
       <div className="item skills">
-        <div className="skills-animoji">
+        <div className="skills-animoji" style={{animationTimeline: 'view(70% 20%)'}}>
           <img src="/image/animoji.png"></img>
         </div>
 

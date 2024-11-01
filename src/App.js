@@ -18,15 +18,23 @@ function App() {
       isAdmin: true,
     };
 
-    axios
-      .get("https://apii.amantes30.com/info", { params })
-      .then((res) => {
-        setLoadStatus(false);
-        setUser(res.data[0]);
-      })
-      .catch((err) => {
-        console.log("Error " + err);
-      });
+    // axios
+    //   .get("https://api.amantes30.com/info", { params })
+    //   .then((res) => {
+    //     setLoadStatus(false);
+    //     setUser(res.data[0]);
+    //     console.log(res.data[0]);
+    //   })
+    //   .catch((err) => {
+    //     console.log("Error " + err);
+    //   });
+    axios.get('/data.json').then((res)=>{
+      setLoadStatus(false);
+      setUser(res.data[0])
+
+    }).catch((err) =>{
+      console.log(err)
+    })
   };
   useEffect(() => {
     getData();

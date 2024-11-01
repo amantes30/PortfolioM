@@ -20,7 +20,7 @@
   opacity: 0;
   transition: 1s ease-in-out;
   cursor: pointer;
- 
+
   transform: translateY(-200px);
   pointer-events: all;
 }
@@ -93,6 +93,24 @@
   filter: blur(10px);
   color: transparent;
 }
+.degree {
+  position: relative;
+}
+.degree #degree-img {
+  position: absolute;
+  width: 500px;
+  height: 350px;
+  top: 0;
+  transition: 500ms ease-in-out;
+  transform: translateX(100%);
+  scale: 0;
+}
+.degree img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: drop-shadow(1px 1px 1px white);
+}
 @keyframes anim {
   0% {
     filter: blur(0px);
@@ -115,58 +133,62 @@
   height: 100%;
   filter: drop-shadow(1px 1px 1px white);
 }
-.logo-img img:hover{
+.logo-img img:hover {
   filter: drop-shadow(0px 0px 5px rgb(245, 173, 125));
 }
-.my-dropdown-menu{
+.my-dropdown-menu {
   position: relative;
   height: 100%;
 }
-.my-dropdown-menu .opener{
+.my-dropdown-menu .opener {
   cursor: pointer;
   height: 100%;
 }
 
-.my-dropdown-menu .options-list{
+.my-dropdown-menu .options-list {
   position: absolute;
   top: 100%;
   padding: 0;
   margin: 0;
   width: 200px;
-  background: linear-gradient(to right, rgb(255 225 205 / 33%) 0%, rgb(255 246 231 / 34%) 50%, rgb(255 225 205 / 33%) 80%);
+  background: linear-gradient(
+    to right,
+    rgb(255 225 205 / 33%) 0%,
+    rgb(255 246 231 / 34%) 50%,
+    rgb(255 225 205 / 33%) 80%
+  );
   padding: 10px;
   border-radius: 10px;
   right: 0;
   font-family: Yeezy;
   transition: 250ms ease-in-out;
 }
-.my-dropdown-menu .options-list.off{
+.my-dropdown-menu .options-list.off {
   transform: translateX(500px);
   display: none;
 }
-.my-dropdown-menu .options-list li{
+.my-dropdown-menu .options-list li {
   padding: 10px;
   border-bottom: 1px solid white;
 }
-.my-dropdown-menu .options-list li a{
+.my-dropdown-menu .options-list li a {
   text-decoration: none;
   color: gold;
-  
 }
-.my-dropdown-menu .options-list li a:hover{
+.my-dropdown-menu .options-list li a:hover {
   color: white;
 }
 /* main content*/
 .wrapper {
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  overflow: clip;
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
 }
 .pfp {
-  -webkit-animation: zoomin linear forwards;
   animation: zoomin linear forwards;
+  -webkit-animation: zoomin linear forwards;
   animation-timeline: view(10% 90%);
   width: 100%;
   height: 100%;
@@ -262,19 +284,17 @@
     )
     30;
   border-image-slice: 1 fill; */
-  
 }
-.skills-animoji{
+.skills-animoji {
   position: absolute;
   width: 300px;
   left: 0;
-  
+
   transform: translateX(-300px);
   animation: appear 250ms linear forwards;
   animation-timeline: view(70% 20%);
-  
 }
-.skills-animoji img{
+.skills-animoji img {
   width: 100%;
 }
 .skillitemist.scrollable li {
@@ -286,18 +306,17 @@
   min-width: 60px;
   z-index: 1;
 }
-.item.experience-item img{
+.item.experience-item img {
   width: 40%;
   max-width: 200px;
   object-fit: cover;
 }
-.item.experience-item ul{
+.item.experience-item ul {
   width: 90%;
-  display: flex;  
+  display: flex;
   justify-content: center;
-  
 }
-.item.experience-item ul li{
+.item.experience-item ul li {
   width: 100%;
   display: flex;
   justify-content: center;
@@ -320,19 +339,6 @@
 
 .projects-item {
   gap: 15px;
-}
-.project-dropdown-select {
-  padding: 15px;
-  border-radius: 5px;
-  text-align: center;
-  background-color: transparent;
-  color: white;
-  font-size: 1.5em;
-  width: 90%;
-  max-width: 500px;
-}
-.project-dropdown-select option {
-  background-color: black;
 }
 
 .load-wrapper {
@@ -376,29 +382,54 @@ footer > a {
 }
 .project-list {
   display: flex;
-  width: 90%;
+  flex-direction: row;
+
+  width: 1200px;
   align-items: center;
-  overflow-x: scroll;
+  overflow-x: hidden;
+  box-sizing: content-box;
+  justify-content: flex-start;
+  height: 220px;
+  box-sizing: content-box;
   gap: 10px;
-  padding: 5px;
-  flex-wrap: wrap;
-  justify-content: center;
+  pointer-events: none;
 }
 .project-list > li {
-  width: 400px;
-  max-width: 80%;
+  width: 300px;
+  min-width: 300px;
+  animation: scrollP linear 10s infinite;
 
-  max-height: 600px;
   cursor: pointer;
   pointer-events: all;
   outline: 1px solid rgb(245, 173, 125);
   outline-color: rgb(245, 173, 125);
-  height: 300px;
+  height: 200px;
   border-radius: 10px;
+  box-sizing: content-box;
+  transition: 150ms ease-in-out;
+}
+
+@keyframes scrollP {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-1240px);
+  }
+}
+@keyframes scrollPh {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-1220px);
+  }
 }
 .project-list > li:hover {
   outline: 2px solid rgb(245, 173, 125);
   outline-style: outset;
+  /* scale: 1.01; */
+  translate: 0 -5px;
 }
 .project-preview {
   width: "100%";
@@ -430,18 +461,7 @@ footer > a {
   animation: disappear 250ms linear forwards;
 }
 .project-preview figcaption {
-  /* height: 100%;
-  width: 100%;
-  
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: 250ms ease-in-out;
-  flex-wrap: wrap;
-  pointer-events: none;
-  transform-origin: left;
-  padding: 10px;
-  animation: disappear 250ms linear forwards; */
+
 }
 .project-preview.on a {
   opacity: 1;
@@ -505,7 +525,7 @@ footer > a {
   .item.name {
     width: 90%;
   }
-  .skills-animoji{
+  .skills-animoji {
     left: unset;
     width: 100px;
   }
@@ -524,18 +544,17 @@ footer > a {
     font-size: large;
   }
   .project-list {
-    width: 90%;
+    width: 1000px;
     justify-content: flex-start;
     flex-direction: row;
     flex-wrap: nowrap;
-    gap: 30px;
-    padding: 20px;
-    scroll-snap-type: x mandatory;
+    gap: 5px;
     
   }
   .project-list > li {
-    min-width: 250px;
-    scroll-snap-align: center;
+    width: 250px;
+    
+    animation: scrollPh linear 5s infinite;
   }
 }
 

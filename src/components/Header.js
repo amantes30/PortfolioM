@@ -6,11 +6,11 @@ function Header() {
     nameCard.addEventListener("click", () => {
       nameCard.classList.toggle("open");
     });
-    const navBaropener = document.querySelector(".logo-img");
-    const listofNav = document.querySelector(".options-list");
-    navBaropener.addEventListener("click", () => {
-      listofNav.classList.toggle("off");
-    });
+    // const navBaropener = document.querySelector(".logo-img");
+    // const listofNav = document.querySelector(".options-list");
+    // navBaropener.addEventListener("click", () => {
+    //   listofNav.classList.toggle("off");
+    // });
   }, []);
   return (
     <header>
@@ -24,7 +24,7 @@ function Header() {
         </div>
         
       </div>
-      <div className="my-dropdown-menu">
+      {/* <div className="my-dropdown-menu">
         <div className="logo-img opener">
           <img src="https://git.amantes30.com/SVG/logo(new).svg" alt="" />
           <ul className="options-list off">
@@ -44,7 +44,7 @@ function Header() {
             </li>
           </ul>
         </div>
-      </div>
+      </div> */}
     </header>
   );
 }

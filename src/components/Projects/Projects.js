@@ -37,6 +37,15 @@ export function WeatherForecastProject() {
     />
   );
 }
+export function Translator() {
+  return (
+    <PreviewCard
+      description="Translator website that uses Google's API to translate text"
+      link="https://my-repo-six-lyart.vercel.app"
+      imageLink="/image/translator.png"
+    />
+  );
+}
 export function PreviewCard({ description, imageLink, link }) {
   return (
     <>
