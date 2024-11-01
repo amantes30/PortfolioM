@@ -48,7 +48,7 @@ export function Hobbies() {
 export function AboutMeItem({ username, profession, nationality }) {
   return (
     <div className="item aboutme">
-      <div className="pfp" style={{animationTimeline: 'view(10% 90%)'}}>
+      <div className="pfp" style={{ animationTimeline: "view(10% 90%)" }}>
         <img
           style={{ objectFit: "cover", pointerEvents: "none" }}
           width={"100%"}
@@ -60,18 +60,23 @@ export function AboutMeItem({ username, profession, nationality }) {
       <h1 className="gradient-colored-text" id="aboutmetext">
         {username}
       </h1>
-      <h2 className="gradient-colored-text degree" onMouseEnter={()=>{
-        document.getElementById("degree-img").style.scale = "1";
-      }
-      } onMouseLeave={()=>{
-        document.getElementById("degree-img").style.scale = "0";
-      }}>{">" + profession}
+      <h2
+        className="gradient-colored-text degree"
+        onMouseEnter={() => {
+          document.getElementById("degree-img").style.scale = "1";
+        }}
+        onMouseLeave={() => {
+          document.getElementById("degree-img").style.scale = "0";
+        }}
+      >
+        {">" + profession}
         <div id="degree-img">
           <img src="/image/degree.png" />
         </div>
       </h2>
       <h2 id="intro-text" className="gradient-colored-text">
-        {">"}{nationality}
+        {">"}
+        {nationality}
       </h2>
       <h2 className="gradient-colored-text">{">_"}</h2>
     </div>
@@ -220,7 +225,10 @@ export function SkillItem({ skills }) {
   return (
     <>
       <div className="item skills">
-        <div className="skills-animoji" style={{animationTimeline: 'view(70% 20%)'}}>
+        <div
+          className="skills-animoji"
+          style={{ animationTimeline: "view(70% 20%)" }}
+        >
           <img src="/image/animoji.png"></img>
         </div>
 
