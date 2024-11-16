@@ -1,5 +1,3 @@
-import VSButton from "../VSButton";
-
 export function MoviePlayer() {
   let movieUrl = "tt0133093";
   return (
@@ -77,14 +75,13 @@ export function PhotograptherPortfolio() {
 }
 
 function handleHover(e) {
-  console.log(e.target);
   if (e.type === "mouseover") {
     //console.log("Mouse is still on the element");
-    if(e.target.classList.contains("on")) return;
+    if (e.target.classList.contains("on")) return;
     e.target.classList.add("on");
   } else if (e.type === "mouseout") {
     //console.log("Mouse is no longer on the element");
-    if(!e.target.classList.contains("on")) return;
+    if (!e.target.classList.contains("on")) return;
     e.target.classList.remove("on");
   }
 }

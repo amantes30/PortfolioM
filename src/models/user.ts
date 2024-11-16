@@ -1,18 +1,13 @@
 class User {
-  idinfo : idinfo[];
-  
+  idinfo: idinfo[];
+
   skills: Skill[];
   experiences: Experience[];
   projects: string;
   aboutme: string;
   contact: string[];
   hobbies: string[];
-  constructor(
-    idinfo:{},
-    aboutme: string,
-    experiences: [],
-    skills: []
-  ) {}
+  constructor(idinfo: {}, aboutme: string, experiences: [], skills: []) {}
 }
 class idinfo {
   constructor(

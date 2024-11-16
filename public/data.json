@@ -1,12 +1,13 @@
 [
   {
-    "idinfo": 
-      [{
+    "idinfo": [
+      {
         "firstname": "Amanuel",
         "lastname": "",
         "profession": "Software Engineer",
         "nationality": "Ethiopian"
-      }],
+      }
+    ],
     "skills": [
       {
         "text": "HTML",
@@ -110,7 +111,7 @@
         "organization": "Nanjing Weisaike Network Technology Co., Ltd. (VS · work)",
         "link": "www.vswork.com",
         "job": "VR Game Developer Intern (2020 - 2022)",
-        "description": "Using company SDK, VSVRSDK, in developing a multiplayer enviroment.",
+        "description": "Game Development with Unity3D Game Engine and 3D modeling training in Autodesk 3DsMax",
         "logoUrl": "https://git.amantes30.com/PNG/vswork-logo2024.png"
       }
     ],
@@ -128,9 +129,6 @@
     ],
     "hobbies": ["Soccer", "Table Tennis", "Music", "Video Editing"],
     "languages": ["Amharic", "English", "Chinese"],
-    "Certifications": [
-      "FreeCodeCamp",
-      "Udemy"
-    ]
+    "Certifications": ["FreeCodeCamp", "Udemy"]
   }
 ]

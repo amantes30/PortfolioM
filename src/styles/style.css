@@ -50,6 +50,7 @@
   outline-width: 3px;
   border-radius: 50%;
 }
+
 .info p {
   font-family: "Yeezy";
   margin: 0;
@@ -67,16 +68,28 @@
   background-clip: text;
   color: transparent;
   letter-spacing: 5px;
+  filter: drop-shadow(9px 10px 4px black);
 }
 #aboutmetext {
   font-size: 9em;
-  transform: translateY(-1000px);
-  animation: pop-in-top 1s linear forwards;
+  color: transparent;
+  animation: colorr 5s linear infinite;
   pointer-events: none;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  background-size: 200% 200%;
 }
-@keyframes pop-in-top {
-  to {
-    transform: translate(0);
+@keyframes colorr {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
   }
 }
 #aboutmetext span {
@@ -180,6 +193,7 @@
 }
 /* main content*/
 .wrapper {
+  position: fixed;
   width: 100%;
   height: 100%;
   overflow: clip;
@@ -197,6 +211,15 @@
   pointer-events: none;
   object-fit: cover;
   z-index: -1;
+  background-color: #464646;
+  
+}
+.pfp img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: drop-shadow(19px 10px 10px black);
+
 }
 @keyframes zoomin {
   from {
@@ -461,7 +484,6 @@ footer > a {
   animation: disappear 250ms linear forwards;
 }
 .project-preview figcaption {
-
 }
 .project-preview.on a {
   opacity: 1;
@@ -500,7 +522,7 @@ footer > a {
 }
 @media (max-width: 768px) {
   .wrapper {
-    padding: 10px;
+    /* padding: 10px; */
   }
   .item {
     width: 100%;
@@ -533,12 +555,12 @@ footer > a {
     animation: unset;
     width: 100%;
     height: 50%;
-    position: relative;
+    position: absolute;
   }
   .pfp img {
-    border-radius: 10px;
+    /* border-radius: 10px;
     outline-color: rgb(245, 173, 125);
-    outline-style: outset;
+    outline-style: outset; */
   }
   #intro-text {
     font-size: large;
@@ -549,12 +571,11 @@ footer > a {
     flex-direction: row;
     flex-wrap: nowrap;
     gap: 5px;
-    
   }
   .project-list > li {
     width: 250px;
-    
-    animation: scrollPh linear 5s infinite;
+
+    animation: scrollPh linear 10s infinite;
   }
 }
 

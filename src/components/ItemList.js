@@ -1,10 +1,11 @@
-import { useEffect } from "react";
-import { AboutMeItem, ExperienceItem, ProjectsItem, SkillItem } from "./Item";
 
-function ItemList({ user }) {
+import { AboutMeItem, ChatBox, ExperienceItem, ProjectsItem, SkillItem } from "./Item";
+import "../styles/chat.css";
+
+function ItemList({ user, socket, setLoadStatus }) {
   return (
     <>
-      <div className="wrapper">
+      <main className="wrapper">
         <AboutMeItem
           username={user.idinfo[0].firstname}
           profession={user.idinfo[0].profession}
@@ -13,8 +14,11 @@ function ItemList({ user }) {
         <SkillItem skills={user.skills} />
         <ExperienceItem experiences={user.experiences} />
         <ProjectsItem projects={user.projects} />
-      </div>
+        <ChatBox socket={socket} setLoadStatus={setLoadStatus} />
+      </main>
     </>
   );
 }
 export default ItemList;
+
+
