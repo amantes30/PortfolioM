@@ -56,6 +56,7 @@ function App() {
     socket.on("setuser", (data) => {
       window.localStorage.setItem("email", data.email);
       window.localStorage.setItem("roomID", data.roomId);
+      setLoadStatus(false);
     });
     socket.on("admin-joined-room", (roomId) => {
       const chatForm = document.getElementById("chat-form");
@@ -63,6 +64,7 @@ function App() {
       const li = document.createElement("li");
       const p = document.createElement("p");
       p.textContent = `Aman has joined you`;
+      
 
       li.appendChild(p);
       messages.appendChild(li);

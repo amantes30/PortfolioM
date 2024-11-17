@@ -326,50 +326,51 @@ export function ChatBox({ socket, setLoadStatus }) {
                 input.readOnly = true;
                 setLoadStatus(true);
                 //verify email
-                const isVerified = await axios
-                  .get(
-                    `${process.env.REACT_APP_SERVER_URL}/verify-email?email=${e.target.email.value}`
-                  )
-                  .then((res) => {
-                    setLoadStatus(false);
-                    return res.data;
+                // const isVerified = await axios
+                //   .get(
+                //     `${process.env.REACT_APP_SERVER_URL}/verify-email?email=${e.target.email.value}`
+                //   )
+                //   .then((res) => {
+                //     setLoadStatus(false);
+                //     return res.data;
+                //   });
+
+                //if (isVerified) {
+                window.localStorage.setItem("email", e.target.email.value);
+               // window.localStorage.setItem("roomID", _roomID);
+
+                if (socket.connected) {
+                  socket.emit("setuser", {
+                    email: e.target.email.value,
+                    timeStamp: new Date().toISOString(),
                   });
-
-                if (isVerified) {
-                  window.localStorage.setItem("email", e.target.email.value);
-                  //window.localStorage.setItem("roomID", _roomID);
-
-                  if (socket.connected) {
-                    socket.emit("setuser", {
-                      email: e.target.email.value,
-                      timeStamp: new Date().toISOString(),
-                    });
-                    // welcome message
-                    const messages = document.getElementById("messages");
-                    const li = document.createElement("li");
-                    const p = document.createElement("p");
-                    p.textContent = `Welcome to the chat. Please give me a few seconds to connect to the server.\n Feel free to put in your inquiry, I can read it when I'm online. Please do not refresh your page. Chat history is only available on my end`;
-                    li.className = "msg";
-                    li.appendChild(p);
-                    messages.appendChild(li);
-                  } else {
-                    alert(
-                      "Server is down, This feature is not available at the moment"
-                    );
-                  }
-
-                  e.target.reset();
-                  e.target.style = "display:none";
-                  document.getElementById("chat-form").style = "display:flex";
+                  
+                  // welcome message
+                  const messages = document.getElementById("messages");
+                  const li = document.createElement("li");
+                  const p = document.createElement("p");
+                  p.textContent = `Welcome to the chat. Please give me a few seconds to connect to the server.\n Feel free to put in your inquiry, I can read it when I'm online. Please do not refresh your page. Chat history is only available on my end`;
+                  li.className = "msg";
+                  li.appendChild(p);
+                  messages.appendChild(li);
                 } else {
                   alert(
-                    `The email ${e.target.email.value} could not be verified. Please make sure you have entered the correct email.`
+                    "Server is down, This feature is not available at the moment"
                   );
-                  input.classList.toggle("loading");
-                  input.readOnly = false;
-
-                  e.target.reset();
                 }
+
+                e.target.reset();
+                e.target.style = "display:none";
+                document.getElementById("chat-form").style = "display:flex";
+                // } else {
+                //   alert(
+                //     `The email ${e.target.email.value} could not be verified. Please make sure you have entered the correct email.`
+                //   );
+                //   input.classList.toggle("loading");
+                //   input.readOnly = false;
+
+                //   e.target.reset();
+                // }
 
                 //socket.emit('setchat', e.target.email.value)
               }}
