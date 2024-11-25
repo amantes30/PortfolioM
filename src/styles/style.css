@@ -212,14 +212,12 @@
   object-fit: cover;
   z-index: -1;
   background-color: #464646;
-  
 }
 .pfp img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   filter: drop-shadow(19px 10px 10px black);
-
 }
 @keyframes zoomin {
   from {
@@ -360,10 +358,6 @@
   }
 }
 
-.projects-item {
-  gap: 15px;
-}
-
 .load-wrapper {
   position: absolute;
   z-index: 3;
@@ -380,7 +374,7 @@
 footer {
   width: 100%;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   position: absolute;
   bottom: 0;
@@ -393,34 +387,28 @@ footer > a {
 .shadowed {
   filter: drop-shadow(0px 0px 4px rgb(99, 98, 98));
 }
-.bi-linkedin {
-  cursor: pointer;
-}
-.LI-profile-badge.off {
-  transform: scaleX(0);
-}
-.LI-profile-badge {
-  position: absolute;
-  bottom: 20px;
+
+.projects-item {
+  gap: 15px;
+  height: fit-content;
 }
 .project-list {
-  display: flex;
-  flex-direction: row;
+  display: grid;
 
-  width: 1200px;
+  width: 90%;
   align-items: center;
-  overflow-x: hidden;
+  
   box-sizing: content-box;
-  justify-content: flex-start;
-  height: 220px;
   box-sizing: content-box;
-  gap: 10px;
+  gap: 5px;
   pointer-events: none;
+  padding: 5px;
+  max-width: 1000px;
 }
 .project-list > li {
-  width: 300px;
-  min-width: 300px;
-  animation: scrollP linear 10s infinite;
+  width: 50%;
+  /* min-width: 300px; */
+  /* animation: scrollP linear 10s infinite; */
 
   cursor: pointer;
   pointer-events: all;
@@ -430,6 +418,13 @@ footer > a {
   border-radius: 10px;
   box-sizing: content-box;
   transition: 150ms ease-in-out;
+  margin: 0;
+}
+.project-list > li:nth-of-type(even) {
+  justify-self: right;
+}
+.project-list > li:nth-of-type(even) .project-preview{
+  justify-content: flex-end;
 }
 
 @keyframes scrollP {
@@ -437,7 +432,7 @@ footer > a {
     transform: translateX(0);
   }
   to {
-    transform: translateX(-1240px);
+    transform: translateX(-1540px);
   }
 }
 @keyframes scrollPh {
@@ -445,15 +440,16 @@ footer > a {
     transform: translateX(0);
   }
   to {
-    transform: translateX(-1220px);
+    transform: translateX(-1520px);
   }
 }
 .project-list > li:hover {
   outline: 2px solid rgb(245, 173, 125);
   outline-style: outset;
   /* scale: 1.01; */
-  translate: 0 -5px;
+  translate: 0 -2px;
 }
+
 .project-preview {
   width: "100%";
   max-width: "1000px";
@@ -483,24 +479,32 @@ footer > a {
   padding: 10px;
   animation: disappear 250ms linear forwards;
 }
+
+
 .project-preview figcaption {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: 250ms ease-in-out;
+  background-color: rgba(0, 0, 0, 0.449);
+  backdrop-filter: blur(5px);
+}
+
+.project-preview figcaption p {
+  text-align: center;
+  letter-spacing: 1px;
+}
+.project-list > li:hover .project-preview figcaption{
+  opacity: 1;
 }
 .project-preview.on a {
   opacity: 1;
   animation: appearr 250ms linear forwards;
 }
-@keyframes appearr {
-  to {
-    opacity: 1;
-    backdrop-filter: brightness(0.2);
-  }
-}
-@keyframes disappear {
-  to {
-    opacity: 0;
-    backdrop-filter: brightness(0);
-  }
-}
+
 .project-image {
   height: 100%;
   width: 100%;
@@ -565,18 +569,31 @@ footer > a {
   #intro-text {
     font-size: large;
   }
-  .project-list {
-    width: 1000px;
-    justify-content: flex-start;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: 5px;
+  .projects-item{
+    height: fit-content;
   }
-  .project-list > li {
-    width: 250px;
+  .project-list > li{
+    height: 115px;
+    width: 100%;
+  }
+  .project-preview{
+    gap: 0;
+  }
+  .project-image{
+    width: 50%;
+    position: relative;
+  }
 
-    animation: scrollPh linear 10s infinite;
+  .project-preview figcaption{
+    width: 50%;
+    opacity: 1;
+    
   }
+  .project-preview figcaption p{
+    font-size: 0.5em;
+  }
+ 
+ 
 }
 
 /* CUSTOM SCROLLBAL */

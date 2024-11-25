@@ -1,30 +1,13 @@
 class User {
-  idinfo: idinfo[];
-
-  skills: Skill[];
-  experiences: Experience[];
-  projects: string;
+  idinfo: [];
+  skills: [];
+  experiences: [];
   aboutme: string;
-  contact: string[];
-  hobbies: string[];
-  constructor(idinfo: {}, aboutme: string, experiences: [], skills: []) {}
-}
-class idinfo {
-  constructor(
-    firstname: string,
-    lastname: string,
-    profession: string,
-    profileimgurl: string
-  ) {}
-}
-class Experience {
-  constructor(
-    public organization: string,
-    public job: string,
-    public description: string
-  ) {}
-}
-class Skill {
-  constructor(public text: string, public icon: string, public type: string) {}
+  constructor(data) {
+    this.idinfo = data.idinfo;
+    this.skills = data.skills;
+    this.experiences = data.experiences;
+    this.aboutme = data.aboutme;
+  }
 }
 export default User;

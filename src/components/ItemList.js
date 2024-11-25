@@ -1,24 +1,17 @@
-
-import { AboutMeItem, ChatBox, ExperienceItem, ProjectsItem, SkillItem } from "./Item";
+import {Item} from "./Item";
 import "../styles/chat.css";
 
-function ItemList({ user, socket, setLoadStatus }) {
+function ItemList({ itemInfo }) {
   return (
     <>
       <main className="wrapper">
-        <AboutMeItem
-          username={user.idinfo[0].firstname}
-          profession={user.idinfo[0].profession}
-          nationality={user.idinfo[0].nationality}
-        />
-        <SkillItem skills={user.skills} />
-        <ExperienceItem experiences={user.experiences} />
-        <ProjectsItem projects={user.projects} />
-        <ChatBox socket={socket} setLoadStatus={setLoadStatus} />
+        <Item itemInfo={itemInfo} type={"aboutme"} />
+        <Item itemInfo={itemInfo} type={"skills"} />
+        <Item itemInfo={itemInfo} type={"experience"} />
+        <Item itemInfo={itemInfo} type={"projects"} />
+        <Item itemInfo={itemInfo} type={"chatbox"} />
       </main>
     </>
   );
 }
 export default ItemList;
-
-

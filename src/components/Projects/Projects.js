@@ -1,3 +1,35 @@
+export function PreviewCard({ description, imageLink, link, style = {} }) {
+  return (
+    <>
+      <figure
+        className="project-preview"
+        onMouseOver={handleHover}
+        onMouseOut={handleHover}
+      >
+        <div className="project-image">
+          <img style={style} src={imageLink}></img>
+        </div>
+        <figcaption>
+          <p className="gradient-colored-text">{description}</p>
+        </figcaption>
+        <a href={link} target="_blank" rel="noopener noreferrer"></a>
+      </figure>
+    </>
+  );
+}
+
+function handleHover(e) {
+  if (e.type === "mouseover") {
+    //console.log("Mouse is still on the element");
+    if (e.target.classList.contains("on")) return;
+    e.target.classList.add("on");
+  } else if (e.type === "mouseout") {
+    //console.log("Mouse is no longer on the element");
+    if (!e.target.classList.contains("on")) return;
+    e.target.classList.remove("on");
+  }
+}
+
 export function MoviePlayer() {
   let movieUrl = "tt0133093";
   return (
@@ -25,63 +57,4 @@ export function MovieSearchLink() {
       imageLink="/image/moviesearch.png"
     />
   );
-}
-export function WeatherForecastProject() {
-  return (
-    <PreviewCard
-      description="This website uses 7Timer API to retrieve 7 day weather forecast for different cities"
-      link="https://weather-forecast-eta-seven.vercel.app"
-      imageLink="/image/weathersite.png"
-    />
-  );
-}
-export function Translator() {
-  return (
-    <PreviewCard
-      description="Translator website that uses Google's API to translate text"
-      link="https://translator-cj1.pages.dev"
-      imageLink="/image/translator.png"
-    />
-  );
-}
-export function PreviewCard({ description, imageLink, link }) {
-  return (
-    <>
-      <figure
-        className="project-preview"
-        onMouseOver={handleHover}
-        onMouseOut={handleHover}
-      >
-        <div className="project-image">
-          <img src={imageLink}></img>
-        </div>
-        <a href={link} target="_blank" rel="noopener noreferrer">
-          <figcaption>
-            <p>{description}</p>
-          </figcaption>
-        </a>
-      </figure>
-    </>
-  );
-}
-export function PhotograptherPortfolio() {
-  return (
-    <PreviewCard
-      description="This website integrates Unsplash's API to retrieve client's pictures and showcase in the portfolio"
-      link="https://yozz1.pages.dev"
-      imageLink="/image/yosias G.png"
-    />
-  );
-}
-
-function handleHover(e) {
-  if (e.type === "mouseover") {
-    //console.log("Mouse is still on the element");
-    if (e.target.classList.contains("on")) return;
-    e.target.classList.add("on");
-  } else if (e.type === "mouseout") {
-    //console.log("Mouse is no longer on the element");
-    if (!e.target.classList.contains("on")) return;
-    e.target.classList.remove("on");
-  }
 }

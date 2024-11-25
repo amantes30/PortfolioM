@@ -2,120 +2,120 @@
   {
     "idinfo": [
       {
-        "firstname": "Amanuel",
+        "firstname": "德米思",
         "lastname": "",
-        "profession": "Software Engineer",
-        "nationality": "Ethiopian"
+        "profession": "软件工程师",
+        "nationality": "埃塞俄比亚"
       }
     ],
     "skills": [
       {
         "text": "HTML",
-        "icon": "https://git.amantes30.com/SVG/html.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/html.svg",
         "type": "lang",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "CSS",
-        "icon": "https://git.amantes30.com/SVG/css.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/css.svg",
         "type": "lang",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "EJS",
-        "icon": "https://git.amantes30.com/SVG/ejs.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/ejs.svg",
         "type": "framework",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "Python",
-        "icon": "https://git.amantes30.com/SVG/python.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/python.svg",
         "type": "lang",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "Javascript",
-        "icon": "https://git.amantes30.com/SVG/javascript.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/javascript.svg",
         "type": "lang",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "NodeJS",
-        "icon": "https://git.amantes30.com/SVG/nodejs.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/nodejs.svg",
         "type": "framework",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "React",
-        "icon": "https://git.amantes30.com/PNG/logo192.png",
+        "icon": "https://amantes30.github.io/icons/PNG/logo192.png",
         "type": "framework",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "SQL",
-        "icon": "https://git.amantes30.com/SVG/sql.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/sql.svg",
         "type": "lang",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "MongoDB",
-        "icon": "https://git.amantes30.com/SVG/mongo.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/mongo.svg",
         "type": "framework",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "Unity",
-        "icon": "https://git.amantes30.com/SVG/unity.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/unity.svg",
         "type": "tool",
         "link": "https://github.com/amantes30?tab=repositories&q=&type=&language=c%23&sort="
       },
       {
         "text": "3dsMax",
-        "icon": "https://git.amantes30.com/PNG/3dsmax.png",
+        "icon": "https://amantes30.github.io/icons/PNG/3dsmax.png",
         "type": "tool",
         "link": "https://github.com/amantes30?tab=repositories"
       },
       {
         "text": "VScode",
-        "icon": "https://git.amantes30.com/SVG/vscode.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/vscode.svg",
         "type": "tool",
         "link": ""
       },
       {
         "text": "Canva",
-        "icon": "https://git.amantes30.com/SVG/canva.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/canva.svg",
         "type": "tool",
         "link": ""
       },
       {
         "text": "Appium",
-        "icon": "https://git.amantes30.com/SVG/appium.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/appium.svg",
         "type": "tool",
         "link": ""
       },
       {
         "text": "Azure",
-        "icon": "https://git.amantes30.com/SVG/azure.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/azure.svg",
         "type": "tool",
         "link": ""
       },
       {
         "text": "CSharp",
-        "icon": "https://git.amantes30.com/SVG/csharp.svg",
+        "icon": "https://amantes30.github.io/icons/SVG/csharp.svg",
         "type": "lang",
         "link": "lang"
       }
     ],
     "experiences": [
       {
-        "organization": "Nanjing Weisaike Network Technology Co., Ltd. (VS · work)",
+        "organization": " VS·work",
         "link": "www.vswork.com",
-        "job": "VR Game Developer Intern (2020 - 2022)",
-        "description": "Game Development with Unity3D Game Engine and 3D modeling training in Autodesk 3DsMax",
-        "logoUrl": "https://git.amantes30.com/PNG/vswork-logo2024.png"
+        "job": "VR游戏开发实习生（2020-2022）",
+        "description": "使用Unity3D游戏引擎进行游戏开发，并在Autodesk 3DsMax中进行3D建模培训",
+        "logoUrl": "https://amantes30.github.io/icons/PNG/vswork-logo2024.png"
       }
     ],
-    "projects": "",
+    "项目": "",
     "aboutme": "A student in Nanjing University of Aeronautics and Astronautics, seeking a challenging role to leverage my skills and contribute to real-world projects.",
     "contacts": [
       {
