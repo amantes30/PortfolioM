@@ -148,8 +148,8 @@
   height: 50px;
 }
 
-#chat-form input,
-#hidden-chat-form input {
+#chat-form .form-control,
+#hidden-chat-form .form-control {
   width: 85%;
   border: 2px solid transparent;
   font-size: 1rem;
@@ -219,6 +219,33 @@
   font-family: Yeezy;
 }
 
+.blink-underscore{
+  animation: blink 1s infinite;
+  color: transparent;
+  background: linear-gradient(
+    to right,
+    rgb(245, 173, 125) 0%,
+    rgb(255, 246, 231) 50%,
+    rgb(245, 173, 125) 80%
+  );
+  background-clip: text;
+  
+  overflow: hidden;
+  transition: 500ms ease-in;
+}
+@keyframes blink {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }  
+}
 @media (max-width: 768px) {
   .chat {
     bottom: 40px;

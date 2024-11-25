@@ -1,6 +1,8 @@
 import { v4 as uuidv4 } from "uuid";
 import { PreviewCard } from "./Projects/Projects";
 import Message from "../models/message.ts";
+import { useEffect } from "react";
+import { useState } from "react";
 
 export function Item({ itemInfo, type }) {
   let item = <></>;
@@ -36,17 +38,7 @@ function ChatBox({ itemInfo }) {
             <img src="https://amantes30.github.io/icons/SVG/logo(new).svg"></img>
           </div>
           <button className="chat-close" onClick={toggleChat}>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="32"
-              height="32"
-              fill="bisque"
-              className="bi bi-x-square"
-              viewBox="0 0 16 16"
-            >
-              <path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
-              <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
-            </svg>
+            <img src="/close.svg" />
           </button>
         </div>
         <div className="chat-body">
@@ -85,6 +77,7 @@ function ChatBox({ itemInfo }) {
                     name="message"
                     autoComplete="off"
                   />
+
                   <button type="submit" id="send-btn">
                     Send
                   </button>
@@ -212,6 +205,21 @@ function Experience({ itemInfo }) {
   );
 }
 function AboutMe({ itemInfo }) {
+  
+  const [txt, setTxt] = useState("_");
+  let inp = [];
+  const text = "Ethiopian";
+  const text_to_list = text.split("");
+  useEffect(() => {
+    let counter = 0;
+    setInterval(() => {
+      if (counter < text_to_list.length) {
+        inp.push(text_to_list[counter]);        
+        setTxt(inp.join(""));
+        counter++;
+      }
+    }, 500);
+  }, []);
   return (
     <div className="item aboutme">
       <div className="pfp" style={{ animationTimeline: "view(10% 90%)" }}>
@@ -241,7 +249,10 @@ function AboutMe({ itemInfo }) {
         </div>
       </h2>
 
-      <h2 className="gradient-colored-text">{">_"}</h2>
+      <h2 className="gradient-colored-text">
+        {">" + txt}
+        <span className="blink-underscore">_</span>
+      </h2>
     </div>
   );
 }
@@ -295,7 +306,7 @@ function Skills({ itemInfo }) {
     }
   });
   return (
-    <div className="item skills">
+    <div className="item skills" style={{animationTimeline: 'view(70% 10%)'}}>
       <div
         className="skills-animoji"
         style={{ animationTimeline: "view(70% 20%)" }}

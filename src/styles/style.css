@@ -24,20 +24,7 @@
   transform: translateY(-200px);
   pointer-events: all;
 }
-.name-card.open {
-  opacity: 1;
-  transform: translateY(0);
-}
 
-.listdropdown {
-  display: none;
-}
-.name-card.open .listdropdown {
-  display: contents;
-}
-.name-card:hover {
-  background-color: rgba(245, 173, 125, 0.3);
-}
 .profile-pic {
   width: 50px;
   height: 50px;
@@ -237,30 +224,17 @@
   height: 100dvh;
   z-index: 1;
   box-shadow: none;
-
   position: relative;
-
-  transform: translateX(720px);
-  -webkit-transform: translateX(720px);
-
   opacity: 0;
-  scale: 1;
-  animation: appear 250ms linear forwards;
-  animation-iteration-count: 1;
-}
-.item.show {
-  scale: 1;
-  animation: appear 250ms linear forwards;
+  animation: opaque 250ms linear forwards;
   animation-iteration-count: 1;
 }
 
 .item.aboutme {
   align-items: flex-start;
 }
-@keyframes appear {
+@keyframes opaque {
   to {
-    transform: translateX(0);
-    -webkit-transform: translateX(0);
     opacity: 1;
   }
 }
@@ -271,6 +245,14 @@
   justify-content: center;
   flex-direction: column;
   align-items: center;
+}
+.item .skill-section,
+.experience-item,
+.projects-item {
+  opacity: 0;
+  animation: opaque 250ms linear forwards;
+  animation-iteration-count: 1;
+  animation-timeline: view(90% 10%);
 }
 :root {
   --auto-scroll-max-width: 400px;
@@ -297,24 +279,23 @@
 .skillitemist.scrollable {
   justify-content: flex-start;
   pointer-events: none;
-  /* border-image: linear-gradient(
-      to top,
-      #312f2b 5%,
-      #000000 15% 85%,
-      #312f2b 95%
-    )
-    30;
-  border-image-slice: 1 fill; */
 }
 .skills-animoji {
   position: absolute;
   width: 300px;
   left: 0;
-
   transform: translateX(-300px);
   animation: appear 250ms linear forwards;
   animation-timeline: view(70% 20%);
 }
+@keyframes appear {
+  to {
+    transform: translateX(0);
+    -webkit-transform: translateX(0);
+    opacity: 1;
+  }
+}
+
 .skills-animoji img {
   width: 100%;
 }
@@ -397,7 +378,7 @@ footer > a {
 
   width: 90%;
   align-items: center;
-  
+
   box-sizing: content-box;
   box-sizing: content-box;
   gap: 5px;
@@ -423,7 +404,7 @@ footer > a {
 .project-list > li:nth-of-type(even) {
   justify-self: right;
 }
-.project-list > li:nth-of-type(even) .project-preview{
+.project-list > li:nth-of-type(even) .project-preview {
   justify-content: flex-end;
 }
 
@@ -480,7 +461,6 @@ footer > a {
   animation: disappear 250ms linear forwards;
 }
 
-
 .project-preview figcaption {
   width: 50%;
   height: 100%;
@@ -497,7 +477,7 @@ footer > a {
   text-align: center;
   letter-spacing: 1px;
 }
-.project-list > li:hover .project-preview figcaption{
+.project-list > li:hover .project-preview figcaption {
   opacity: 1;
 }
 .project-preview.on a {
@@ -569,31 +549,28 @@ footer > a {
   #intro-text {
     font-size: large;
   }
-  .projects-item{
+  .projects-item {
     height: fit-content;
   }
-  .project-list > li{
+  .project-list > li {
     height: 115px;
     width: 100%;
   }
-  .project-preview{
+  .project-preview {
     gap: 0;
   }
-  .project-image{
+  .project-image {
     width: 50%;
     position: relative;
   }
 
-  .project-preview figcaption{
+  .project-preview figcaption {
     width: 50%;
     opacity: 1;
-    
   }
-  .project-preview figcaption p{
+  .project-preview figcaption p {
     font-size: 0.5em;
   }
- 
- 
 }
 
 /* CUSTOM SCROLLBAL */
