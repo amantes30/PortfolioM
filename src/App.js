@@ -6,8 +6,7 @@ import ItemList from "./components/ItemList.js";
 import Header from "./components/Header.js";
 import Footer from "./components/Footer.js";
 
-import "bootstrap/dist/css/bootstrap.css";
-import "bootstrap/dist/js/bootstrap.bundle.js";
+
 import "./styles/style.css";
 import "./styles/App.css";
 import LoadScreen from "./components/LoadScreen.js";
@@ -58,6 +57,7 @@ function App() {
         });
     }
   };
+  
   useEffect(() => {
     setSite("en");
     initSocket();
@@ -83,7 +83,7 @@ function App() {
           },
         })
         .then(() => {
-          console.log({ success: "connected to api" });
+          console.log({ success: "socket connected" });
         });
     });
     socket.on("message", (data) => {

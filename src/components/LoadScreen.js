@@ -5,13 +5,12 @@ export default function LoadScreen() {
   };
   return (
     <div className="load-wrapper">
-      <div className="spinner-grow text-primary" role="status">
+      {/* <div className="spinner-grow text-primary" role="status">
         <span className="visually-hidden">Loading</span>
-      </div>
+      </div> */}
       <p style={pStyle}>
-        The site is accessing data from <a href="https://render.com/">render</a>
-        . Hence, it might take few seconds to start the server. Thanks for your
-        patience
+        The site is hosted on my personal machine. Hence, if it's not loading in 5 seconds,
+        it is probably being updated. Please check back later.
       </p>
     </div>
   );
