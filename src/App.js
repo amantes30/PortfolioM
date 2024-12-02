@@ -6,7 +6,6 @@ import ItemList from "./components/ItemList.js";
 import Header from "./components/Header.js";
 import Footer from "./components/Footer.js";
 
-
 import "./styles/style.css";
 import "./styles/App.css";
 import LoadScreen from "./components/LoadScreen.js";
@@ -17,47 +16,29 @@ function App() {
   const [loading, setLoadStatus] = useState(true);
   const [socket, setSocket] = useState(null);
   const [site, setSite] = useState("");
-  const getData = async () => {
-    if (site === "en") {
-      return;
-    }
+  const getData = async (lang) => {
     setLoadStatus(true);
     axios
-      .get(`${process.env.REACT_APP_SERVER_URL}/admininfo`, {
-        headers: {
-          "Content-Type": "application/json",
-          "ngrok-skip-browser-warning": "1",
-        },
+      .get(`${process.env.REACT_APP_API_URL}/my-profile`, {
+        params: { lang: lang },
       })
       .then((res) => {
         setLoadStatus(false);
         setUser(new User(res.data[0]));
-        document.querySelector(".links.en").classList.toggle("active", true);
-        document.querySelector(".links.cn").classList.toggle("active", false);
-        setSite("en");
+        if (lang === "cn") {
+          document.querySelector(".links.en").classList.toggle("active", false);
+          document.querySelector(".links.cn").classList.toggle("active", true);
+        } else {
+          document.querySelector(".links.en").classList.toggle("active", true);
+          document.querySelector(".links.cn").classList.toggle("active", false);
+        }
+        setSite(lang);
       })
       .catch((err) => {
         alert(err);
       });
   };
-  const getCNData = async () => {
-    if (site !== "cn") {
-      setLoadStatus(true);
-      axios
-        .get(`/cn_data.json`)
-        .then((res) => {
-          setLoadStatus(false);
-          setUser(new User(res.data[0]));
-          document.querySelector(".links.cn").classList.toggle("active", true);
-          document.querySelector(".links.en").classList.toggle("active", false);
-          setSite("cn");
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-    }
-  };
-  
+
   useEffect(() => {
     setSite("en");
     initSocket();
@@ -71,12 +52,18 @@ function App() {
       },
       extraHeaders: {
         "ngrok-skip-browser-warning": "1",
+        headers: {
+          "Content-Type": "application/json",
+          "ngrok-skip-browser-warning": "1",
+        },
       },
     });
     socket.on("connect", () => {
-      getData();
+      //getData();
+      getData(site);
+      console.log("socket connected");
       axios
-        .get(`${process.env.REACT_APP_SERVER_URL}/connect`, {
+        .get(`${process.env.REACT_APP_API_URL}/connect`, {
           headers: {
             "Content-Type": "application/json",
             "ngrok-skip-browser-warning": "1",
@@ -103,7 +90,7 @@ function App() {
         },
       };
       await axios
-        .get(`${process.env.REACT_APP_SERVER_URL}/history`, opt)
+        .get(`${process.env.REACT_APP_API_URL}/history`, opt)
         .then((res) => {
           //console.log(res);
           res.data.forEach((data) => {
@@ -134,7 +121,7 @@ function App() {
   }
   return (
     <>
-      <Header getCNData={getCNData} getData={getData} />
+      <Header getData={getData} />
       {user ? (
         <ItemList
           itemInfo={{

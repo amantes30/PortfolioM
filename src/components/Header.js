@@ -1,12 +1,14 @@
-function Header({ getCNData, getData }) {
+function Header({ getData }) {
   return (
     <header>
-      <button className="links en" onClick={getData}>
+      <button className="links en" onClick={()=>getData('en')}>
         EN
       </button>
-      <p>|</p>
-      <button className="links cn" onClick={getCNData}>
-        中文
+      <br />
+      
+     
+      <button className="links cn" onClick={()=>getData('cn')}>
+        CN
       </button>
     </header>
   );
