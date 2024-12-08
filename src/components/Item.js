@@ -3,6 +3,7 @@ import { PreviewCard } from "./Projects/Projects";
 import Message from "../models/message.ts";
 import { useEffect } from "react";
 import { useState } from "react";
+import axios from "axios";
 
 export function Item({ itemInfo, type }) {
   let item = <></>;
@@ -109,28 +110,34 @@ function ChatBox({ itemInfo }) {
                 itemInfo.setLoadStatus(true);
                 window.localStorage.setItem("email", e.target.email.value);
 
-                if (socket.connected) {
-                  socket.emit("setuser", {
-                    email: e.target.email.value,
-                    timeStamp: new Date().toISOString(),
-                  });
+                axios
+                  .get(`${process.env.REACT_APP_API_URL}/login?email=${e.target.email.value}`)
+                  .then((res) => {
+                    console.log(res.data);
+                    if ( socket.connected) {
+                      socket.emit("setuser", res.data);
 
-                  // welcome message
-                  const messages = document.getElementById("messages");
-                  const li = document.createElement("li");
-                  const p = document.createElement("p");
-                  p.textContent = `Welcome to the chat. Please give me a few seconds to connect to the server.\n Feel free to put in your inquiry, I can read it when I'm online.`;
-                  li.className = "msg";
-                  li.appendChild(p);
-                  messages.appendChild(li);
-                  e.target.reset();
-                  e.target.style = "display:none";
-                  document.getElementById("chat-form").style = "display:flex";
-                } else {
-                  alert(
-                    "Server is down, This feature is not available at the moment"
-                  );
-                }
+                      // welcome message
+                      const messages = document.getElementById("messages");
+                      const li = document.createElement("li");
+                      const p = document.createElement("p");
+                      p.textContent = `Welcome to the chat. Please give me a few seconds to connect to the server.\n Feel free to put in your inquiry, I can read it when I'm online.`;
+                      li.className = "msg";
+                      li.appendChild(p);
+                      messages.appendChild(li);
+                      e.target.reset();
+                      e.target.style = "display:none";
+                      document.getElementById("chat-form").style =
+                        "display:flex";
+                    } else {
+                      alert(
+                        "Server is down, This feature is not available at the moment"
+                      );
+                    }
+                  })
+                  .catch((err) => {
+                    alert("Error connecting to the server");
+                  });
               }}
             >
               {itemInfo.site === "en" ? (
@@ -205,7 +212,6 @@ function Experience({ itemInfo }) {
   );
 }
 function AboutMe({ itemInfo }) {
-  
   const [txt, setTxt] = useState("_");
   let inp = [];
   const text = "Ethiopian";
@@ -214,7 +220,7 @@ function AboutMe({ itemInfo }) {
     let counter = 0;
     setInterval(() => {
       if (counter < text_to_list.length) {
-        inp.push(text_to_list[counter]);        
+        inp.push(text_to_list[counter]);
         setTxt(inp.join(""));
         counter++;
       }
@@ -306,7 +312,7 @@ function Skills({ itemInfo }) {
     }
   });
   return (
-    <div className="item skills" style={{animationTimeline: 'view(70% 10%)'}}>
+    <div className="item skills" style={{ animationTimeline: "view(70% 10%)" }}>
       <div
         className="skills-animoji"
         style={{ animationTimeline: "view(70% 20%)" }}

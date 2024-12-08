@@ -11,20 +11,32 @@ import "./styles/App.css";
 import LoadScreen from "./components/LoadScreen.js";
 import User from "./models/user.ts";
 
+import CryptoJS from "crypto-js";
 function App() {
   const [user, setUser] = useState(null);
   const [loading, setLoadStatus] = useState(true);
   const [socket, setSocket] = useState(null);
-  const [site, setSite] = useState("");
+  const [site, setSite] = useState("en");
   const getData = async (lang) => {
     setLoadStatus(true);
+
     axios
       .get(`${process.env.REACT_APP_API_URL}/my-profile`, {
         params: { lang: lang },
       })
-      .then((res) => {
+
+      .then(async (res) => {
+        //decrypt the data
+        const bytes = CryptoJS.AES.decrypt(
+          res.data,
+          process.env.REACT_APP_CRYP_SECRET
+        );
+        const aman = JSON.parse(bytes.toString(CryptoJS.enc.Utf8))[0];
+        // const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
         setLoadStatus(false);
-        setUser(new User(res.data[0]));
+        // console.log(decryptedData);
+        setUser(new User(aman));
+
         if (lang === "cn") {
           document.querySelector(".links.en").classList.toggle("active", false);
           document.querySelector(".links.cn").classList.toggle("active", true);
@@ -40,11 +52,21 @@ function App() {
   };
 
   useEffect(() => {
+    window.addEventListener("", (e) => {
+      console.log(e);
+    });
+    // setInterval(detectDevTools, 1000)
     setSite("en");
     initSocket();
   }, []);
 
-  function initSocket() {
+  async function initSocket() {
+    window.CredentialsContainer;
+    await navigator.setAppBadge(1).then((res) => {
+      console.log(res);
+    });
+    const notif = new Notification("ola");
+
     // set headers for the request
     const socket = io(process.env.REACT_APP_SERVER_URL, {
       Headers: {
@@ -58,41 +80,30 @@ function App() {
         },
       },
     });
-    socket.on("connect", () => {
+    socket.on("connect", async () => {
       //getData();
       getData(site);
-      console.log("socket connected");
-      axios
-        .get(`${process.env.REACT_APP_API_URL}/connect`, {
-          headers: {
-            "Content-Type": "application/json",
-            "ngrok-skip-browser-warning": "1",
-          },
-        })
-        .then(() => {
-          console.log({ success: "socket connected" });
+
+      await axios
+        .get(`${process.env.REACT_APP_API_URL}/connect`)
+        .then((res) => {
+          console.log(res.data);
         });
     });
     socket.on("message", (data) => {
       MakeMessageHtml(data);
     });
     socket.on("setuser", async (data) => {
+      console.log("setting user");
       window.localStorage.setItem("email", data.email);
       window.localStorage.setItem("roomID", data.roomId);
-      const opt = {
-        headers: {
-          "Content-Type": "application/json",
-          "ngrok-skip-browser-warning": "1",
-        },
-        params: {
-          roomId: data.roomId,
-          email: data.email,
-        },
-      };
+      console.log(data);
       await axios
-        .get(`${process.env.REACT_APP_API_URL}/history`, opt)
+        .get(`${process.env.REACT_APP_API_URL}/history`, {
+          params: { roomId: data.roomId, email: data.email },
+        })
         .then((res) => {
-          //console.log(res);
+          console.log(res);
           res.data.forEach((data) => {
             MakeMessageHtml(data);
           });
@@ -153,4 +164,36 @@ function MakeMessageHtml(data) {
   messages.appendChild(li);
   chatForm.reset();
   messages.scrollTop = messages.scrollHeight;
+}
+function triggerProtection() {
+  const overlay = document.createElement("div");
+  overlay.style.position = "fixed";
+  overlay.style.width = "100dvw";
+  overlay.style.height = "100dvh";
+  overlay.style.top = "0";
+  overlay.style.left = "0";
+  overlay.style.background = "black";
+  overlay.style.zIndex = "500";
+  overlay.innerHTML = "<h1>Please close developer tools</h1>";
+  document.getElementById("root").remove();
+  document.body.appendChild(overlay);
+  console.log = console.warn = console.error = () => {};
+  debugger;
+}
+// function detectStringAnomalies(){
+//   const check = / ./;
+//   check.toString() = () => "DevTools";
+//   console.log(check)
+//   if(console.log.toString().includes("DevTools")){
+//     triggerProtection();
+//   }
+// }
+function detectDevTools() {
+  const start = performance.now();
+  debugger;
+  const end = performance.now();
+  if (end - start > 100) {
+    console.log("Developer tools opened");
+    triggerProtection();
+  }
 }
