@@ -1,13 +1,12 @@
 function Header({ getData }) {
   return (
-    <header>
-      <button className="links en" onClick={()=>getData('en')}>
+    <header className="df">
+      <button className="link en" onClick={() => getData("en")}>
         EN
       </button>
       <br />
-      
-     
-      <button className="links cn" onClick={()=>getData('cn')}>
+
+      <button className="link cn" onClick={() => getData("cn")}>
         CN
       </button>
     </header>

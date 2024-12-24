@@ -2,7 +2,7 @@
   font-family: Yeezy;
   src: url("/public/fonts/yeezy_tstar-bold-webfont.ttf");
 }
-.links {
+.link {
   cursor: pointer;
   font-size: 1em;
   font-weight: 600;
@@ -12,7 +12,7 @@
   border: none;
   background-color: transparent;
 }
-.links:hover {
+.link:hover {
   background: linear-gradient(
     to right,
     rgb(245, 173, 125) 0%,
@@ -22,7 +22,7 @@
   background-clip: text;
   color: transparent;
 }
-.links.active {
+.link.active {
   background: linear-gradient(
     to right,
     rgb(245, 173, 125) 0%,
@@ -36,78 +36,7 @@
   pointer-events: none;
 }
 
-.p-btn {
-  align-self: center;
-
-  border: none;
-  border-radius: 15px;
-  padding: 1rem;
-  text-decoration: none;
-  color: rgb(245, 173, 125);
-  border: 1px solid;
-  transition: 150ms ease-in-out;
-}
-
-.p-btn:hover {
-  box-shadow: 1px 3px 5px rgb(245, 173, 125);
-  color: rgb(245, 173, 125);
-}
-
-.s-btn {
-  align-self: center;
-  font-size: large;
-  border: none;
-  border-radius: 15px;
-  padding: 1rem;
-  transition: 150ms ease-in-out;
-}
-
-.s-btn:hover {
-  box-shadow: 12px 3px 5px red;
-  color: red;
-}
-.name-card {
-  font-family: Yeezy;
-  background-color: rgba(245, 173, 125, 0.1);
-  filter: brightness(100%);
-  display: flex;
-  outline-color: rgb(245, 173, 125);
-  outline-style: outset;
-  border-radius: 10px;
-  max-width: 50%;
-  width: 400px;
-  height: fit-content;
-  justify-content: space-evenly;
-  padding: 5px;
-  align-items: center;
-  flex-wrap: wrap;
-  opacity: 0;
-  transition: 1s ease-in-out;
-  cursor: pointer;
-
-  transform: translateY(-200px);
-  pointer-events: all;
-}
-
-.profile-pic {
-  width: 50px;
-  height: 50px;
-}
-.profile-pic img {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  outline: inset;
-  outline-width: 3px;
-  border-radius: 50%;
-}
-
-.info p {
-  font-family: "Yeezy";
-  margin: 0;
-}
-
-.gradient-colored-text {
+.g-c-text {
   background: linear-gradient(
     to right,
     rgb(245, 173, 125) 0%,
@@ -121,15 +50,9 @@
   letter-spacing: 5px;
   filter: drop-shadow(9px 10px 4px black);
 }
-#aboutmetext {
-  font-size: 9em;
-  color: transparent;
+#name {
   animation: colorr 5s linear infinite;
   pointer-events: none;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-
   background-size: 200% 200%;
 }
 @keyframes colorr {
@@ -143,24 +66,10 @@
     background-position: 0% 50%;
   }
 }
-#aboutmetext span {
-}
-#intro-text {
-  font-size: 2rem;
-
-  z-index: 0;
-  filter: blur(0px);
-
-  /* animation: anim 4s linear 4s infinite; */
-}
-#intro-text.off {
-  filter: blur(10px);
-  color: transparent;
-}
-.degree {
+#degree {
   position: relative;
 }
-.degree #degree-img {
+#degree #degree-img {
   position: absolute;
   width: 500px;
   height: 350px;
@@ -169,8 +78,7 @@
   transform: translateX(100%);
   scale: 0;
 }
-.degree img {
-  width: 100%;
+#degree img {
   height: 100%;
   object-fit: cover;
   filter: drop-shadow(1px 1px 1px white);
@@ -186,86 +94,20 @@
     color: transparent;
   }
 }
-.logo-img {
-  max-width: 100px;
-  position: relative;
-  right: 0;
-}
-.logo-img img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(1px 1px 1px white);
-}
-.logo-img img:hover {
-  filter: drop-shadow(0px 0px 5px rgb(245, 173, 125));
-}
-.my-dropdown-menu {
-  position: relative;
-  height: 100%;
-}
-.my-dropdown-menu .opener {
-  cursor: pointer;
-  height: 100%;
-}
 
-.my-dropdown-menu .options-list {
-  position: absolute;
-  top: 100%;
-  padding: 0;
-  margin: 0;
-  width: 200px;
-  background: linear-gradient(
-    to right,
-    rgb(255 225 205 / 33%) 0%,
-    rgb(255 246 231 / 34%) 50%,
-    rgb(255 225 205 / 33%) 80%
-  );
-  padding: 10px;
-  border-radius: 10px;
-  right: 0;
-  font-family: Yeezy;
-  transition: 250ms ease-in-out;
-}
-.my-dropdown-menu .options-list.off {
-  transform: translateX(500px);
-  display: none;
-}
-.my-dropdown-menu .options-list li {
-  padding: 10px;
-  border-bottom: 1px solid white;
-}
-.my-dropdown-menu .options-list li a {
-  text-decoration: none;
-  color: gold;
-}
-.my-dropdown-menu .options-list li a:hover {
-  color: white;
-}
-/* main content*/
-.wrapper {
-  position: fixed;
-  width: 100%;
-  height: 100%;
-  overflow: clip;
-  overflow-y: scroll;
-  scroll-snap-type: y mandatory;
-}
 .pfp {
   animation: zoomin linear forwards;
   -webkit-animation: zoomin linear forwards;
   animation-timeline: view(10% 90%);
-  width: 100%;
+
   height: 100%;
   position: absolute;
   top: 0;
   pointer-events: none;
-  object-fit: cover;
   z-index: -1;
   background-color: #464646;
 }
 .pfp img {
-  width: 100%;
   height: 100%;
   object-fit: cover;
   filter: drop-shadow(19px 10px 10px black);
@@ -279,14 +121,18 @@
     filter: opacity(0);
   }
 }
-.item {
+.df {
   display: flex;
+}
+.w100 {
+  width: 100%;
+}
+main > div {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 100dvw;
-  height: 100dvh;
-  z-index: 1;
+  height: 100%;
+  z-index: 0;
   box-shadow: none;
   position: relative;
   opacity: 0;
@@ -294,8 +140,7 @@
   animation-iteration-count: 1;
 }
 
-.item.aboutme {
-  align-items: flex-start;
+.aboutme {
 }
 @keyframes opaque {
   to {
@@ -305,41 +150,30 @@
 
 .skill-section {
   width: 50%;
-  display: flex;
+
   justify-content: center;
   flex-direction: column;
   align-items: center;
 }
-.item .skill-section,
+.skill-section,
 .experience-item,
-.projects-item {
-  opacity: 0;
+.projects {
   animation: opaque 250ms linear forwards;
-  animation-iteration-count: 1;
   animation-timeline: view(90% 10%);
 }
 :root {
   --auto-scroll-max-width: 400px;
 }
 .skillitemist {
-  display: flex;
   gap: 10px;
   justify-content: center;
   max-width: var(--auto-scroll-max-width);
   overflow: hidden;
   box-sizing: content-box;
   padding: 15px;
-  background: linear-gradient(
-    to right,
-    #0a090c 5%,
-    transparent 20%,
-    transparent 80%,
-    #0a090c 90%
-  );
+  border-radius: 10px;
 }
-.item.skills {
-  position: relative;
-}
+
 .skillitemist.scrollable {
   justify-content: flex-start;
   pointer-events: none;
@@ -359,10 +193,6 @@
     opacity: 1;
   }
 }
-
-.skills-animoji img {
-  width: 100%;
-}
 .skillitemist.scrollable li {
   box-sizing: content-box;
   animation: scroll linear 5s infinite;
@@ -372,28 +202,22 @@
   min-width: 60px;
   z-index: 1;
 }
-.item.experience-item img {
+.skill-icons {
+  object-fit: cover;
+}
+.experience-item img {
   width: 40%;
   max-width: 200px;
   object-fit: cover;
 }
-.item.experience-item ul {
-  width: 90%;
-  display: flex;
-  justify-content: center;
-}
-.item.experience-item ul li {
-  width: 100%;
-  display: flex;
+
+.experience-item ul li {
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   gap: 20px;
 }
-.skill-icons {
-  width: 100%;
-  object-fit: cover;
-}
+
 @keyframes scroll {
   from {
     transform: translateX(0);
@@ -406,88 +230,99 @@
 .load-wrapper {
   position: absolute;
   z-index: 3;
-  width: 100dvw;
-  height: 100dvh;
-  display: flex;
+
+  height: 100%;
   justify-content: center;
   align-items: center;
+  opacity: 1;
+  transition: 500ms ease-in-out;
+  background-color: rgba(0, 0, 0, 0.5);
 }
 .load-wrapper.off {
   display: none;
+  z-index: -100;
+  opacity: 0;
 }
 
 footer {
-  width: 100%;
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
   position: absolute;
   bottom: 0;
   z-index: 1;
 }
-footer > a {
-  object-fit: cover;
-  cursor: pointer;
-}
+
 .shadowed {
   filter: drop-shadow(0px 0px 4px rgb(99, 98, 98));
 }
-
-.projects-item {
+/*PROJECTS ITEM*/
+.active-item {
+  position: absolute;
+  transition: 0.5s ease-in-out;
+  top: 20px;
+  left: 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  filter: drop-shadow(2px 2px 5px rgb(255, 255, 255));
+}
+.projects {
   gap: 15px;
-  height: fit-content;
+  pointer-events: none;
 }
 .project-list {
-  display: grid;
-
+  position: relative;
   width: 90%;
-  align-items: center;
+  align-items: flex-end;
 
-  box-sizing: content-box;
   box-sizing: content-box;
   gap: 5px;
   pointer-events: none;
-  padding: 5px;
-  max-width: 1000px;
+
+  outline: 1px solid rgb(245, 173, 125);
+  height: 800px;
+  border-radius: 10px;
+  justify-content: flex-end;
+}
+#learn-more-btn {
+  border-radius: 20px;
+  padding: 10px;
+  font-size: 1em;
+  background: linear-gradient(
+    to right,
+    rgb(245, 173, 125) 0%,
+    rgb(255, 246, 231) 50%,
+    rgb(245, 173, 125) 80%
+  );
+  background-clip: text;
+  color: transparent;
+  pointer-events: all;
+  cursor: pointer;
+  border: none;
+  border: 1px solid wheat;
+}
+#active-img {
+  position: absolute;
+
+  top: 0;
+  z-index: -1;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.5);
+  transition: 0.5s ease-in-out;
 }
 .project-list > li {
-  width: 50%;
+  width: 230px;
   /* min-width: 300px; */
   /* animation: scrollP linear 10s infinite; */
 
   cursor: pointer;
   pointer-events: all;
-  outline: 1px solid rgb(245, 173, 125);
-  outline-color: rgb(245, 173, 125);
-  height: 200px;
+
+  height: 130px;
   border-radius: 10px;
   box-sizing: content-box;
   transition: 150ms ease-in-out;
   margin: 0;
 }
-.project-list > li:nth-of-type(even) {
-  justify-self: right;
-}
-.project-list > li:nth-of-type(even) .project-preview {
-  justify-content: flex-end;
-}
 
-@keyframes scrollP {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-1540px);
-  }
-}
-@keyframes scrollPh {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-1520px);
-  }
-}
 .project-list > li:hover {
   outline: 2px solid rgb(245, 173, 125);
   outline-style: outset;
@@ -496,129 +331,71 @@ footer > a {
 }
 
 .project-preview {
-  width: "100%";
-  max-width: "1000px";
-  text-align: "center";
-  display: flex;
   align-items: center;
   flex-direction: row;
-  gap: 10px;
+
   height: 100%;
-  width: 100%;
+
   position: relative;
   margin: 0;
-}
-.project-preview a {
-  text-decoration: none;
-  color: white;
-  position: absolute;
-  height: 100%;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: 250ms ease-in-out;
-  flex-wrap: wrap;
-  pointer-event: all;
-  transform-origin: left;
-  padding: 10px;
-  animation: disappear 250ms linear forwards;
 }
 
 .project-preview figcaption {
   width: 50%;
   height: 100%;
-  display: flex;
+
   align-items: center;
   justify-content: center;
   opacity: 0;
   transition: 250ms ease-in-out;
   background-color: rgba(0, 0, 0, 0.449);
   backdrop-filter: blur(5px);
+  display: none;
 }
 
 .project-preview figcaption p {
   text-align: center;
   letter-spacing: 1px;
 }
-.project-list > li:hover .project-preview figcaption {
-  opacity: 1;
-}
-.project-preview.on a {
-  opacity: 1;
-  animation: appearr 250ms linear forwards;
-}
 
 .project-image {
   height: 100%;
-  width: 100%;
   position: absolute;
   z-index: -1;
 }
 .project-image img {
-  width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 10px;
-  background: linear-gradient(
-    to right,
-    rgb(245, 173, 125) 0%,
-    rgb(255, 246, 231) 50%,
-    rgb(245, 173, 125) 80%
-  );
-  border: 1px solid transparent;
 }
 @media (max-width: 768px) {
-  .wrapper {
-    /* padding: 10px; */
-  }
-  .item {
+  main > div {
     width: 100%;
     height: 100%;
   }
   .logo-img {
     max-width: 50px;
   }
-  .item:not(.show) {
-    /* animation: unset */
-  }
-  .item-label-text {
-    font-size: x-large;
-    font-weight: 400;
-  }
-  #aboutmetext {
+
+  #name {
     font-size: 4em;
   }
-  #aboutmetext span {
-    font-size: 1rem;
-  }
-  .item.name {
-    width: 90%;
-  }
+
   .skills-animoji {
     left: unset;
     width: 100px;
   }
   .pfp {
     animation: unset;
-    width: 100%;
+
     height: 50%;
     position: absolute;
   }
-  .pfp img {
-    /* border-radius: 10px;
-    outline-color: rgb(245, 173, 125);
-    outline-style: outset; */
-  }
-  #intro-text {
-    font-size: large;
-  }
-  .projects-item {
-    height: fit-content;
-  }
+
   .project-list > li {
     height: 115px;
     width: 100%;
+    outline: 1px solid #f5ad7d;
   }
   .project-preview {
     gap: 0;
@@ -631,9 +408,28 @@ footer > a {
   .project-preview figcaption {
     width: 50%;
     opacity: 1;
+    display: flex;
   }
   .project-preview figcaption p {
-    font-size: 0.5em;
+    font-size: 0.7em;
+  }
+  .projects {
+    height: fit-content;
+  }
+  /*for projects view animation*/
+  .active-item,
+  #active-img {
+    display: none;
+  }
+  .project-list {
+    align-items: center;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 1000px;
+    padding: 5px;
+    height: 700px;
+    justify-content: flex-start;
+    outline: none;
   }
 }
 

@@ -4,6 +4,8 @@ import Message from "../models/message.ts";
 import { useEffect } from "react";
 import { useState } from "react";
 import axios from "axios";
+import LoadScreen from "./LoadScreen.js";
+import '../styles/style.css';
 
 export function Item({ itemInfo, type }) {
   let item = <></>;
@@ -33,6 +35,7 @@ function ChatBox({ itemInfo }) {
   const socket = itemInfo.socket;
   return (
     <>
+    
       <div className="chat closed">
         <div className="chat-header">
           <div className="chat-logo">
@@ -108,13 +111,16 @@ function ChatBox({ itemInfo }) {
                 input.classList.toggle("loading");
                 input.readOnly = true;
                 itemInfo.setLoadStatus(true);
+                itemInfo.setMessage("Connecting to the server");
                 window.localStorage.setItem("email", e.target.email.value);
 
                 axios
-                  .get(`${process.env.REACT_APP_API_URL}/login?email=${e.target.email.value}`)
+                  .get(
+                    `${process.env.REACT_APP_API_URL}/login?email=${e.target.email.value}`
+                  )
                   .then((res) => {
                     console.log(res.data);
-                    if ( socket.connected) {
+                    if (socket.connected) {
                       socket.emit("setuser", res.data);
 
                       // welcome message
@@ -183,7 +189,7 @@ function Experience({ itemInfo }) {
   var listt = [];
   itemInfo.user.experiences.map((experience) => {
     return listt.push(
-      <li key={uuidv4()}>
+      <li className="df" key={uuidv4()}>
         <img src={experience.logoUrl} />
         <div>
           <a
@@ -200,14 +206,14 @@ function Experience({ itemInfo }) {
   });
 
   return (
-    <div className="item experience-item">
+    <div className="experience-item df w100">
       {itemInfo.site === "en" ? (
-        <h1 className="title gradient-colored-text">Internship</h1>
+        <h2 className="title g-c-text">Internship</h2>
       ) : (
-        <h1 className="title gradient-colored-text">实习</h1>
+        <h2 className="title g-c-text">实习</h2>
       )}
       <hr />
-      <ul>{listt}</ul>
+      <ul className="df">{listt}</ul>
     </div>
   );
 }
@@ -224,11 +230,11 @@ function AboutMe({ itemInfo }) {
         setTxt(inp.join(""));
         counter++;
       }
-    }, 500);
+    }, 250);
   }, []);
   return (
-    <div className="item aboutme">
-      <div className="pfp" style={{ animationTimeline: "view(10% 90%)" }}>
+    <div className="aboutme df w100">
+      <div className="pfp w100" style={{ animationTimeline: "view(10% 90%)" }}>
         <img
           style={{ objectFit: "cover", pointerEvents: "none" }}
           width={"100%"}
@@ -237,11 +243,12 @@ function AboutMe({ itemInfo }) {
           src="/image/pfp.png"
         ></img>
       </div>
-      <h1 className="gradient-colored-text" id="aboutmetext">
+      <h1 className="g-c-text" id="name">
         {itemInfo.user.idinfo[0].firstname}
       </h1>
       <h2
-        className="gradient-colored-text degree"
+        className="g-c-text"
+        id="degree"
         onMouseEnter={() => {
           document.getElementById("degree-img").style.scale = "1";
         }}
@@ -251,11 +258,11 @@ function AboutMe({ itemInfo }) {
       >
         {">" + itemInfo.user.idinfo[0].profession}
         <div id="degree-img">
-          <img src="/image/degree.png" />
+          <img  className="w100" src="/image/degree.png" />
         </div>
       </h2>
 
-      <h2 className="gradient-colored-text">
+      <h2 className="g-c-text">
         {">" + txt}
         <span className="blink-underscore">_</span>
       </h2>
@@ -273,7 +280,7 @@ function Skills({ itemInfo }) {
           <li key={uuidv4()} className={skill.text + "logo"}>
             <a href={skill.link} key={uuidv4()}>
               <img
-                className="skill-icons shadowed"
+                className="skill-icons w100 shadowed"
                 src={skill.icon}
                 alt={skill.text}
               ></img>
@@ -286,7 +293,7 @@ function Skills({ itemInfo }) {
           <li key={uuidv4()} className={skill.text + "logo"}>
             <a href={skill.link} key={uuidv4()}>
               <img
-                className="skill-icons shadowed"
+                className="skill-icons w100 shadowed"
                 src={skill.icon}
                 alt={skill.text}
               ></img>
@@ -299,7 +306,7 @@ function Skills({ itemInfo }) {
           <li key={uuidv4()} className={skill.text + "logo"}>
             <a href={skill.link} key={uuidv4()}>
               <img
-                className="skill-icons shadowed"
+                className="skill-icons w100 shadowed"
                 src={skill.icon}
                 alt={skill.text}
               ></img>
@@ -312,40 +319,40 @@ function Skills({ itemInfo }) {
     }
   });
   return (
-    <div className="item skills" style={{ animationTimeline: "view(70% 10%)" }}>
+    <div className="skills df w100" style={{ animationTimeline: "view(70% 10%)" }}>
       <div
         className="skills-animoji"
         style={{ animationTimeline: "view(70% 20%)" }}
       >
-        <img src="/image/animoji.png"></img>
+        <img className="w100" src="/image/animoji.png"></img>
       </div>
 
-      <section className="skill-section">
+      <section className="skill-section df">
         {itemInfo.site === "en" ? (
-          <h2 className="gradient-colored-text">Programming languages</h2>
+          <h2 className="g-c-text">Programming languages</h2>
         ) : (
-          <h2 className="gradient-colored-text">编程语言</h2>
+          <h2 className="g-c-text">编程语言</h2>
         )}
 
-        <ul className="skillitemist scrollable">
+        <ul className="skillitemist df scrollable">
           {list}
           {list}
         </ul>
       </section>
 
-      <section className="skill-section">
-        <h2 className="gradient-colored-text">Frameworks</h2>
-        <ul className="skillitemist">{list2}</ul>
+      <section className="skill-section df">
+        <h2 className="g-c-text">Frameworks</h2>
+        <ul className="skillitemist df">{list2}</ul>
       </section>
 
-      <section className="skill-section">
+      <section className="skill-section df">
         {itemInfo.site === "en" ? (
-          <h2 className="gradient-colored-text">Tools</h2>
+          <h2 className="g-c-text">Tools</h2>
         ) : (
-          <h2 className="gradient-colored-text">工具</h2>
+          <h2 className="g-c-text">工具</h2>
         )}
 
-        <ul className="skillitemist scrollable">
+        <ul className="skillitemist df scrollable">
           {list3}
           {list3}
         </ul>
@@ -356,46 +363,65 @@ function Skills({ itemInfo }) {
   );
 }
 function Projects({ itemInfo }) {
+  console.log(itemInfo);
   const projects = [
     {
-      description:
-        "This website uses SD-XL 1.0-base Model Card to convert text to image",
-      imagelink: "/image/text-to-img(thumb).jpg",
-      link: "https://amantes30.github.io/text-to-image/",
-    },
-    {
-      description:
-        "Translator website that uses Google's API to translate text",
-      imagelink: "/image/translator.png",
-      link: "https://translator-cj1.pages.dev",
-    },
-    {
+      title: "Photos",
       description:
         "This website integrates Unsplash's API to retrieve client's pictures and showcase in the portfolio",
       imagelink: "/image/yosias G.png",
       link: "https://yozz1.pages.dev",
     },
     {
+      title: "Text-to-Image",
+      description:
+        "This website uses SD-XL 1.0-base Model Card to convert text to image",
+      imagelink: "/image/text-to-img(thumb).jpg",
+      link: "https://amantes30.github.io/text-to-image/",
+    },
+    {
+      title: "Translator",
+      description:
+        "Translator website that uses Google's API to translate text",
+      imagelink: "/image/translator.png",
+      link: "https://translator-cj1.pages.dev",
+    },
+
+    {
+      title: "Weather Site",
       description:
         "This website uses 7Timer API to retrieve 7 day weather forecast for different cities",
       imagelink: "/image/weathersite.png",
-      link: "https://weather-forecast-eta-seven.vercel.app",
+      link: "https://weather-112.pages.dev",
     },
   ];
   return (
-    <div className="item projects-item">
+    <div className="projects df w100">
       {itemInfo.site === "en" ? (
-        <h1 className="title gradient-colored-text">Projects</h1>
+        <h2 className="title g-c-text">Projects</h2>
       ) : (
-        <h1 className="title gradient-colored-text">项目</h1>
+        <h2 className="title g-c-text">项目</h2>
       )}
 
       <hr />
-      <ul className="project-list">
+
+      <ul className="project-list df">
+        <div className="active-item df">
+          <h1 style={{fontSize: '7em'}}>Photos</h1>
+          <p>
+            This website integrates Unsplash's API to retrieve client's pictures
+            and showcase in the portfolio
+          </p>
+          <a id="learn-more-btn">
+            <p style={{ margin: 0 }}>Visit Site</p>
+          </a>
+        </div>
+        <img id="active-img" className="w100" src="/image/yosias G.png" />
         {projects.map((project) => {
           return (
             <li key={uuidv4()}>
               <PreviewCard
+                title={project.title}
                 description={project.description}
                 link={project.link}
                 imageLink={project.imagelink}

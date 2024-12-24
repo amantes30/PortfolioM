@@ -41,6 +41,8 @@
   transition: 350ms ease-in;
   background: linear-gradient(to bottom, rgb(245, 173, 125) 0%, rgb(33, 33, 33) 10%, transparent 15%);
   border-radius: 15px;
+  display: block;
+  height: unset;
 }
 
 .chat.closed {

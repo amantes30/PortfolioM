@@ -15,34 +15,48 @@ import CryptoJS from "crypto-js";
 function App() {
   const [user, setUser] = useState(null);
   const [loading, setLoadStatus] = useState(true);
+  const [message, setMessage] = useState("Getting site data");
   const [socket, setSocket] = useState(null);
   const [site, setSite] = useState("en");
   const getData = async (lang) => {
     setLoadStatus(true);
 
+    async function getdevicetype() {
+      if (navigator.userAgent.match(/mobile/i)) {
+        return "Mobile";
+      } else if (navigator.userAgent.match(/iPad|Android|Touch/i)) {
+        return "Tablet";
+      } else {
+        return "Desktop";
+      }
+    }
+    const type = await getdevicetype();
     axios
       .get(`${process.env.REACT_APP_API_URL}/my-profile`, {
-        params: { lang: lang },
+        params: { lang: lang, device: type },
       })
 
       .then(async (res) => {
-        //decrypt the data
-        const bytes = CryptoJS.AES.decrypt(
-          res.data,
-          process.env.REACT_APP_CRYP_SECRET
-        );
-        const aman = JSON.parse(bytes.toString(CryptoJS.enc.Utf8))[0];
-        // const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
-        setLoadStatus(false);
-        // console.log(decryptedData);
-        setUser(new User(aman));
+        if (type === "Desktop") {
+          const bytes = CryptoJS.AES.decrypt(
+            res.data,
+            process.env.REACT_APP_CRYP_SECRET
+          );
+          const aman = JSON.parse(bytes.toString(CryptoJS.enc.Utf8))[0];
 
-        if (lang === "cn") {
-          document.querySelector(".links.en").classList.toggle("active", false);
-          document.querySelector(".links.cn").classList.toggle("active", true);
+          // console.log(decryptedData);
+          setUser(new User(aman));
         } else {
-          document.querySelector(".links.en").classList.toggle("active", true);
-          document.querySelector(".links.cn").classList.toggle("active", false);
+          setUser(new User(res.data[0]));
+        }
+        setLoadStatus(false);
+        setMessage("");
+        if (lang === "cn") {
+          document.querySelector(".link.en").classList.toggle("active", false);
+          document.querySelector(".link.cn").classList.toggle("active", true);
+        } else {
+          document.querySelector(".link.en").classList.toggle("active", true);
+          document.querySelector(".link.cn").classList.toggle("active", false);
         }
         setSite(lang);
       })
@@ -58,15 +72,10 @@ function App() {
     // setInterval(detectDevTools, 1000)
     setSite("en");
     initSocket();
+    // get my ip address without api
   }, []);
 
   async function initSocket() {
-    window.CredentialsContainer;
-    await navigator.setAppBadge(1).then((res) => {
-      console.log(res);
-    });
-    const notif = new Notification("ola");
-
     // set headers for the request
     const socket = io(process.env.REACT_APP_SERVER_URL, {
       Headers: {
@@ -83,12 +92,29 @@ function App() {
     socket.on("connect", async () => {
       //getData();
       getData(site);
+      // get my ip adress
 
+      async function getIP() {
+        try {
+          const response = await fetch("https://api.ipify.org?format=json");
+          const data = await response.json();
+          return data.ip;
+        } catch (err) {
+          return null;
+        }
+      }
       await axios
-        .get(`${process.env.REACT_APP_API_URL}/connect`)
+        .get(`${process.env.REACT_APP_API_URL}/connect`, {
+          params: {
+            ip: getIP(),
+          },
+        })
         .then((res) => {
+          // get my ip address
+
           console.log(res.data);
         });
+
     });
     socket.on("message", (data) => {
       MakeMessageHtml(data);
@@ -112,6 +138,7 @@ function App() {
           console.log(err);
         });
       setLoadStatus(false);
+      setMessage("");
     });
     socket.on("admin-joined-room", () => {
       const chatForm = document.getElementById("chat-form");
@@ -139,6 +166,7 @@ function App() {
             user: user,
             socket: socket,
             setLoadStatus: setLoadStatus,
+            setMessage: setMessage,
             site: site,
           }}
         />
@@ -146,7 +174,7 @@ function App() {
         ""
       )}
       <Footer />
-      {loading && <LoadScreen />}
+      {loading && <LoadScreen message={message} />}
     </>
   );
 }
