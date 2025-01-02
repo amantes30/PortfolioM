@@ -19,6 +19,7 @@ export function PreviewCard({
         </div>
         <figcaption>
           <p className="g-c-text">{description}</p>
+          
         </figcaption>
         <a href={link} target="_blank" rel="noopener noreferrer"></a>
       </figure>

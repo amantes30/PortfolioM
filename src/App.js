@@ -11,7 +11,7 @@ import "./styles/App.css";
 import LoadScreen from "./components/LoadScreen.js";
 import User from "./models/user.ts";
 
-import CryptoJS from "crypto-js";
+
 function App() {
   const [user, setUser] = useState(null);
   const [loading, setLoadStatus] = useState(true);
@@ -20,35 +20,13 @@ function App() {
   const [site, setSite] = useState("en");
   const getData = async (lang) => {
     setLoadStatus(true);
-
-    async function getdevicetype() {
-      if (navigator.userAgent.match(/mobile/i)) {
-        return "Mobile";
-      } else if (navigator.userAgent.match(/iPad|Android|Touch/i)) {
-        return "Tablet";
-      } else {
-        return "Desktop";
-      }
-    }
-    const type = await getdevicetype();
-    axios
+     axios
       .get(`${process.env.REACT_APP_API_URL}/my-profile`, {
-        params: { lang: lang, device: type },
+        params: { lang: lang},
       })
 
       .then(async (res) => {
-        if (type === "Desktop") {
-          const bytes = CryptoJS.AES.decrypt(
-            res.data,
-            process.env.REACT_APP_CRYP_SECRET
-          );
-          const aman = JSON.parse(bytes.toString(CryptoJS.enc.Utf8))[0];
-
-          // console.log(decryptedData);
-          setUser(new User(aman));
-        } else {
-          setUser(new User(res.data[0]));
-        }
+        setUser(new User(res.data[0]));        
         setLoadStatus(false);
         setMessage("");
         if (lang === "cn") {
@@ -66,16 +44,11 @@ function App() {
   };
 
   useEffect(() => {
-    window.addEventListener("", (e) => {
-      console.log(e);
-    });
-    // setInterval(detectDevTools, 1000)
     setSite("en");
     initSocket();
-    // get my ip address without api
   }, []);
 
-  async function initSocket() {
+function initSocket() {
     // set headers for the request
     const socket = io(process.env.REACT_APP_SERVER_URL, {
       Headers: {
@@ -89,56 +62,59 @@ function App() {
         },
       },
     });
-    socket.on("connect", async () => {
+    socket.on("connect", () => {
       //getData();
       getData(site);
       // get my ip adress
 
-      async function getIP() {
+      /*async function getIP() {
         try {
           const response = await fetch("https://api.ipify.org?format=json");
           const data = await response.json();
           return data.ip;
         } catch (err) {
-          return null;
+          console.log("Error getting IP")
         }
-      }
-      await axios
+      }*/
+      axios
         .get(`${process.env.REACT_APP_API_URL}/connect`, {
           params: {
-            ip: getIP(),
+            ip: '1235',
           },
         })
         .then((res) => {
-          // get my ip address
-
           console.log(res.data);
-        });
+        }).catch(err=>{
+          console.log("Error getting IP")
+        })
 
     });
     socket.on("message", (data) => {
       MakeMessageHtml(data);
     });
-    socket.on("setuser", async (data) => {
+    socket.on("setuser", (data) => {
       console.log("setting user");
       window.localStorage.setItem("email", data.email);
       window.localStorage.setItem("roomID", data.roomId);
       console.log(data);
-      await axios
+      axios
         .get(`${process.env.REACT_APP_API_URL}/history`, {
-          params: { roomId: data.roomId, email: data.email },
+          params: { roomId: data.roomId},
         })
-        .then((res) => {
-          console.log(res);
+        .then((res) => {    
+        console.log("History")
+            console.log(res.data)      
           res.data.forEach((data) => {
+
             MakeMessageHtml(data);
           });
+          setLoadStatus(false);
+      setMessage("");
         })
         .catch((err) => {
           console.log(err);
         });
-      setLoadStatus(false);
-      setMessage("");
+      
     });
     socket.on("admin-joined-room", () => {
       const chatForm = document.getElementById("chat-form");
@@ -146,15 +122,13 @@ function App() {
       const li = document.createElement("li");
       const p = document.createElement("p");
       p.textContent = `Aman has joined you!`;
-
       li.appendChild(p);
       messages.appendChild(li);
-
       chatForm.reset();
-
+      
       messages.scrollTop = messages.scrollHeight;
     });
-    socket.on("disconnect", (socket) => {});
+    
     setSocket(socket);
   }
   return (
@@ -173,7 +147,7 @@ function App() {
       ) : (
         ""
       )}
-      <Footer />
+      <Footer site={site}/>
       {loading && <LoadScreen message={message} />}
     </>
   );
@@ -208,14 +182,6 @@ function triggerProtection() {
   console.log = console.warn = console.error = () => {};
   debugger;
 }
-// function detectStringAnomalies(){
-//   const check = / ./;
-//   check.toString() = () => "DevTools";
-//   console.log(check)
-//   if(console.log.toString().includes("DevTools")){
-//     triggerProtection();
-//   }
-// }
 function detectDevTools() {
   const start = performance.now();
   debugger;

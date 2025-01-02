@@ -54,6 +54,7 @@ function ChatBox({ itemInfo }) {
             </div>
 
             <form
+            
               id="chat-form"
               style={{ display: "none" }}
               onSubmit={(e) => {
@@ -68,7 +69,7 @@ function ChatBox({ itemInfo }) {
                   timeStamp: new Date().toISOString(),
                   roomId: window.localStorage.getItem("roomID"),
                 };
-
+                console.log("yes")
                 socket.emit("message", new Message(msg));
               }}
             >
@@ -121,20 +122,27 @@ function ChatBox({ itemInfo }) {
                   .then((res) => {
                     console.log(res.data);
                     if (socket.connected) {
-                      socket.emit("setuser", res.data);
+                      
 
                       // welcome message
                       const messages = document.getElementById("messages");
                       const li = document.createElement("li");
                       const p = document.createElement("p");
-                      p.textContent = `Welcome to the chat. Please give me a few seconds to connect to the server.\n Feel free to put in your inquiry, I can read it when I'm online.`;
+                      socket.emit("setuser", res.data);
+              writeAnim(`Welcome to the chat. Please give me a few seconds to connect to the server.\n Feel free to put in your inquiry, I can read it when I'm online.`, 
+                        p, 30
+                        )
+                     
+                     
+                      //p.textContent = `Welcome to the chat. Please give me a few seconds to connect to the server.\n Feel free to put in your inquiry, I can read it when I'm online.`;
                       li.className = "msg";
                       li.appendChild(p);
                       messages.appendChild(li);
                       e.target.reset();
                       e.target.style = "display:none";
-                      document.getElementById("chat-form").style =
-                        "display:flex";
+                      document.getElementById('chat-form').style = "display: flex"
+                      itemInfo.setLoadStatus(false);
+
                     } else {
                       alert(
                         "Server is down, This feature is not available at the moment"
@@ -149,7 +157,7 @@ function ChatBox({ itemInfo }) {
               {itemInfo.site === "en" ? (
                 <input
                   type="email"
-                  placeholder="Email"
+                  placeholder="Your Email"
                   className="form-control"
                   name="email"
                   autoComplete="off"
@@ -175,13 +183,7 @@ function ChatBox({ itemInfo }) {
           </div>
         </div>
       </div>
-      <button className="chatbox-toggle" onClick={toggleChat}>
-        {itemInfo.site === "en" ? (
-          <p style={{ margin: 0 }}>Chat with me</p>
-        ) : (
-          <p style={{ margin: 0 }}>与我聊天</p>
-        )}
-      </button>
+      
     </>
   );
 }
@@ -217,20 +219,24 @@ function Experience({ itemInfo }) {
     </div>
   );
 }
-function AboutMe({ itemInfo }) {
-  const [txt, setTxt] = useState("_");
-  let inp = [];
-  const text = "Ethiopian";
+export function writeAnim(text, element, time){
   const text_to_list = text.split("");
+  let counter = 0;
+  let inp = [];
+  setInterval(()=>{
+    if(counter < text_to_list.length){
+      inp.push(text_to_list[counter]);
+       element.innerText = inp.join("");
+      counter++;
+    }
+  }, time)
+}
+function AboutMe({ itemInfo }) {
+  const text = "Software engineering graduate with a strong foundation in computer science, currently pursuing a master’s degree in Computer Science. Seeking a position to leverage my technical expertise and problem-solving skills to enhance customer satisfaction and operational efficiency.";
+
   useEffect(() => {
-    let counter = 0;
-    setInterval(() => {
-      if (counter < text_to_list.length) {
-        inp.push(text_to_list[counter]);
-        setTxt(inp.join(""));
-        counter++;
-      }
-    }, 250);
+    
+    writeAnim(text,document.getElementById('wtf2'), 50);
   }, []);
   return (
     <div className="aboutme df w100">
@@ -246,6 +252,42 @@ function AboutMe({ itemInfo }) {
       <h1 className="g-c-text" id="name">
         {itemInfo.user.idinfo[0].firstname}
       </h1>
+      <ul className='df' style={{gap: '10px'}}>     
+      <li> 
+        <a href="https://www.linkedin.com/in/amantes30" style={{ height: " 30px" }}>
+          <img
+            style={{  width: "30px" }}
+            src="/linkedin.svg"
+          />
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/amantes30" style={{ height: " 30px" }}>
+          <img
+            style={{ width: "30px" }}
+            src=" https://amantes30.github.io/icons/SVG/github.svg"
+          />
+        </a>
+      </li>
+         <li>
+        <a href="https://learn.unity.com/u/6041e681edbc2a001f6e3530?tab=profile" style={{ height: " 30px" }}>
+          <img
+            style={{ width: "30px" }}
+            src=" https://amantes30.github.io/icons/SVG/unity.svg"
+          />
+        </a>
+      </li>
+      <li>
+        <a href="https://learn.microsoft.com/en-us/users/amanuel-0733/transcript/v0g8wa135rrkg6j" style={{ height: " 30px" }}>
+          <img
+            style={{ width: "30px" }}
+            src="https://learn.microsoft.com/favicon.ico"
+          />
+        </a>
+      </li>
+     
+      </ul>
+       
       <h2
         className="g-c-text"
         id="degree"
@@ -262,10 +304,13 @@ function AboutMe({ itemInfo }) {
         </div>
       </h2>
 
-      <h2 className="g-c-text">
-        {">" + txt}
+      <h2 className="g-c-text" id="wtf">
+        {">Ethiopian"}
         <span className="blink-underscore">_</span>
       </h2>
+      <section className="aboutmetxt">
+        <p id="wtf2"></p>
+      </section>
     </div>
   );
 }
@@ -363,7 +408,7 @@ function Skills({ itemInfo }) {
   );
 }
 function Projects({ itemInfo }) {
-  console.log(itemInfo);
+  
   const projects = [
     {
       title: "Photos",
@@ -412,6 +457,22 @@ function Projects({ itemInfo }) {
             This website integrates Unsplash's API to retrieve client's pictures
             and showcase in the portfolio
           </p>
+          <div>
+            <img
+          src="https://amantes30.github.io/icons/PNG/logo192.png" width={'30px'}>
+            
+          </img>
+          
+           
+           <img
+          src="https://amantes30.github.io/icons/SVG/css.svg" width={'30px'}>
+            
+          </img>
+          <img
+          src="https://amantes30.github.io/icons/SVG/vscode.svg" width={'30px'}>
+            
+          </img>
+          </div>
           <a id="learn-more-btn">
             <p style={{ margin: 0 }}>Visit Site</p>
           </a>
@@ -433,7 +494,7 @@ function Projects({ itemInfo }) {
     </div>
   );
 }
-function toggleChat(e) {
+export function toggleChat(e) {
   e.preventDefault();
   const chat = document.querySelector(".chat");
   const chatboxToggle = document.querySelector(".chatbox-toggle");
