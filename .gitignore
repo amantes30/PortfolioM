@@ -27,3 +27,4 @@ yarn-error.log*
 .env
 /build
 /.vs
+/.idea
