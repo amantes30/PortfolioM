@@ -49,33 +49,13 @@ function App() {
   }, []);
 
 function initSocket() {
-    // set headers for the request
     const socket = io(process.env.REACT_APP_SERVER_URL, {
-      Headers: {
-        "ngrok-skip-browser-warning": "1",
-      },
       extraHeaders: {
         "ngrok-skip-browser-warning": "1",
-        headers: {
-          "Content-Type": "application/json",
-          "ngrok-skip-browser-warning": "1",
-        },
       },
     });
     socket.on("connect", () => {
-      //getData();
       getData(site);
-      // get my ip adress
-
-      /*async function getIP() {
-        try {
-          const response = await fetch("https://api.ipify.org?format=json");
-          const data = await response.json();
-          return data.ip;
-        } catch (err) {
-          console.log("Error getting IP")
-        }
-      }*/
       axios
         .get(`${process.env.REACT_APP_API_URL}/connect`, {
           params: {
@@ -101,15 +81,12 @@ function initSocket() {
         .get(`${process.env.REACT_APP_API_URL}/history`, {
           params: { roomId: data.roomId},
         })
-        .then((res) => {    
-        console.log("History")
-            console.log(res.data)      
+        .then((res) => {
           res.data.forEach((data) => {
-
             MakeMessageHtml(data);
           });
           setLoadStatus(false);
-      setMessage("");
+          setMessage("");
         })
         .catch((err) => {
           console.log(err);
@@ -128,7 +105,6 @@ function initSocket() {
       
       messages.scrollTop = messages.scrollHeight;
     });
-    
     setSocket(socket);
   }
   return (
