@@ -451,33 +451,35 @@ function Projects({ itemInfo }) {
       <hr />
 
       <ul className="project-list df">
-        <div className="active-item df">
-          <h1 style={{fontSize: '7em'}}>Photos</h1>
-          <p>
-            This website integrates Unsplash's API to retrieve client's pictures
-            and showcase in the portfolio
-          </p>
-          <div>
-            <img
-          src="https://amantes30.github.io/icons/PNG/logo192.png" width={'30px'}>
-            
-          </img>
-          
-           
-           <img
-          src="https://amantes30.github.io/icons/SVG/css.svg" width={'30px'}>
-            
-          </img>
-          <img
-          src="https://amantes30.github.io/icons/SVG/vscode.svg" width={'30px'}>
-            
-          </img>
+          <div className="active-item df">
+              <h1 style={{fontSize: '5em', display: 'inline-block'}}>Photos <span className='project-status'>Done</span>
+              </h1>
+
+              <p>
+              This website integrates Unsplash's API to retrieve client's pictures
+                  and showcase in the portfolio
+              </p>
+              <div>
+                  <img
+                      src="https://amantes30.github.io/icons/PNG/logo192.png" width={'30px'}>
+
+                  </img>
+
+
+                  <img
+                      src="https://amantes30.github.io/icons/SVG/css.svg" width={'30px'}>
+
+                  </img>
+                  <img
+                      src="https://amantes30.github.io/icons/SVG/vscode.svg" width={'30px'}>
+
+                  </img>
+              </div>
+              <a id="learn-more-btn" className='g-c-text'>
+                  <p style={{margin: 0}}>Visit Site</p>
+              </a>
           </div>
-          <a id="learn-more-btn">
-            <p style={{ margin: 0 }}>Visit Site</p>
-          </a>
-        </div>
-        <img id="active-img" className="w100" src="/image/yosias G.png" />
+          <img id="active-img" className="w100" src="/image/yosias G.png" />
         {projects.map((project) => {
           return (
             <li key={uuidv4()}>

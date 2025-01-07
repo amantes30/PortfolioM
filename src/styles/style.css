@@ -2,10 +2,10 @@
   font-family: Yeezy;
   src: url("/public/fonts/yeezy_tstar-bold-webfont.ttf");
 }
+/* langauge change link */
 .link {
   cursor: pointer;
   font-size: 1em;
-  font-weight: 600;
   letter-spacing: 5px;
   color: gray;
   text-decoration: none;
@@ -13,113 +13,38 @@
   background-color: transparent;
 }
 .link:hover {
-  background: linear-gradient(
-    to right,
-    rgb(245, 173, 125) 0%,
-    rgb(255, 246, 231) 50%,
-    rgb(245, 173, 125) 80%
-  );
+  background: var(--gradient-color);
   background-clip: text;
   color: transparent;
 }
 .link.active {
-  background: linear-gradient(
-    to right,
-    rgb(245, 173, 125) 0%,
-    rgb(255, 246, 231) 50%,
-    rgb(245, 173, 125) 80%
-  );
+  background: var(--gradient-color);
   background-clip: text;
   color: transparent;
 }
+
+/* general */
 .unclickable {
   pointer-events: none;
 }
-
-.g-c-text {
-  background: linear-gradient(
-    to right,
-    rgb(245, 173, 125) 0%,
-    rgb(255, 246, 231) 50%,
-    rgb(245, 173, 125) 80%
+.shadowed {
+  filter: drop-shadow(0px 0px 4px rgb(99, 98, 98));
+}
+:root {
+  --auto-scroll-max-width: 400px;
+  --gradient-color: linear-gradient(
+          to top,
+          rgb(245, 173, 125) 0%,
+          rgb(255, 246, 231) 50%,
+          rgb(245, 173, 125) 80%
   );
+}
+.g-c-text {
+  background: var(--gradient-color);
   background-repeat: no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  letter-spacing: 5px;
-  filter: drop-shadow(9px 10px 4px black);
-}
-#name {
-  animation: colorr 5s linear infinite;
-  pointer-events: none;
-  background-size: 200% 200%;
-}
-@keyframes colorr {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-#degree {
-  position: relative;
-}
-#degree #degree-img {
-  position: absolute;
-  width: 500px;
-  height: 350px;
-  top: 0;
-  transition: 500ms ease-in-out;
-  transform: translateX(100%);
-  scale: 0;
-}
-#degree img {
-  height: 100%;
-  object-fit: cover;
-  filter: drop-shadow(1px 1px 1px white);
-}
-@keyframes anim {
-  0% {
-    filter: blur(0px);
-    color: white;
-  }
-
-  100% {
-    filter: blur(10px);
-    color: transparent;
-  }
-}
-
-.pfp {
-  animation: zoomin linear forwards;
-  -webkit-animation: zoomin linear forwards;
-  animation-timeline: view(10% 90%);
-
-  height: 100%;
-  position: absolute;
-  top: 0;
-  pointer-events: none;
-  z-index: -1;
-  background-color: #464646;
-}
-.pfp img {
-  height: 100%;
-  object-fit: cover;
-  filter: drop-shadow(19px 10px 10px black);
-}
-@keyframes zoomin {
-  from {
-    scale: 1;
-  }
-  to {
-    scale: 2.5;
-    filter: opacity(0);
-  }
 }
 .df {
   display: flex;
@@ -140,24 +65,36 @@ main > div {
   animation-iteration-count: 1;
 }
 
-.aboutme {
-  align-items: flex-start;
+@keyframes colorr {
+  0% {
+    background-position: 0 0;
+  }
+  50% {
+    background-position: 0 100%;
+  }
+  100% {
+    background-position: 0 0;
+  }
 }
-.aboutmetxt{
-  width: 100%;
-  
-  justify-items: flex-start;
+@keyframes anim {
+  0% {
+    filter: blur(0px);
+    color: white;
+  }
+
+  100% {
+    filter: blur(10px);
+    color: transparent;
+  }
 }
-.aboutmetxt p{
-  width: 0px;
-  background-color: black;
-  padding: 15px;
-  border-radius: 0px 20px 20px 0px;
-  font-style: italic;
-  height: 200px;
-  
-  animation: scalex 1s forwards;
-  box-shadow: 15px 0px 10px black;
+@keyframes zoomin {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 2.5;
+    filter: opacity(0);
+  }
 }
 @keyframes scalex{
   to{
@@ -169,10 +106,82 @@ main > div {
     opacity: 1;
   }
 }
+@keyframes appear {
+  to {
+    transform: translateX(0);
+    -webkit-transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-420px);
+  }
+}
+
+#name {
+  animation: colorr 5s linear infinite;
+  pointer-events: none;
+  background-size: 200% 200%;
+  letter-spacing: 5px;
+  filter: drop-shadow(9px 10px 4px black);
+}
+#degree {
+  position: relative;
+}
+#degree #degree-img {
+  position: absolute;
+  width: 500px;
+  height: 350px;
+  top: 0;
+  transition: 500ms ease-in-out;
+  transform: translateX(100%);
+  scale: 0;
+}
+#degree img {
+  height: 100%;
+  object-fit: cover;
+  filter: drop-shadow(1px 1px 1px white);
+}
+.pfp {
+  animation: zoomin linear forwards;
+  -webkit-animation: zoomin linear forwards;
+  animation-timeline: view(10% 90%);
+  height: 100%;
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-color: #464646;
+}
+.pfp img {
+  height: 100%;
+  object-fit: cover;
+  filter: drop-shadow(19px 10px 10px black);
+}
+.aboutme {
+  align-items: flex-start;
+}
+.aboutmetxt{
+  width: 100%;
+  justify-items: flex-start;
+}
+.aboutmetxt p{
+  width: 0;
+  background-color: black;
+  padding: 15px;
+  border-radius: 0 20px 20px 0;
+  font-style: italic;
+  height: 200px;
+  animation: scalex 1s forwards;
+  box-shadow: 15px 0 10px black;
+}
 
 .skill-section {
   width: 50%;
-
   justify-content: center;
   flex-direction: column;
   align-items: center;
@@ -183,9 +192,7 @@ main > div {
   animation: opaque 250ms linear forwards;
   animation-timeline: view(90% 10%);
 }
-:root {
-  --auto-scroll-max-width: 400px;
-}
+
 .skillitemist {
   gap: 10px;
   justify-content: center;
@@ -208,13 +215,7 @@ main > div {
   animation: appear 250ms linear forwards;
   animation-timeline: view(70% 20%);
 }
-@keyframes appear {
-  to {
-    transform: translateX(0);
-    -webkit-transform: translateX(0);
-    opacity: 1;
-  }
-}
+
 .skillitemist.scrollable li {
   box-sizing: content-box;
   animation: scroll linear 5s infinite;
@@ -239,20 +240,9 @@ main > div {
   flex-wrap: wrap;
   gap: 20px;
 }
-
-@keyframes scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-420px);
-  }
-}
-
 .load-wrapper {
   position: absolute;
   z-index: 3;
-
   height: 100%;
   justify-content: center;
   align-items: center;
@@ -265,7 +255,6 @@ main > div {
   z-index: -100;
   opacity: 0;
 }
-
 footer {
   position: absolute;
   bottom: 0;
@@ -274,18 +263,18 @@ footer {
   gap: 10px;
 }
 
-.shadowed {
-  filter: drop-shadow(0px 0px 4px rgb(99, 98, 98));
-}
+
 /*PROJECTS ITEM*/
 .active-item {
   position: absolute;
   transition: 0.5s ease-in-out;
-  top: 20px;
   left: 20px;
   flex-direction: column;
   align-items: flex-start;
-  filter: drop-shadow(2px 2px 5px rgb(255, 255, 255));
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50%;
+
 }
 .projects {
   gap: 15px;
@@ -293,40 +282,35 @@ footer {
 }
 .project-list {
   position: relative;
-  width: 90%;
-  align-items: flex-end;
-
+  width: 80%;
+  align-items: flex-end ;
   box-sizing: content-box;
   gap: 5px;
   pointer-events: none;
-
   outline: 1px solid rgb(245, 173, 125);
   height: 800px;
   border-radius: 10px;
   justify-content: flex-end;
+
 }
 #learn-more-btn {
-  border-radius: 20px;
+  border-radius: 10px;
   padding: 10px;
-  font-size: 1em;
-  background: linear-gradient(
-    to right,
-    rgb(245, 173, 125) 0%,
-    rgb(255, 246, 231) 50%,
-    rgb(245, 173, 125) 80%
-  );
-  background-clip: text;
-  color: transparent;
-  pointer-events: all;
+  pointer-events:all;
   cursor: pointer;
-  border: none;
   border: 1px solid wheat;
   margin-top: 10px;
 }
+.project-status{
+  font-size: 0.15em;
+  background-color: #1db51d;
+  padding: 0 5px;
+  border-radius: 5px;
+  vertical-align: top;
+  box-shadow: 0 0 3px 1px #2bff2b;
+}
 #active-img {
   position: absolute;
-
-  top: 0;
   z-index: -1;
   height: 100%;
   object-fit: cover;
@@ -334,33 +318,24 @@ footer {
   transition: 0.5s ease-in-out;
 }
 .project-list > li {
-  width: 230px;
-  /* min-width: 300px; */
-  /* animation: scrollP linear 10s infinite; */
-
+  width: 150px;
   cursor: pointer;
   pointer-events: all;
-
-  height: 130px;
+  height: 90px;
   border-radius: 10px;
-  box-sizing: content-box;
   transition: 150ms ease-in-out;
-  margin: 0;
+  margin-bottom: 90px;
 }
 
 .project-list > li:hover {
   outline: 2px solid rgb(245, 173, 125);
-  outline-style: outset;
-  /* scale: 1.01; */
-  translate: 0 -2px;
+  translate: 0 -1px;
 }
 
 .project-preview {
   align-items: center;
   flex-direction: row;
-
   height: 100%;
-
   position: relative;
   margin: 0;
 }
@@ -368,7 +343,6 @@ footer {
 .project-preview figcaption {
   width: 50%;
   height: 100%;
-
   align-items: center;
   justify-content: center;
   opacity: 0;
@@ -412,7 +386,6 @@ footer {
   }
   .pfp {
     animation: unset;
-
     height: 50%;
     position: absolute;
   }
@@ -458,7 +431,7 @@ footer {
   }
 }
 
-/* CUSTOM SCROLLBAL */
+/* CUSTOM SCROLLBAR */
 ::-webkit-scrollbar {
   width: 5px;
   background-color: transparent;

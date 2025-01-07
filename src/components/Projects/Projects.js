@@ -32,20 +32,25 @@ function handleHover(e, title, description, imageLink, link) {
     const activeItem = document.querySelector(".active-item");
     const img = document.getElementById("active-img");
     const projectlink = document.getElementById("learn-more-btn");
-
+    const projectstatus = document.createElement("span");
+    projectstatus.textContent = 'Done';
+    projectstatus.className = "project-status";
     //console.log("Mouse is still on the element");
     if (e.target.classList.contains("on")) return;
 
     e.target.classList.add("on");
     activeItem.style.opacity = 0.35;
     img.style.opacity = 0.35;
+    projectstatus.innerText = "Done";
     setTimeout(() => {
-      activeItem.children[0].innerText = title;
+      activeItem.children[0].textContent = title;
+      activeItem.children[0].append(projectstatus)
       activeItem.children[1].innerText = description;
       img.src = imageLink;
       projectlink.href = link;
       img.style.opacity = 1;
       activeItem.style.opacity = 1;
+
     }, 350);
   } else if (e.type === "mouseout") {
     //console.log("Mouse is no longer on the element");
