@@ -165,19 +165,27 @@ main > div {
 .aboutme {
   align-items: flex-start;
 }
+
 .aboutmetxt{
-  width: 100%;
-  justify-items: flex-start;
+  background: #9f9f9f;
+  border-radius: 0 5px 5px 0;
+  color: #0a090c;
+  padding: 5px 2px;
+  box-sizing: border-box;
+  max-width: 95%;
 }
 .aboutmetxt p{
   width: 0;
   background-color: black;
-  padding: 15px;
-  border-radius: 0 20px 20px 0;
-  font-style: italic;
-  height: 200px;
-  animation: scalex 1s forwards;
-  box-shadow: 15px 0 10px black;
+  padding: 15px 2px;
+  font-family: monospace;
+  font-size: 1.2em;
+  color: #2bff2b;
+height: 200px;
+  animation: scalex 500ms forwards;
+  box-shadow: 0 0 2px white;
+  box-sizing: border-box;
+  max-width: 100%;
 }
 
 .skill-section {
@@ -249,9 +257,10 @@ main > div {
   opacity: 1;
   transition: 500ms ease-in-out;
   background-color: rgba(0, 0, 0, 0.5);
+  visibility: visible;
 }
 .load-wrapper.off {
-  display: none;
+  visibility: hidden;
   z-index: -100;
   opacity: 0;
 }
@@ -294,12 +303,10 @@ footer {
 
 }
 #learn-more-btn {
-  border-radius: 10px;
-  padding: 10px;
   pointer-events:all;
   cursor: pointer;
-  border: 1px solid wheat;
   margin-top: 10px;
+  font-size: 1em;
 }
 .project-status{
   font-size: 0.15em;
@@ -317,17 +324,29 @@ footer {
   filter: brightness(0.5);
   transition: 0.5s ease-in-out;
 }
-.project-list > li {
-  width: 150px;
+.project-list > section {
+  width: 50%;
+  max-width: 650px;
   cursor: pointer;
   pointer-events: all;
-  height: 90px;
   border-radius: 10px;
   transition: 150ms ease-in-out;
   margin-bottom: 90px;
+  box-shadow: 0 0 0 2px #757575;
+  padding: 5px;
+  overflow-x: auto;
+  height: 120px;
+  gap: 10px;
 }
+.project-list > section> figure{
+  width: 150px;
+  min-width: 150px;
+  pointer-events: all;
+  height: 90px;
+  border-radius: 10px;
 
-.project-list > li:hover {
+}
+.project-list > section > figure:hover {
   outline: 2px solid rgb(245, 173, 125);
   translate: 0 -1px;
 }
@@ -413,6 +432,7 @@ footer {
   }
   .projects {
     height: fit-content;
+    display: none;
   }
   /*for projects view animation*/
   .active-item,
@@ -431,21 +451,31 @@ footer {
   }
 }
 
+.p-btn{
+  border: none;
+  border-radius: 10px;
+  background: var(--gradient-color);
+  background-clip: text;
+  color: transparent;
+  padding: 10px;
+  font-size: 1.2em;
+  box-shadow: 0 0 5px wheat;
+  transition: 250ms ease-in-out;
+}
+button:not([disabled]):hover{
+  cursor: pointer;
+}
+.p-btn:hover {
+  box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.54);
+}
 /* CUSTOM SCROLLBAR */
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 2px;
   background-color: transparent;
 }
 
-::-webkit-scrollbar-button {
-  display: none;
-}
+
 ::-webkit-scrollbar-thumb {
   border-radius: 10px;
-  background: linear-gradient(
-    to top,
-    rgb(245, 173, 125) 0%,
-    rgb(255, 246, 231) 50%,
-    rgb(245, 173, 125) 80%
-  );
+  background: var(--gradient-color);
 }
