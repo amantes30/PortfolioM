@@ -10,16 +10,17 @@ import "./styles/style.css";
 import "./styles/App.css";
 import LoadScreen from "./components/LoadScreen.js";
 import User from "./models/user.ts";
+import {writeAnim} from "./components/Item";
 
 
 function App() {
   const [user, setUser] = useState(null);
-  const [loading, setLoadStatus] = useState(true);
   const [message, setMessage] = useState("Getting site data");
   const [socket, setSocket] = useState(null);
   const [site, setSite] = useState("en");
+  let loader;
   const getData = async (lang) => {
-    setLoadStatus(true);
+
      axios
       .get(`${process.env.REACT_APP_API_URL}/my-profile`, {
         params: { lang: lang},
@@ -27,8 +28,8 @@ function App() {
 
       .then(async (res) => {
         setUser(new User(res.data[0]));        
-        setLoadStatus(false);
-        setMessage("");
+        loader.classList.toggle('off', true);
+
         if (lang === "cn") {
           document.querySelector(".link.en").classList.toggle("active", false);
           document.querySelector(".link.cn").classList.toggle("active", true);
@@ -44,17 +45,24 @@ function App() {
   };
 
   useEffect(() => {
+
+    loader = document.querySelector(".load-wrapper");
+    loader.classList.toggle('off', false)
+    writeAnim(message,  document.querySelector(".load-wrapper p"));
+
     setSite("en");
     initSocket();
   }, []);
 
 function initSocket() {
+
     const socket = io(process.env.REACT_APP_SERVER_URL, {
       extraHeaders: {
         "ngrok-skip-browser-warning": "1",
       },
     });
     socket.on("connect", () => {
+
       getData(site);
       axios
         .get(`${process.env.REACT_APP_API_URL}/connect`, {
@@ -85,7 +93,7 @@ function initSocket() {
           res.data.forEach((data) => {
             MakeMessageHtml(data);
           });
-          setLoadStatus(false);
+
           setMessage("");
         })
         .catch((err) => {
@@ -115,7 +123,6 @@ function initSocket() {
           itemInfo={{
             user: user,
             socket: socket,
-            setLoadStatus: setLoadStatus,
             setMessage: setMessage,
             site: site,
           }}
@@ -124,7 +131,7 @@ function initSocket() {
         ""
       )}
       <Footer site={site}/>
-      {loading && <LoadScreen message={message} />}
+      <LoadScreen message={message} />
     </>
   );
 }
