@@ -3,7 +3,7 @@ import { PreviewCard } from "./Projects/Projects";
 import Message from "../models/message.ts";
 import { useEffect } from "react";
 import { useState } from "react";
-import axios from "axios";
+import axios, {request} from "axios";
 import LoadScreen from "./LoadScreen.js";
 import '../styles/style.css';
 
@@ -35,7 +35,6 @@ function ChatBox({ itemInfo }) {
   const socket = itemInfo.socket;
   return (
     <>
-    
       <div className="chat closed">
         <div className="chat-header">
           <div className="chat-logo">
@@ -111,8 +110,10 @@ function ChatBox({ itemInfo }) {
                 const input = document.getElementById("email-input");
                 input.classList.toggle("loading");
                 input.readOnly = true;
-                itemInfo.setLoadStatus(true);
-                itemInfo.setMessage("Connecting to the server");
+                  const loader = document.querySelector(".load-wrapper");
+                  loader.classList.toggle("off", false)
+                  let message = "Connecting chat server"
+                  writeAnim(message,  document.querySelector(".load-wrapper p"));
                 window.localStorage.setItem("email", e.target.email.value);
 
                 axios
@@ -141,7 +142,8 @@ function ChatBox({ itemInfo }) {
                       e.target.reset();
                       e.target.style = "display:none";
                       document.getElementById('chat-form').style = "display: flex"
-                      itemInfo.setLoadStatus(false);
+
+                        loader.classList.toggle("off", true)
 
                     } else {
                       alert(
@@ -232,7 +234,7 @@ export function writeAnim(text, element, time){
   }, time)
 }
 function AboutMe({ itemInfo }) {
-  const text = "Software engineering graduate with a strong foundation in computer science, currently pursuing a master’s degree in Computer Science. Seeking a position to leverage my technical expertise and problem-solving skills to enhance customer satisfaction and operational efficiency.";
+  const text = "> Software engineering graduate with a strong foundation in computer science, currently pursuing a master’s degree in Computer Science. Seeking a position to leverage my technical expertise and problem-solving skills to enhance customer satisfaction and operational efficiency.";
 
   useEffect(() => {
     
@@ -241,7 +243,7 @@ function AboutMe({ itemInfo }) {
   return (
     <div className="aboutme df w100">
       <div className="pfp w100" style={{ animationTimeline: "view(10% 90%)" }}>
-        <img
+        <img fetchpriority="high"
           style={{ objectFit: "cover", pointerEvents: "none" }}
           width={"100%"}
           height={"100%"}
@@ -252,16 +254,17 @@ function AboutMe({ itemInfo }) {
       <h1 className="g-c-text" id="name">
         {itemInfo.user.idinfo[0].firstname}
       </h1>
-      <ul className='df' style={{gap: '10px'}}>     
-      <li> 
+      <ul className='df' style={{gap: '10px', alignItems: 'center', padding: '10px'}}>
+            <li>
         <a href="https://www.linkedin.com/in/amantes30" style={{ height: " 30px" }}>
           <img
+              fetchpriority="high"
             style={{  width: "30px" }}
             src="/linkedin.svg"
           />
         </a>
       </li>
-      <li>
+            <li>
         <a href="https://github.com/amantes30" style={{ height: " 30px" }}>
           <img
             style={{ width: "30px" }}
@@ -269,7 +272,7 @@ function AboutMe({ itemInfo }) {
           />
         </a>
       </li>
-         <li>
+            <li>
         <a href="https://learn.unity.com/u/6041e681edbc2a001f6e3530?tab=profile" style={{ height: " 30px" }}>
           <img
             style={{ width: "30px" }}
@@ -277,7 +280,7 @@ function AboutMe({ itemInfo }) {
           />
         </a>
       </li>
-      <li>
+            <li>
         <a href="https://learn.microsoft.com/en-us/users/amanuel-0733/transcript/v0g8wa135rrkg6j" style={{ height: " 30px" }}>
           <img
             style={{ width: "30px" }}
@@ -285,30 +288,44 @@ function AboutMe({ itemInfo }) {
           />
         </a>
       </li>
-     
-      </ul>
-       
-      <h2
-        className="g-c-text"
-        id="degree"
-        onMouseEnter={() => {
-          document.getElementById("degree-img").style.scale = "1";
-        }}
-        onMouseLeave={() => {
-          document.getElementById("degree-img").style.scale = "0";
-        }}
-      >
-        {">" + itemInfo.user.idinfo[0].profession}
-        <div id="degree-img">
-          <img  className="w100" src="/image/degree.png" />
-        </div>
-      </h2>
+          <li>
 
-      <h2 className="g-c-text" id="wtf">
-        {">Ethiopian"}
-        <span className="blink-underscore">_</span>
+              <a className='p-btn' href="/SEResume.pdf" download={'SEResume.pdf'}>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="25" height="16" fill="wheat"
+                       className="bi bi-download" viewBox="0 0 16 16">
+                      <path
+                          d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
+                      <path
+                          d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/>
+                  </svg>
+                  Resume
+              </a>
+          </li>
+
+      </ul>
+
+        <h2
+            className="g-c-text"
+            id="degree"
+            onMouseEnter={() => {
+                document.getElementById("degree-img").style.scale = "1";
+            }}
+            onMouseLeave={() => {
+                document.getElementById("degree-img").style.scale = "0";
+            }}
+        >
+            {itemInfo.user.idinfo[0].profession}
+            <div id="degree-img">
+                <img className="w100" src="/image/degree.png"/>
+            </div>
+        </h2>
+
+        <h2 className="g-c-text" >
+        {"Ethiopian"}
+
       </h2>
       <section className="aboutmetxt">
+          <span>{">_ "}</span>
         <p id="wtf2"></p>
       </section>
     </div>
@@ -450,65 +467,67 @@ function Projects({ itemInfo }) {
 
       <hr />
 
-      <ul className="project-list df">
-          <div className="active-item df">
-              <h1 style={{fontSize: '5em', display: 'inline-block'}}>Photos <span className='project-status'>Done</span>
-              </h1>
+        <div className="project-list df">
+            <div className="active-item df">
+                <h1 style={{fontSize: '5em', display: 'inline-block'}}>Photos <span
+                    className='project-status'>Done</span>
+                </h1>
 
-              <p>
-              This website integrates Unsplash's API to retrieve client's pictures
-                  and showcase in the portfolio
-              </p>
-              <div>
-                  <img
-                      src="https://amantes30.github.io/icons/PNG/logo192.png" width={'30px'}>
+                <p>
+                    This website integrates Unsplash's API to retrieve client's pictures
+                    and showcase in the portfolio
+                </p>
+                <div>
+                    <img
+                        src="https://amantes30.github.io/icons/PNG/logo192.png" width={'30px'}>
+                    </img>
+                    <img
+                        src="https://amantes30.github.io/icons/SVG/css.svg" width={'30px'}>
+                    </img>
+                    <img
+                        src="https://amantes30.github.io/icons/SVG/vscode.svg" width={'30px'}>
+                    </img>
+                </div>
+                <a id="learn-more-btn" className='p-btn'>
+                    <p style={{margin: 0}}>Visit Site</p>
+                </a>
+            </div>
+            <img id="active-img" className="w100" src="/image/yosias G.png"/>
+            <section className={'df'}>
+                {projects.map((project) => {
+                    return (
+                            <PreviewCard
+                                title={project.title}
+                                description={project.description}
+                                link={project.link}
+                                imageLink={project.imagelink}
+                            />
+                    );
+                })}
 
-                  </img>
-
-
-                  <img
-                      src="https://amantes30.github.io/icons/SVG/css.svg" width={'30px'}>
-
-                  </img>
-                  <img
-                      src="https://amantes30.github.io/icons/SVG/vscode.svg" width={'30px'}>
-
-                  </img>
-              </div>
-              <a id="learn-more-btn" className='g-c-text'>
-                  <p style={{margin: 0}}>Visit Site</p>
-              </a>
-          </div>
-          <img id="active-img" className="w100" src="/image/yosias G.png" />
-        {projects.map((project) => {
-          return (
-            <li key={uuidv4()}>
-              <PreviewCard
-                title={project.title}
-                description={project.description}
-                link={project.link}
-                imageLink={project.imagelink}
-              />
-            </li>
-          );
-        })}
-      </ul>
+            </section>
+        </div>
     </div>
   );
 }
+
 export function toggleChat(e) {
-  e.preventDefault();
-  const chat = document.querySelector(".chat");
-  const chatboxToggle = document.querySelector(".chatbox-toggle");
-  const messages = document.getElementById("messages");
-  const inputField = document.getElementById("email-input");
-  if (chat.classList.contains("closed")) {
-    chatboxToggle.style = "display:none";
-    chat.classList.toggle("closed", false);
-    messages.scrollTop = messages.scrollHeight;
-    inputField.focus();
-  } else {
-    chat.classList.toggle("closed", true);
+    e.preventDefault();
+    const chat = document.querySelector(".chat");
+    const chatboxToggle = document.querySelector(".chatbox-toggle");
+    const messages = document.getElementById("messages");
+    const inputField = document.getElementById("email-input");
+    if (chat.classList.contains("closed")) {
+        chatboxToggle.style = "display:none";
+        chat.classList.toggle("closed", false);
+        messages.scrollTop = messages.scrollHeight;
+        inputField.focus();
+    } else {
+        chat.classList.toggle("closed", true);
     chatboxToggle.style = "display:flex, text-align:center";
   }
+}
+
+function getResume(){
+
 }
