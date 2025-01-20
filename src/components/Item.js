@@ -2,10 +2,10 @@ import { v4 as uuidv4 } from "uuid";
 import { PreviewCard } from "./Projects/Projects";
 import Message from "../models/message.ts";
 import { useEffect } from "react";
-import { useState } from "react";
-import axios, {request} from "axios";
-import LoadScreen from "./LoadScreen.js";
+import axios from "axios";
+
 import '../styles/style.css';
+import {LoadScreen2} from "./LoadScreen";
 
 export function Item({ itemInfo, type }) {
   let item = <></>;
@@ -37,36 +37,35 @@ function ChatBox({ itemInfo }) {
     <>
       <div className="chat closed">
         <div className="chat-header">
-          <div className="chat-logo">
-            <img src="https://amantes30.github.io/icons/SVG/logo(new).svg"></img>
-          </div>
+            <img alt='logo' className="chat-logo" src="https://amantes30.github.io/icons/SVG/logo(new).svg"></img>
+
           <button className="chat-close" onClick={toggleChat}>
             <img src="/close.svg" />
           </button>
         </div>
         <div className="chat-body">
-          <div className="chat-message">
-            <div className="chat-message-content">
-              <ul id="messages">
-                <li className="msg"></li>
-              </ul>
-            </div>
+
+
+                <ul id="messages">
+
+                </ul>
+
 
             <form
-            
-              id="chat-form"
-              style={{ display: "none" }}
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (!socket.connected) {
-                  alert("Please input your email first");
-                  return;
-                }
-                const msg = {
-                  message: e.target.message.value,
-                  sender: window.localStorage.getItem("email"),
-                  timeStamp: new Date().toISOString(),
-                  roomId: window.localStorage.getItem("roomID"),
+
+                id="chat-form"
+                style={{display: "none"}}
+                onSubmit={(e) => {
+                    e.preventDefault();
+                    if (!socket.connected) {
+                        alert("Please input your email first");
+                        return;
+                    }
+                    const msg = {
+                        message: e.target.message.value,
+                        sender: window.localStorage.getItem("email"),
+                        timeStamp: new Date().toISOString(),
+                        roomId: window.localStorage.getItem("roomID"),
                 };
                 console.log("yes")
                 socket.emit("message", new Message(msg));
@@ -102,6 +101,7 @@ function ChatBox({ itemInfo }) {
               )}
             </form>
 
+
             <form
               id="hidden-chat-form"
               onSubmit={async (e) => {
@@ -110,10 +110,9 @@ function ChatBox({ itemInfo }) {
                 const input = document.getElementById("email-input");
                 input.classList.toggle("loading");
                 input.readOnly = true;
-                  const loader = document.querySelector(".load-wrapper");
-                  loader.classList.toggle("off", false)
                   let message = "Connecting chat server"
-                  writeAnim(message,  document.querySelector(".load-wrapper p"));
+                LoadScreen2(message, true);
+
                 window.localStorage.setItem("email", e.target.email.value);
 
                 axios
@@ -143,7 +142,7 @@ function ChatBox({ itemInfo }) {
                       e.target.style = "display:none";
                       document.getElementById('chat-form').style = "display: flex"
 
-                        loader.classList.toggle("off", true)
+                        LoadScreen2(message, false);
 
                     } else {
                       alert(
@@ -182,7 +181,7 @@ function ChatBox({ itemInfo }) {
                 set
               </button>
             </form>
-          </div>
+
         </div>
       </div>
       

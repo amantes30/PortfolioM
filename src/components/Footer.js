@@ -14,7 +14,7 @@ function Footer({site}) {
                src="/linkedin.svg"
              />
            </a>*/}
-      <button className="chatbox-toggle" onClick={toggleChat}>
+      <button className="chatbox-toggle p-btn" onClick={toggleChat}>
         {site === "en" ? (
           <p style={{ margin: 0 }}>Chat with me</p>
         ) : (

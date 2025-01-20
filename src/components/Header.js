@@ -7,7 +7,7 @@ function Header({ getData }) {
       <br />
 
       <button className="link cn" onClick={() => getData("cn")}>
-        CN
+       中文
       </button>
     </header>
   );
