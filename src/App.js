@@ -1,35 +1,29 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { io } from "socket.io-client";
-
 import ItemList from "./components/ItemList.js";
 import Header from "./components/Header.js";
 import Footer from "./components/Footer.js";
-
 import "./styles/style.css";
 import "./styles/App.css";
-import LoadScreen from "./components/LoadScreen.js";
+import {LoadScreen2} from "./components/LoadScreen.js";
 import User from "./models/user.ts";
-import {writeAnim} from "./components/Item";
+
 
 
 function App() {
   const [user, setUser] = useState(null);
-  const [message, setMessage] = useState("Getting site data");
   const [socket, setSocket] = useState(null);
   const [site, setSite] = useState("en");
-  let loader;
-  const getData = async (lang) => {
-
+  const getData = (lang) => {
+    LoadScreen2("Fetching Website Data", true);
      axios
       .get(`${process.env.REACT_APP_API_URL}/my-profile`, {
         params: { lang: lang},
       })
 
       .then(async (res) => {
-        setUser(new User(res.data[0]));        
-        loader.classList.toggle('off', true);
-
+        setUser(new User(res.data[0]));
         if (lang === "cn") {
           document.querySelector(".link.en").classList.toggle("active", false);
           document.querySelector(".link.cn").classList.toggle("active", true);
@@ -37,6 +31,7 @@ function App() {
           document.querySelector(".link.en").classList.toggle("active", true);
           document.querySelector(".link.cn").classList.toggle("active", false);
         }
+        LoadScreen2("Getting Website Data", false);
         setSite(lang);
       })
       .catch((err) => {
@@ -45,12 +40,7 @@ function App() {
   };
 
   useEffect(() => {
-
-    loader = document.querySelector(".load-wrapper");
-    loader.classList.toggle('off', false)
-    writeAnim(message,  document.querySelector(".load-wrapper p"));
-
-    setSite("en");
+    getData("en");
     initSocket();
   }, []);
 
@@ -63,7 +53,7 @@ function initSocket() {
     });
     socket.on("connect", () => {
 
-      getData(site);
+
       axios
         .get(`${process.env.REACT_APP_API_URL}/connect`, {
           params: {
@@ -71,6 +61,7 @@ function initSocket() {
           },
         })
         .then((res) => {
+
           console.log(res.data);
         }).catch(err=>{
           console.log("Error getting IP")
@@ -94,7 +85,7 @@ function initSocket() {
             MakeMessageHtml(data);
           });
 
-          setMessage("");
+
         })
         .catch((err) => {
           console.log(err);
@@ -123,7 +114,6 @@ function initSocket() {
           itemInfo={{
             user: user,
             socket: socket,
-            setMessage: setMessage,
             site: site,
           }}
         />
@@ -131,7 +121,7 @@ function initSocket() {
         ""
       )}
       <Footer site={site}/>
-      <LoadScreen message={message} />
+
     </>
   );
 }
