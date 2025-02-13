@@ -99,13 +99,24 @@
   );
   background-clip: text;
   text-align: right;
+
   width: 100%;
 
   animation: msgAppear 350ms ease-in;
+  overflow-wrap: break-word;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.msg.i{
+  justify-content: flex-end;
 }
 
 .msg p {
   text-align: left;
+  width: 70%;
+
+
 }
 
 @keyframes msgAppear {
@@ -130,15 +141,15 @@
 #hidden-chat-form {
   display: flex;
   justify-content: center;
-  height: 50px;
   box-shadow: 0 -5px 5px 1px rgb(245, 173, 125);
+
 }
 
 .form-control {
   width: 85%;
   border: 2px solid transparent;
   font-size: 1rem;
-  padding: 20px;
+  padding: 15px;
   border-radius: 20px;
   background-image: linear-gradient(wheat, grey),
     linear-gradient(
@@ -162,10 +173,11 @@
   color: black;
   animation: bkImg 10s infinite;
   transition: 500ms ease-in;
+  flex-grow: 2;
 }
 .form-control:focus{
   outline: none;
-  box-shadow: 0 0 5px 10px rgba(0, 123, 255, 0.25);
+  box-shadow: 0 0 5px 5px rgba(0, 123, 255, 0.25);
 }
 #email-input.loading {
   width: 50px;
@@ -203,7 +215,7 @@
   color: transparent;
   font-size: 1.2em;
   cursor: pointer;
-
+  flex-grow: 1;
   font-family: Yeezy;
 }
 
@@ -235,7 +247,7 @@
   }  
 }
 @media (max-width: 768px) {
-  .chat {
-    bottom: 40px;
+  .chatbox-toggle{
+    display: none;
   }
 }

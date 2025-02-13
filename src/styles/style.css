@@ -49,6 +49,9 @@
 .df {
   display: flex;
 }
+.align-fs{
+  align-items: flex-start;
+}
 .w100 {
   width: 100%;
 }
@@ -140,51 +143,47 @@ main > div {
   transition: 500ms ease-in-out;
   transform: translateX(100%);
   scale: 0;
-}
-#degree img {
-  height: 100%;
   object-fit: cover;
-  filter: drop-shadow(1px 1px 1px white);
+  filter: drop-shadow(1px 1px 10px black);
 }
 .pfp {
   animation: zoomin linear forwards;
   -webkit-animation: zoomin linear forwards;
-  animation-timeline: view(10% 90%);
   height: 100%;
   position: absolute;
   top: 0;
-  pointer-events: none;
+
   z-index: -1;
   background-color: #464646;
 }
 .pfp img {
   height: 100%;
+  width: 100%;
   object-fit: cover;
-  filter: drop-shadow(19px 10px 10px black);
+  filter: drop-shadow(19px 10px 4px black);
+  pointer-events: none;
 }
-.aboutme {
-  align-items: flex-start;
+.social-links{
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
 }
-
-.aboutmetxt{
+/*console*/
+.console{
   background: #9f9f9f;
   border-radius: 0 5px 5px 0;
   color: #0a090c;
-  padding: 5px 2px;
-  box-sizing: border-box;
   max-width: 95%;
+  height: 200px;
 }
-.aboutmetxt p{
-  width: 0;
+.console p{
   background-color: black;
-  padding: 15px 2px;
+  padding: 15px 5px;
   font-family: monospace;
   font-size: 1.2em;
   color: #2bff2b;
-height: 200px;
+  height: 100%;
   animation: scalex 500ms forwards;
-  box-shadow: 0 0 2px white;
-  box-sizing: border-box;
   max-width: 100%;
 }
 

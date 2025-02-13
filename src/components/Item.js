@@ -7,6 +7,7 @@ import axios from "axios";
 import '../styles/style.css';
 import {LoadScreen2} from "./LoadScreen";
 
+let interval
 export function Item({ itemInfo, type }) {
   let item = <></>;
 
@@ -31,87 +32,176 @@ export function Item({ itemInfo, type }) {
   }
   return item;
 }
-function ChatBox({ itemInfo }) {
-  const socket = itemInfo.socket;
-  return (
-    <>
-      <div className="chat closed">
-        <div className="chat-header">
-            <img alt='logo' className="chat-logo" src="https://amantes30.github.io/icons/SVG/logo(new).svg"></img>
+function AboutMe({ itemInfo }) {
+    const text = "> Software engineering graduate with a strong foundation in computer science, currently pursuing a master’s degree in Computer Science. Seeking a position to leverage my technical expertise and problem-solving skills to enhance customer satisfaction and operational efficiency.";
 
-          <button className="chat-close" onClick={toggleChat}>
-            <img src="/close.svg" />
-          </button>
-        </div>
-        <div className="chat-body">
-
-
-                <ul id="messages">
-
-                </ul>
-
-
-            <form
-
-                id="chat-form"
-                style={{display: "none"}}
-                onSubmit={(e) => {
-                    e.preventDefault();
-                    if (!socket.connected) {
-                        alert("Please input your email first");
-                        return;
-                    }
-                    const msg = {
-                        message: e.target.message.value,
-                        sender: window.localStorage.getItem("email"),
-                        timeStamp: new Date().toISOString(),
-                        roomId: window.localStorage.getItem("roomID"),
-                };
-                console.log("yes")
-                socket.emit("message", new Message(msg));
-              }}
+    useEffect(() => {
+        writeAnim(text,document.getElementById('intro'), 10);
+    }, []);
+    return (
+        <div className="align-fs df fs w100">
+            <div className="pfp w100" style={{animationTimeline: "view(10% 90%)"}}>
+                <img alt="pfp" src="/image/pfp.png"/>
+            </div>
+            <h1 className="g-c-text" id="name">
+                {itemInfo.user.idinfo[0].firstname}
+            </h1>
+            <h2
+                className="g-c-text"
+                id="degree"
+                onMouseEnter={() => {
+                    document.getElementById("degree-img").style.scale = "1";
+                }}
+                onMouseLeave={() => {
+                    document.getElementById("degree-img").style.scale = "0";
+                }}
             >
-              {itemInfo.site === "en" ? (
-                <>
-                  <input
-                    type="text"
-                    placeholder="say what?"
-                    className="form-control"
-                    name="message"
-                    autoComplete="off"
-                  />
+                {itemInfo.user.idinfo[0].profession}
+                <div id="degree-img">
+                    <img className="w100" src="/image/degree.png" alt={'degree'} />
+                </div>
+            </h2>
+            <ul className='social-links df'>
+                <li>
+                    <a href="https://www.linkedin.com/in/amantes30" >
+                        <img
+                            alt={'linkedin'}
+                            style={{width: "30px"}}
+                            src="/linkedin.svg"
+                        />
+                    </a>
+                </li>
+                <li>
+                    <a href="https://github.com/amantes30">
+                        <img
+                            alt={'github'}
+                            style={{width: "30px"}}
+                            src="https://amantes30.github.io/icons/SVG/github.svg"
+                        />
+                    </a>
+                </li>
+                <li>
+                    <a href="https://learn.unity.com/u/6041e681edbc2a001f6e3530?tab=profile">
+                        <img
+                            alt={'unity'}
+                            style={{width: "30px"}}
+                            src=" https://amantes30.github.io/icons/SVG/unity.svg"
+                        />
+                    </a>
+                </li>
+                <li>
+                    <a href="https://learn.microsoft.com/en-us/users/amanuel-0733/transcript/v0g8wa135rrkg6j"
+                       >
+                        <img
+                            alt={'microsoftlearn'}
+                            style={{width: "30px"}}
+                            src="https://learn.microsoft.com/favicon.ico"
+                        />
+                    </a>
+                </li>
+                <li>
+                    <a className='p-btn' href="/SEResume.pdf" download={'SEResume.pdf'}>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="16" fill="wheat"
+                             className="bi bi-download" viewBox="0 0 16 16">
+                            <path
+                                d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
+                            <path
+                                d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/>
+                        </svg>
+                        Resume
+                    </a>
+                </li>
+            </ul>
+            <section className="console">
+                <span>{">_ "}</span>
+                <p id="intro"></p>
+            </section>
+        </div>
+    );
+}
 
-                  <button type="submit" id="send-btn">
-                    Send
-                  </button>
-                </>
-              ) : (
-                <>
-                  <input
-                    type="text"
-                    placeholder="说什么？"
-                    className="form-control"
-                    name="message"
-                    autoComplete="off"
-                  />
-                  <button type="submit" id="send-btn">
-                    发送
-                  </button>
-                </>
-              )}
-            </form>
+function ChatBox({itemInfo}) {
+    const socket = itemInfo.socket;
+    return (
+        <>
+            <div className="chat closed">
+                <div className="chat-header">
+                    <img alt='logo' className="chat-logo"
+                         src="https://amantes30.github.io/icons/SVG/logo(new).svg"></img>
+
+                    <button className="chat-close" onClick={toggleChat}>
+                        <img src="/close.svg"/>
+                    </button>
+                </div>
+                <div className="chat-body">
 
 
-            <form
-              id="hidden-chat-form"
-              onSubmit={async (e) => {
-                e.preventDefault();
+                    <ul id="messages">
+                        <li></li>
+                    </ul>
 
-                const input = document.getElementById("email-input");
-                input.classList.toggle("loading");
-                input.readOnly = true;
-                  let message = "Connecting chat server"
-                LoadScreen2(message, true);
+
+                    <form
+
+                        id="chat-form"
+                        style={{display: "none"}}
+                        onSubmit={(e) => {
+                            e.preventDefault();
+                            if (!socket.connected) {
+                                alert("Please input your email first");
+                                return;
+                            }
+                            const msg = {
+                                message: e.target.message.value,
+                                sender: window.localStorage.getItem("email"),
+                                timeStamp: new Date().toISOString(),
+                                roomId: window.localStorage.getItem("roomID"),
+                            };
+                            console.log("yes")
+                            socket.emit("message", new Message(msg));
+                        }}
+                    >
+                        {itemInfo.site === "en" ? (
+                            <>
+                                <input
+                                    type="text"
+                                    placeholder="say what?"
+                                    className="form-control"
+                                    name="message"
+                                    autoComplete="off"
+                                />
+
+                                <button type="submit" id="send-btn">
+                                    Send
+                                </button>
+                            </>
+                        ) : (
+                            <>
+                                <input
+                                    type="text"
+                                    placeholder="说什么？"
+                                    className="form-control"
+                                    name="message"
+                                    autoComplete="off"
+                                />
+                                <button type="submit" id="send-btn">
+                                    发送
+                                </button>
+                            </>
+                        )}
+                    </form>
+
+
+                    <form
+                        id="hidden-chat-form"
+                        onSubmit={async (e) => {
+                            e.preventDefault();
+
+                            const input = document.getElementById("email-input");
+                            input.classList.toggle("loading");
+                            input.readOnly = true;
+                            let message = "Connecting chat server"
+                            LoadScreen2(message, true);
 
                 window.localStorage.setItem("email", e.target.email.value);
 
@@ -129,9 +219,9 @@ function ChatBox({ itemInfo }) {
                       const li = document.createElement("li");
                       const p = document.createElement("p");
                       socket.emit("setuser", res.data);
+                      messages.innerHTML = '';
               writeAnim(`Welcome to the chat. Please give me a few seconds to connect to the server.\n Feel free to put in your inquiry, I can read it when I'm online.`, 
-                        p, 30
-                        )
+                        p, 5)
                      
                      
                       //p.textContent = `Welcome to the chat. Please give me a few seconds to connect to the server.\n Feel free to put in your inquiry, I can read it when I'm online.`;
@@ -221,114 +311,20 @@ function Experience({ itemInfo }) {
   );
 }
 export function writeAnim(text, element, time){
-  const text_to_list = text.split("");
+    clearInterval(interval);
+    const text_to_list = text.split("");
   let counter = 0;
   let inp = [];
-  setInterval(()=>{
+  interval = setInterval(()=>{
     if(counter < text_to_list.length){
       inp.push(text_to_list[counter]);
        element.innerText = inp.join("");
       counter++;
     }
+    else{
+        clearInterval(interval);
+    }
   }, time)
-}
-function AboutMe({ itemInfo }) {
-  const text = "> Software engineering graduate with a strong foundation in computer science, currently pursuing a master’s degree in Computer Science. Seeking a position to leverage my technical expertise and problem-solving skills to enhance customer satisfaction and operational efficiency.";
-
-  useEffect(() => {
-    
-    writeAnim(text,document.getElementById('wtf2'), 50);
-  }, []);
-  return (
-    <div className="aboutme df w100">
-      <div className="pfp w100" style={{ animationTimeline: "view(10% 90%)" }}>
-        <img fetchpriority="high"
-          style={{ objectFit: "cover", pointerEvents: "none" }}
-          width={"100%"}
-          height={"100%"}
-          alt="pfp"
-          src="/image/pfp.png"
-        ></img>
-      </div>
-      <h1 className="g-c-text" id="name">
-        {itemInfo.user.idinfo[0].firstname}
-      </h1>
-      <ul className='df' style={{gap: '10px', alignItems: 'center', padding: '10px'}}>
-            <li>
-        <a href="https://www.linkedin.com/in/amantes30" style={{ height: " 30px" }}>
-          <img
-              fetchpriority="high"
-            style={{  width: "30px" }}
-            src="/linkedin.svg"
-          />
-        </a>
-      </li>
-            <li>
-        <a href="https://github.com/amantes30" style={{ height: " 30px" }}>
-          <img
-            style={{ width: "30px" }}
-            src=" https://amantes30.github.io/icons/SVG/github.svg"
-          />
-        </a>
-      </li>
-            <li>
-        <a href="https://learn.unity.com/u/6041e681edbc2a001f6e3530?tab=profile" style={{ height: " 30px" }}>
-          <img
-            style={{ width: "30px" }}
-            src=" https://amantes30.github.io/icons/SVG/unity.svg"
-          />
-        </a>
-      </li>
-            <li>
-        <a href="https://learn.microsoft.com/en-us/users/amanuel-0733/transcript/v0g8wa135rrkg6j" style={{ height: " 30px" }}>
-          <img
-            style={{ width: "30px" }}
-            src="https://learn.microsoft.com/favicon.ico"
-          />
-        </a>
-      </li>
-          <li>
-
-              <a className='p-btn' href="/SEResume.pdf" download={'SEResume.pdf'}>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="25" height="16" fill="wheat"
-                       className="bi bi-download" viewBox="0 0 16 16">
-                      <path
-                          d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
-                      <path
-                          d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/>
-                  </svg>
-                  Resume
-              </a>
-          </li>
-
-      </ul>
-
-        <h2
-            className="g-c-text"
-            id="degree"
-            onMouseEnter={() => {
-                document.getElementById("degree-img").style.scale = "1";
-            }}
-            onMouseLeave={() => {
-                document.getElementById("degree-img").style.scale = "0";
-            }}
-        >
-            {itemInfo.user.idinfo[0].profession}
-            <div id="degree-img">
-                <img className="w100" src="/image/degree.png"/>
-            </div>
-        </h2>
-
-        <h2 className="g-c-text" >
-        {"Ethiopian"}
-
-      </h2>
-      <section className="aboutmetxt">
-          <span>{">_ "}</span>
-        <p id="wtf2"></p>
-      </section>
-    </div>
-  );
 }
 function Skills({ itemInfo }) {
   var list = [];
@@ -493,13 +489,14 @@ function Projects({ itemInfo }) {
             </div>
             <img id="active-img" className="w100" src="/image/yosias G.png"/>
             <section className={'df'}>
-                {projects.map((project) => {
+                {projects.map((project, index) => {
                     return (
                             <PreviewCard
                                 title={project.title}
                                 description={project.description}
                                 link={project.link}
                                 imageLink={project.imagelink}
+                                key={index}
                             />
                     );
                 })}
@@ -521,10 +518,26 @@ export function toggleChat(e) {
         chat.classList.toggle("closed", false);
         messages.scrollTop = messages.scrollHeight;
         inputField.focus();
+
+        const p = document.createElement("p");
+
+        const li = document.createElement("li");
+
+        writeAnim(
+            'Please enter your email address, then I can try to connect with you',
+            p,
+            10
+        )
+        li.className = "msg";
+        li.appendChild(p);
+        messages.appendChild(li);
+
+
     } else {
         chat.classList.toggle("closed", true);
     chatboxToggle.style = "display:flex, text-align:center";
   }
+
 }
 
 function getResume(){
