@@ -5,10 +5,11 @@ function ItemList({ itemInfo }) {
   return (
     <>
       <main>
+        
         <Item itemInfo={itemInfo} type={"aboutme"} />
-        <Item itemInfo={itemInfo} type={"skills"} />
-        <Item itemInfo={itemInfo} type={"experience"} />
         <Item itemInfo={itemInfo} type={"projects"} />
+        <Item itemInfo={itemInfo} type={"skills"} />
+        <Item itemInfo={itemInfo} type={"experience"} />        
         <Item itemInfo={itemInfo} type={"chatbox"} />
       </main>
     </>

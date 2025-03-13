@@ -3,25 +3,20 @@ export function PreviewCard({
   description,
   imageLink,
   link,
-  style = {},
+  
 }) {
   return (
     <>
       <figure
-        className="project-preview df w100"
+        className="project-preview df"
         onMouseOver={(e) => {
           handleHover(e, title, description, imageLink, link);
         }}
         onMouseOut={handleHover}
       >
-        <div className="project-image w100">
-          <img className="w100" style={style} src={imageLink}></img>
+        <div className=" w100 h100">
+          <img  className=" project-image w100 h100 " src={imageLink}></img>
         </div>
-        <figcaption>
-          <p className="g-c-text">{description}</p>
-          
-        </figcaption>
-        <a href={link} target="_blank" rel="noopener noreferrer"></a>
       </figure>
     </>
   );

@@ -6,6 +6,7 @@ import Header from "./components/Header.js";
 import Footer from "./components/Footer.js";
 import "./styles/style.css";
 import "./styles/App.css";
+import "./styles/strap.css";
 import {LoadScreen2} from "./components/LoadScreen.js";
 import User from "./models/user.ts";
 
