@@ -185,21 +185,65 @@ main>div:last-child{
   height: 100%;
   object-fit: cover;
 }
+.list-education{
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  
+  box-sizing: content-box;
+  padding: 15px;
+  border-radius: 10px;
+  width: 100%;
 
+}
 /* Experience */
 .experience-item img {
-  width: 40%;
+  width: 50%;
   max-width: 200px;
-  object-fit: cover;
+  height: 80px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 1px rgb(245, 173, 125));
 }
 
-.experience-item ul li {
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
+.experience-card {
+  display: grid;
+  
+  height: 450px;
+  
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 2fr;
   gap: 20px;
+  width: 100%;
+  max-width: 350px;
+  
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 0 10px 2px rgb(245, 173, 125);
+  box-sizing: border-box;
+}
+.experience-card:hover {
+  transform: scale(1.02);
+  transition: 0.5s ease-in-out;
+  box-shadow: 0 0 20px 4px rgb(245, 173, 125);
 }
 
+.experience-item .company-name{
+    font-weight: bold;
+    font-size: 1.2em;
+    letter-spacing: 0.25px;
+    font-family: "Yeezy", sans-serif;
+    height: 60px;
+}
+.experience-title{
+  font-family: "Yeezy", sans-serif;
+}
+.experience-desc{
+  font-family: OpenSans;
+  font-size: 0.9em;
+  list-style-image: var(--gradient-color);
+  padding: 0;
+  
+}
 /*PROJECTS*/
 .active-item {
   position: absolute;
@@ -303,6 +347,16 @@ main>div:last-child{
 }
 
 @media (max-width: 768px) {
+  .experience-card{
+    grid-template-columns: 1fr;
+    height: fit-content;
+    font-size: 0.8em;
+  }
+  
+  .experience-item .company-name{
+    height: 25px;
+    font-size: 1.1em;
+  }
   main>div {
     width: 100%;
     height: 100%;

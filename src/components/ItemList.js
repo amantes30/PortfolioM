@@ -1,4 +1,4 @@
-import {Item} from "./Item";
+import {Page} from "./Item";
 import "../styles/chat.css";
 
 function ItemList({ itemInfo }) {
@@ -6,11 +6,12 @@ function ItemList({ itemInfo }) {
     <>
       <main>
         
-        <Item itemInfo={itemInfo} type={"aboutme"} />
-        <Item itemInfo={itemInfo} type={"projects"} />
-        <Item itemInfo={itemInfo} type={"skills"} />
-        <Item itemInfo={itemInfo} type={"experience"} />        
-        <Item itemInfo={itemInfo} type={"chatbox"} />
+        <Page itemInfo={itemInfo} type={"aboutme"} />
+        <Page itemInfo={itemInfo} type={"education"} />
+        <Page itemInfo={itemInfo} type={"projects"} />
+        <Page itemInfo={itemInfo} type={"skills"} />
+        <Page itemInfo={itemInfo} type={"experience"} />        
+        <Page itemInfo={itemInfo} type={"chatbox"} />
       </main>
     </>
   );

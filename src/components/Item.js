@@ -8,7 +8,7 @@ import '../styles/style.css';
 import { LoadScreen2 } from "./LoadScreen";
 
 let interval
-export function Item({ itemInfo, type }) {
+export function Page({ itemInfo, type }) {
   let item = <></>;
 
   switch (type) {
@@ -24,6 +24,9 @@ export function Item({ itemInfo, type }) {
     case "skills":
       item = <Skills itemInfo={itemInfo} />;
       break;
+    case "education":
+      item = <Education />;
+      break;
     case "chatbox":
       item = <ChatBox itemInfo={itemInfo} />;
       break;
@@ -33,7 +36,7 @@ export function Item({ itemInfo, type }) {
   return item;
 }
 function AboutMe({ itemInfo }) {
-  const text = "> Software engineering graduate with a strong foundation in computer science, currently pursuing a master’s degree in Computer Science. Seeking a position to leverage my technical expertise and problem-solving skills to enhance customer satisfaction and operational efficiency.";
+  const text = "> Software Engineering graduate with hands-on experience in full-stack web development, API development using Node.js, and game development through internships and self-driven projects. Passionate about learning new technologies and building innovative, scalable applications.";
   const socialLinks = [
     {
       name: "linkedin",
@@ -60,7 +63,7 @@ function AboutMe({ itemInfo }) {
     writeAnim(text, document.getElementById('intro'), 10);
   }, []);
   return (
-    <div className="df w100" style={{ animationTimeline: "view(99% 1%)" }}>
+    <div className="page df w100" style={{ animationTimeline: "view(99% 1%)" }}>
       <div className="pfp w100" style={{ animationTimeline: "view(10% 90%)" }}>
         <img alt="pfp" src="/image/pfp.png" />
       </div>
@@ -279,16 +282,24 @@ function Experience({ itemInfo }) {
   var listt = [];
   itemInfo.user.experiences.map((experience) => {
     return listt.push(
-      <li className="df" key={uuidv4()}>
+      <li className=" experience-card" key={uuidv4()}>
         <img src={experience.logoUrl} />
         <div>
           <a
             style={{ color: "white", textDecoration: "none" }}
             href={"https://" + experience.link}
           >
-            <h3>{experience.organization}</h3>
+            <p className="company-name">{experience.organization}</p>
           </a>
-          <p>{experience["job"]} <span style={{ display: "block" }}>{experience.description}</span></p>
+          <hr />
+          {/* <p>{experience["job"]} <span style={{ display: "block" }}>{experience.description}</span></p> */}
+          <p className="experience-title">Game Developer Intern </p>
+          <ul className="experience-desc">
+            <li>Contributed to the development of game mechanics and logic using Unity Game Engine.</li>
+            <li> Assisted in debugging and refining gameplay features to enhance user experience.</li>
+            <li> Autodesk 3dsMax training.</li>
+            <li> Worked in an Agile team environment to  project deadlines.</li>
+          </ul>
 
         </div>
       </li>
@@ -296,14 +307,14 @@ function Experience({ itemInfo }) {
   });
 
   return (
-    <div className="experience-item df w100">
+    <div className="page experience-item df w100">
       {itemInfo.site === "en" ? (
-        <h2 className="title g-c-text">Internship</h2>
+        <h2 className="title g-c-text">Experience</h2>
       ) : (
         <h2 className="title g-c-text">实习</h2>
       )}
-      <hr />
-      <ul className="df">{listt}</ul>
+
+      <ul className="df p0">{listt}</ul>
     </div>
   );
 }
@@ -358,7 +369,7 @@ function Skills({ itemInfo }) {
     }
   });
   return (
-    <div className="skills df w100" style={{ animationTimeline: "view(70% 10%)" }}>
+    <div className="page skills df w100" style={{ animationTimeline: "view(70% 10%)" }}>
       <div
         className="skills-animoji"
         style={{ animationTimeline: "view(70% 20%)" }}
@@ -442,7 +453,7 @@ function Projects({ itemInfo }) {
     }
   ];
   return (
-    <div className="projects w100 " style={{ animationTimeline: "view(99% 1%)" }}>
+    <div className="page projects w100 " style={{ animationTimeline: "view(99% 1%)" }}>
       {itemInfo.site === "en" ? (
         <h2 className="title g-c-text">Projects</h2>
       ) : (
@@ -492,7 +503,91 @@ function Projects({ itemInfo }) {
     </div>
   );
 }
+function Education() {
+  let itemInfo ={
+    site: "en",
+    user: {
+      idinfo: [
+        {
+          firstname: "Amanuel",
+          profession: "Software Engineer",
+        },
+      ],
+    },
+  }
+return (
+  <div className="page experience-item df w100">
+      {itemInfo.site === "en" ? (
+        <h2 className="title g-c-text">Education</h2>
+      ) : (
+        <h2 className="title g-c-text">学习</h2>
+      )}
 
+      <ul className="df list-education">
+      <li className=" experience-card" key={uuidv4()}>
+        <img src={"https://www.nuaa.edu.cn/_upload/tpl/05/f7/1527/template1527/images/logo_b.png"} />
+        <div>
+          <a
+            style={{ color: "white", textDecoration: "none" }}
+            href={"https://www.nuaa.edu.cn/"}
+          >
+            <p className="company-name"> Nanjing University of Aeronautics and Astronautics</p>
+          </a>
+          <hr />
+          {/* <p>{experience["job"]} <span style={{ display: "block" }}>{experience.description}</span></p> */}
+          <p className="experience-title">Bachelor in Computer Science and  Technology </p>
+          <ul className="experience-desc">
+            <li>Date: Sep 2017 - July 2021</li>
+            <li>GPA: 2.9</li>
+            
+          </ul>
+
+        </div>
+      </li>
+      <li className=" experience-card" key={uuidv4()}>
+        <img src={"https://www.nuaa.edu.cn/_upload/tpl/05/f7/1527/template1527/images/logo_b.png"} />
+        <div>
+          <a
+            style={{ color: "white", textDecoration: "none" }}
+            href={"https://www.nuaa.edu.cn/"}
+          >
+            <p className="company-name"> Nanjing University of Aeronautics and Astronautics</p>
+          </a>
+          <hr />
+          {/* <p>{experience["job"]} <span style={{ display: "block" }}>{experience.description}</span></p> */}
+          <p className="experience-title"> Masters in Computer Science and  Technology </p>
+          <ul className="experience-desc">
+            <li>Date: Sep 2021 - Present</li>
+            
+            
+          </ul>
+
+        </div>
+      </li>
+      <li className=" experience-card" key={uuidv4()}>
+        <img src={"https://frontends.udemycdn.com/frontends-homepage/staticx/udemy/images/v7/logo-udemy.svg"} />
+        <div>
+          <a
+            style={{ color: "white", textDecoration: "none" }}
+            href={"https://www.nuaa.edu.cn/"}
+          >
+            <p className="company-name"> Udemy</p>
+          </a>
+          <hr />
+          {/* <p>{experience["job"]} <span style={{ display: "block" }}>{experience.description}</span></p> */}
+          <p className="experience-title"> Ethical hacking </p>
+          <ul className="experience-desc">
+            <li>Date: Sep 01 2021 - Jan 25 2021</li>
+            
+            
+          </ul>
+
+        </div>
+      </li>
+      </ul>
+    </div>
+);
+}
 export function toggleChat(e) {
   e.preventDefault();
   const chat = document.querySelector(".chat");
@@ -526,9 +621,7 @@ export function toggleChat(e) {
 
 }
 
-function getResume() {
 
-}
 export function writeAnim(text, element, time) {
   clearInterval(interval);
   const text_to_list = text.split("");
