@@ -36,6 +36,7 @@ export function Page({ itemInfo, type }) {
   return item;
 }
 function AboutMe({ itemInfo }) {
+  let iconLink = 'https://pub-a3772f2b02704b91829728f4cc7bbe15.r2.dev/'
   const text = "> Software Engineering graduate with hands-on experience in full-stack web development, API development using Node.js, and game development through internships and self-driven projects. Passionate about learning new technologies and building innovative, scalable applications.";
   const socialLinks = [
     {
@@ -46,12 +47,12 @@ function AboutMe({ itemInfo }) {
     {
       name: "github",
       link: "https://github.com/amantes30",
-      icon: "https://amantes30.github.io/icons/SVG/github.svg"
+      icon: `${iconLink}github.svg`
     },
     {
       name: "unity",
       link: "https://learn.unity.com/u/6041e681edbc2a001f6e3530?tab=profile",
-      icon: "https://amantes30.github.io/icons/SVG/unity.svg"
+      icon: `${iconLink}unity.svg`
     },
     {
       name: "microsoftlearn",
