@@ -42,7 +42,7 @@ function App() {
 
   useEffect(() => {
     getData("en");
-    initSocket();
+    //initSocket();
   }, []);
 
 function initSocket() {
@@ -53,8 +53,6 @@ function initSocket() {
       },
     });
     socket.on("connect", () => {
-
-
       axios
         .get(`${process.env.REACT_APP_API_URL}/connect`, {
           params: {

@@ -25,6 +25,7 @@
   background-clip: text;
   color: transparent;
 }
+
 :root {
   --auto-scroll-max-width: 400px;
   --gradient-color: linear-gradient(to top,
@@ -39,26 +40,29 @@ main>div {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 100%;
+
   z-index: 0;
   box-shadow: none;
   position: relative;
   opacity: 0;
-  
-  
+
+
   transform-origin: center;
 
   animation: opaque 250ms linear forwards;
   animation-iteration-count: 1;
 }
+
 /* About me */
-main>div:first-child{
+main>div:first-child {
   align-items: flex-start;
 }
-main>div:last-child{
+
+main>div:last-child {
 
   animation: unset;
 }
+
 #name {
   animation: colorr 5s linear infinite;
   pointer-events: none;
@@ -125,14 +129,14 @@ main>div:last-child{
   border-radius: 0 5px 5px 0;
   color: #0a090c;
   max-width: 95%;
-  height: 200px;
+  /* height: 200px; */
 }
 
 .console p {
   background-color: black;
   padding: 15px 5px;
   font-family: monospace;
-  font-size: 1.2em;
+  font-size: 0.9em;
   color: #2bff2b;
   height: 100%;
   animation: scalex 500ms forwards;
@@ -185,17 +189,25 @@ main>div:last-child{
   height: 100%;
   object-fit: cover;
 }
-.list-education{
+
+.list-education {
   gap: 20px;
   justify-content: center;
   flex-wrap: wrap;
-  
+
   box-sizing: content-box;
   padding: 15px;
   border-radius: 10px;
   width: 100%;
-
+  overflow: scroll;
+  
+  scroll-snap-type: y mandatory;
 }
+.list-education li{
+  
+  scroll-snap-align: start;
+}
+
 /* Experience */
 .experience-item img {
   width: 50%;
@@ -207,43 +219,48 @@ main>div:last-child{
 
 .experience-card {
   display: grid;
-  
+
   height: 450px;
-  
+
   grid-template-columns: 1fr;
   grid-template-rows: 1fr 2fr;
   gap: 20px;
   width: 100%;
   max-width: 350px;
-  
+
   padding: 10px;
   border-radius: 5px;
   box-shadow: 0 0 10px 2px rgb(245, 173, 125);
   box-sizing: border-box;
 }
+
 .experience-card:hover {
   transform: scale(1.02);
   transition: 0.5s ease-in-out;
   box-shadow: 0 0 20px 4px rgb(245, 173, 125);
 }
 
-.experience-item .company-name{
-    font-weight: bold;
-    font-size: 1.2em;
-    letter-spacing: 0.25px;
-    font-family: "Yeezy", sans-serif;
-    height: 60px;
-}
-.experience-title{
+.experience-item .company-name {
+  font-weight: bold;
+  font-size: 1em;
+  letter-spacing: 0.25px;
   font-family: "Yeezy", sans-serif;
+  height: 60px;
 }
-.experience-desc{
+
+.experience-title {
+  font-family: "Yeezy", sans-serif;
+  font-size: 0.8em;
+}
+
+.experience-desc {
   font-family: OpenSans;
-  font-size: 0.9em;
+  font-size: 0.7em;
   list-style-image: var(--gradient-color);
   padding: 0;
-  
+
 }
+
 /*PROJECTS*/
 .active-item {
   position: absolute;
@@ -255,11 +272,13 @@ main>div:last-child{
   transform: translateY(-50%);
   width: 50%;
 }
+
 .projects {
   gap: 10px;
   pointer-events: none;
   display: flex;
 }
+
 .project-view {
   position: relative;
   width: 80%;
@@ -272,18 +291,22 @@ main>div:last-child{
   border-radius: 10px;
   justify-content: flex-end;
 }
+
 #learn-more-btn {
   pointer-events: all;
   cursor: pointer;
   margin-top: 10px;
   font-size: 1.2em;
 }
+
 .project-title {
-  font-size: 5em;
+  font-size: 3em;
   font-weight: bold;
   margin: 0;
   display: inline-block;
+  text-align: left;
 }
+
 .project-title span {
   font-size: 0.15em;
   background-color: #0b4e0b;
@@ -330,7 +353,7 @@ main>div:last-child{
   position: relative;
   margin: 0;
   width: 150px;
-  
+
   pointer-events: all;
   transition: 150ms ease-in-out;
   border-radius: 10px;
@@ -347,16 +370,20 @@ main>div:last-child{
 }
 
 @media (max-width: 768px) {
-  .experience-card{
+  .experience-card {
     grid-template-columns: 1fr;
     height: fit-content;
-    font-size: 0.8em;
+
+    font-size: 0.6em;
+    width: 42%;
+
   }
-  
-  .experience-item .company-name{
+
+  .experience-item .company-name {
     height: 25px;
-    font-size: 1.1em;
+    font-size: 0.9em;
   }
+
   main>div {
     width: 100%;
     height: 100%;
@@ -422,5 +449,10 @@ main>div:last-child{
     justify-content: flex-start;
     outline: none;
   }
-}
 
+  .skill-item-list li {
+    max-width: 50px;
+    min-width: 50px;
+    z-index: 1;
+  }
+}

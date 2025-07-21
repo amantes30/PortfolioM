@@ -308,7 +308,7 @@ function Experience({ itemInfo }) {
   });
 
   return (
-    <div className="page experience-item df w100">
+    <div className="page  df experience-item ">
       {itemInfo.site === "en" ? (
         <h2 className="title g-c-text">Experience</h2>
       ) : (
@@ -370,7 +370,7 @@ function Skills({ itemInfo }) {
     }
   });
   return (
-    <div className="page skills df w100" style={{ animationTimeline: "view(70% 10%)" }}>
+    <div className="page df skills" style={{ animationTimeline: "view(70% 10%)" }}>
       <div
         className="skills-animoji"
         style={{ animationTimeline: "view(70% 20%)" }}
@@ -517,11 +517,11 @@ function Education() {
     },
   }
 return (
-  <div className="page experience-item df w100">
+  <div className="page experience-item df">
       {itemInfo.site === "en" ? (
-        <h2 className="title g-c-text">Education</h2>
+        <h2 className="title g-c-text" style={{textAlign:"center"}}>Education</h2>
       ) : (
-        <h2 className="title g-c-text">学习</h2>
+        <h2 className="title g-c-text"style={{textAlign:"center"}}>学习</h2>
       )}
 
       <ul className="df list-education">
