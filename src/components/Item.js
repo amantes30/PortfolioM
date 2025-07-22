@@ -72,6 +72,21 @@ function AboutMe({ itemInfo }) {
       <h1 className="g-c-text" id="name">
         {itemInfo.user.idinfo[0].firstname}
       </h1>
+      <h3
+        className="g-c-text"
+        id="degree"
+        onMouseEnter={() => {
+          document.getElementById("degree-img").style.scale = "1";
+        }}
+        onMouseLeave={() => {
+          document.getElementById("degree-img").style.scale = "0";
+        }}
+      >
+        {itemInfo.user.idinfo[0].profession}
+        <div id="degree-img">
+          <img className="w100" src="/image/degree.png" alt={'degree'} />
+        </div>
+      </h3>
       <ul className='social-links df'>
         {
           socialLinks.map((link) => {
@@ -97,21 +112,7 @@ function AboutMe({ itemInfo }) {
           </a>
         </li>
       </ul>
-      <h3
-        className="g-c-text"
-        id="degree"
-        onMouseEnter={() => {
-          document.getElementById("degree-img").style.scale = "1";
-        }}
-        onMouseLeave={() => {
-          document.getElementById("degree-img").style.scale = "0";
-        }}
-      >
-        {itemInfo.user.idinfo[0].profession}
-        <div id="degree-img">
-          <img className="w100" src="/image/degree.png" alt={'degree'} />
-        </div>
-      </h3>
+      
 
       <section className="console">
         <span>{">_ "}</span>
@@ -308,14 +309,14 @@ function Experience({ itemInfo }) {
   });
 
   return (
-    <div className="page  df experience-item ">
+    <div className="page  df experience-item " >
       {itemInfo.site === "en" ? (
         <h2 className="title g-c-text">Experience</h2>
       ) : (
         <h2 className="title g-c-text">实习</h2>
       )}
 
-      <ul className="df p0">{listt}</ul>
+      <ul className="df p0" style={{justifyContent: "center"}}>{listt}</ul>
     </div>
   );
 }

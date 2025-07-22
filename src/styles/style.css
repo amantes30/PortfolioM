@@ -370,6 +370,9 @@ main>div:last-child {
 }
 
 @media (max-width: 768px) {
+  .console p{
+    font-size: 0.7em;
+  }
   .experience-card {
     grid-template-columns: 1fr;
     height: fit-content;
@@ -394,7 +397,7 @@ main>div:last-child {
   }
 
   #name {
-    font-size: 4em;
+    font-size: 3em;
   }
 
   .skills-animoji {
