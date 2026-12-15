@@ -1,29 +1,27 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { io } from "socket.io-client";
-import ItemList from "./components/ItemList.js";
 import Header from "./components/Header.js";
 import Footer from "./components/Footer.js";
 import "./styles/style.css";
 import "./styles/App.css";
 import "./styles/strap.css";
-import {LoadScreen2} from "./components/LoadScreen.js";
+import { LoadScreen2 } from "./components/LoadScreen.js";
 import User from "./models/user.ts";
-
-
+import Content from "./components/Content.js";
 
 function App() {
   const [user, setUser] = useState(null);
-  const [socket, setSocket] = useState(null);
+  //const [socket, setSocket] = useState(null);
   const [site, setSite] = useState("en");
   const getData = (lang) => {
-    LoadScreen2("Fetching Website Data", true);
-     axios
+    LoadScreen2("Getting Website Data", true);
+    axios
       .get(`${process.env.REACT_APP_API_URL}/my-profile`, {
-        params: { lang: lang},
+        params: { lang: lang },
       })
 
       .then(async (res) => {
+        //console.log(res.data);
         setUser(new User(res.data[0]));
         if (lang === "cn") {
           document.querySelector(".link.en").classList.toggle("active", false);
@@ -32,7 +30,7 @@ function App() {
           document.querySelector(".link.en").classList.toggle("active", true);
           document.querySelector(".link.cn").classList.toggle("active", false);
         }
-        LoadScreen2("Getting Website Data", false);
+        LoadScreen2(false);
         setSite(lang);
       })
       .catch((err) => {
@@ -45,7 +43,7 @@ function App() {
     //initSocket();
   }, []);
 
-function initSocket() {
+  /*function initSocket() {
 
     const socket = io(process.env.REACT_APP_SERVER_URL, {
       extraHeaders: {
@@ -89,7 +87,7 @@ function initSocket() {
         .catch((err) => {
           console.log(err);
         });
-      
+
     });
     socket.on("admin-joined-room", () => {
       const chatForm = document.getElementById("chat-form");
@@ -100,27 +98,25 @@ function initSocket() {
       li.appendChild(p);
       messages.appendChild(li);
       chatForm.reset();
-      
+
       messages.scrollTop = messages.scrollHeight;
     });
     setSocket(socket);
-  }
+    }*/
   return (
     <>
       <Header getData={getData} />
       {user ? (
-        <ItemList
+        <Content
           itemInfo={{
             user: user,
-            socket: socket,
             site: site,
           }}
         />
       ) : (
         ""
       )}
-      <Footer site={site}/>
-
+      <Footer site={site} />
     </>
   );
 }

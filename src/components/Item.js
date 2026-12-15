@@ -1,32 +1,19 @@
 import { v4 as uuidv4 } from "uuid";
-import { PreviewCard } from "./Projects/Projects";
 import Message from "../models/message.ts";
-import { useEffect } from "react";
 import axios from "axios";
-
-import '../styles/style.css';
+import "../styles/style.css";
 import { LoadScreen2 } from "./LoadScreen";
+import React, { useEffect, useRef } from "react";
 
-let interval
+let interval;
 export function Page({ itemInfo, type }) {
   let item = <></>;
 
   switch (type) {
-    case "aboutme":
-      item = <AboutMe itemInfo={itemInfo} />;
-      break;
-    case "projects":
-      item = <Projects itemInfo={itemInfo} />;
-      break;
-    case "experience":
-      item = <Experience itemInfo={itemInfo} />;
-      break;
     case "skills":
       item = <Skills itemInfo={itemInfo} />;
       break;
-    case "education":
-      item = <Education />;
-      break;
+
     case "chatbox":
       item = <ChatBox itemInfo={itemInfo} />;
       break;
@@ -35,132 +22,122 @@ export function Page({ itemInfo, type }) {
   }
   return item;
 }
-function AboutMe({ itemInfo }) {
-  let iconLink = 'https://pub-a3772f2b02704b91829728f4cc7bbe15.r2.dev/'
-  const text = "> Software Engineering graduate with hands-on experience in full-stack web development, API development using Node.js, and game development through internships and self-driven projects. Passionate about learning new technologies and building innovative, scalable applications.";
-  const socialLinks = [
-    {
-      name: "linkedin",
-      link: "https://www.linkedin.com/in/amantes30",
-      icon: "/linkedin.svg"
-    },
-    {
-      name: "github",
-      link: "https://github.com/amantes30",
-      icon: `${iconLink}github.svg`
-    },
-    {
-      name: "unity",
-      link: "https://learn.unity.com/u/6041e681edbc2a001f6e3530?tab=profile",
-      icon: `${iconLink}unity.svg`
-    },
-    {
-      name: "microsoftlearn",
-      link: "https://learn.microsoft.com/en-us/users/amanuel-0733/transcript/v0g8wa135rrkg6j",
-      icon: "https://learn.microsoft.com/favicon.ico"
-    }
-  ]
-  useEffect(() => {
-    writeAnim(text, document.getElementById('intro'), 10);
-  }, []);
-  return (
-    <div className="page df w100" style={{ animationTimeline: "view(99% 1%)" }}>
-      <div className="pfp w100" style={{ animationTimeline: "view(10% 90%)" }}>
-        <img alt="pfp" src="/image/pfp.png" />
-      </div>
-
-      <h1 className="g-c-text" id="name">
-        {itemInfo.user.idinfo[0].firstname}
-      </h1>
-      <h3
-        className="g-c-text"
-        id="degree"
-        onMouseEnter={() => {
-          document.getElementById("degree-img").style.scale = "1";
-        }}
-        onMouseLeave={() => {
-          document.getElementById("degree-img").style.scale = "0";
-        }}
-      >
-        {itemInfo.user.idinfo[0].profession}
-        <div id="degree-img">
-          <img className="w100" src="/image/degree.png" alt={'degree'} />
-        </div>
-      </h3>
-      <ul className='social-links df'>
-        {
-          socialLinks.map((link) => {
-            return (
-              <>
-                <li key={uuidv4()}>
-                  <a href={link.link} >
-                    <img
-                      alt={link.name}
-                      src={link.icon}
-                    />
-                  </a>
-                </li>
-                |
-              </>
-            )
-          })}
-
-        <li>
-          <a className='p-btn' href="/SEResume.pdf" download={'SEResume.pdf'}>
-            <img style={{ width: '20px', height: '16px' }} src="/image/download-icon.svg" alt="download" />
-            <span>Resume</span>
-          </a>
-        </li>
-      </ul>
-      
-
-      <section className="console">
-        <span>{">_ "}</span>
-        <p id="intro"></p>
-      </section>
-    </div>
-  );
-}
 
 function ChatBox({ itemInfo }) {
-  const socket = itemInfo.socket;
+  const knownMessageIds = useRef(new Set());
+  const pollingInterval = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (pollingInterval.current) {
+        clearInterval(pollingInterval.current);
+      }
+    };
+  }, []);
+
+  const startPolling = (roomId) => {
+    if (pollingInterval.current) {
+      clearInterval(pollingInterval.current);
+    }
+
+    pollingInterval.current = setInterval(async () => {
+      try {
+        const response = await axios.get(
+          `${process.env.REACT_APP_API_URL}/history`,
+          {
+            params: { roomId },
+          }
+        );
+
+        const messages = document.getElementById("messages");
+
+        response.data.forEach((data) => {
+          const messageId = String(data.id);
+
+          if (knownMessageIds.current.has(messageId)) {
+            return;
+          }
+
+          knownMessageIds.current.add(messageId);
+
+          const li = document.createElement("li");
+          const p = document.createElement("p");
+
+          p.textContent = data.message;
+          li.dataset.messageId = messageId;
+          li.className = data.sender === "admin" ? "msg" : "msg i";
+          li.appendChild(p);
+          messages.appendChild(li);
+        });
+
+        messages.scrollTop = messages.scrollHeight;
+      } catch (error) {
+        console.error("Message polling failed:", error);
+      }
+    }, 3000);
+  };
+  // const socket = itemInfo.socket;
   return (
     <>
       <div className="chat closed">
         <div className="chat-header">
-          <img alt='logo' className="chat-logo"
-            src="https://amantes30.github.io/icons/SVG/logo(new).svg"></img>
+          <img
+            alt="logo"
+            className="chat-logo"
+            src="https://amantes30.github.io/icons/SVG/logo(new).svg"
+          ></img>
 
           <button className="chat-close" onClick={toggleChat}>
             <img src="/close.svg" />
           </button>
         </div>
         <div className="chat-body">
-
-
           <ul id="messages">
             <li></li>
           </ul>
 
-
           <form
-
             id="chat-form"
             style={{ display: "none" }}
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
-              if (!socket.connected) {
-                alert("Please input your email first");
+
+              const message = e.target.message.value.trim();
+              const email = window.localStorage.getItem("email");
+              const roomId = window.localStorage.getItem("roomID");
+
+              if (!message || !email || !roomId) {
+                alert("Please connect to the chat first.");
                 return;
               }
-              const msg = {
-                message: e.target.message.value,
-                sender: window.localStorage.getItem("email"),
-                timeStamp: new Date().toISOString(),
-                roomId: window.localStorage.getItem("roomID"),
-              };
-              console.log("yes")
-              socket.emit("message", new Message(msg));
+
+              try {
+                const res = await axios.post(
+                  `${process.env.REACT_APP_API_URL}/chat`,
+                  {
+                    email,
+                    roomId,
+                    message,
+                  }
+                );
+
+                const messages = document.getElementById("messages");
+                const li = document.createElement("li");
+                const p = document.createElement("p");
+
+                p.textContent = message;
+                li.dataset.messageId = String(res.data.id);
+                knownMessageIds.current.add(String(res.data.id));
+                li.className = "msg i";
+                li.appendChild(p);
+                messages.appendChild(li);
+
+                e.target.reset();
+                messages.scrollTop = messages.scrollHeight;
+              } catch (error) {
+                console.error("Message submission failed:", error);
+                alert("Unable to send your message. Please try again.");
+              }
             }}
           >
             {itemInfo.site === "en" ? (
@@ -193,7 +170,6 @@ function ChatBox({ itemInfo }) {
             )}
           </form>
 
-
           <form
             id="hidden-chat-form"
             onSubmit={async (e) => {
@@ -202,46 +178,72 @@ function ChatBox({ itemInfo }) {
               const input = document.getElementById("email-input");
               input.classList.toggle("loading");
               input.readOnly = true;
-              let message = "Connecting chat server"
+              let message = "Connecting chat server";
               LoadScreen2(message, true);
 
               window.localStorage.setItem("email", e.target.email.value);
 
               axios
                 .get(
-                  `${process.env.REACT_APP_API_URL}/login?email=${e.target.email.value}`
+                  `${process.env.REACT_APP_API_URL}/login?email=${e.target.email.value}`,
                 )
-                .then((res) => {
-                  console.log(res.data);
-                  if (socket.connected) {
 
+                .then(async (res) => {
+                  const visitor = res.data;
 
-                    // welcome message
-                    const messages = document.getElementById("messages");
+                  // Save visitor information
+                  window.localStorage.setItem("email", visitor.email);
+                  window.localStorage.setItem("roomID", visitor.roomId);
+
+                  const messages = document.getElementById("messages");
+                  messages.innerHTML = "";
+
+                  knownMessageIds.current.clear();
+
+                  // Load previous conversation
+                  const historyRes = await axios.get(
+                    `${process.env.REACT_APP_API_URL}/history`,
+                    {
+                      params: { roomId: visitor.roomId },
+                    }
+                  );
+
+                  historyRes.data.forEach((data) => {
                     const li = document.createElement("li");
                     const p = document.createElement("p");
-                    socket.emit("setuser", res.data);
-                    messages.innerHTML = '';
-                    writeAnim(`Welcome to the chat. Please give me a few seconds to connect to the server.\n Feel free to put in your inquiry, I can read it when I'm online.`,
-                      p, 5)
 
-
-                    //p.textContent = `Welcome to the chat. Please give me a few seconds to connect to the server.\n Feel free to put in your inquiry, I can read it when I'm online.`;
-                    li.className = "msg";
+                    p.textContent = data.message;
+                    li.dataset.messageId = String(data.id);
+                    knownMessageIds.current.add(String(data.id));
+                    li.className = data.sender === "admin" ? "msg" : "msg i";
                     li.appendChild(p);
                     messages.appendChild(li);
-                    e.target.reset();
-                    e.target.style = "display:none";
-                    document.getElementById('chat-form').style = "display: flex"
+                  });
+                  startPolling(visitor.roomId);
 
-                    LoadScreen2(message, false);
+                  // Welcome message
+                  const li = document.createElement("li");
+                  const p = document.createElement("p");
 
-                  } else {
-                    alert(
-                      "Server is down, This feature is not available at the moment"
-                    );
-                  }
+                  writeAnim(
+                    `Welcome to the chat. Please give me a few seconds to connect to the server.\nFeel free to put in your inquiry, I can read it when I'm online.`,
+                    p,
+                    5
+                  );
+
+                  li.className = "msg";
+                  li.appendChild(p);
+                  messages.appendChild(li);
+
+                  // Switch to message form
+                  e.target.reset();
+                  e.target.style.display = "none";
+                  document.getElementById("chat-form").style.display = "flex";
+
+                  messages.scrollTop = messages.scrollHeight;
+                  LoadScreen2(message, false)
                 })
+
                 .catch((err) => {
                   alert("Error connecting to the server");
                 });
@@ -273,54 +275,11 @@ function ChatBox({ itemInfo }) {
               set
             </button>
           </form>
-
         </div>
       </div>
-
     </>
   );
 }
-function Experience({ itemInfo }) {
-  var listt = [];
-  itemInfo.user.experiences.map((experience) => {
-    return listt.push(
-      <li className=" experience-card" key={uuidv4()}>
-        <img src={experience.logoUrl} />
-        <div>
-          <a
-            style={{ color: "white", textDecoration: "none" }}
-            href={"https://" + experience.link}
-          >
-            <p className="company-name">{experience.organization}</p>
-          </a>
-          <hr />
-          {/* <p>{experience["job"]} <span style={{ display: "block" }}>{experience.description}</span></p> */}
-          <p className="experience-title">Game Developer Intern </p>
-          <ul className="experience-desc">
-            <li>Contributed to the development of game mechanics and logic using Unity Game Engine.</li>
-            <li> Assisted in debugging and refining gameplay features to enhance user experience.</li>
-            <li> Autodesk 3dsMax training.</li>
-            <li> Worked in an Agile team environment to  project deadlines.</li>
-          </ul>
-
-        </div>
-      </li>
-    );
-  });
-
-  return (
-    <div className="page  df experience-item " >
-      {itemInfo.site === "en" ? (
-        <h2 className="title g-c-text">Experience</h2>
-      ) : (
-        <h2 className="title g-c-text">实习</h2>
-      )}
-
-      <ul className="df p0" style={{justifyContent: "center"}}>{listt}</ul>
-    </div>
-  );
-}
-
 function Skills({ itemInfo }) {
   var list = [];
   var list2 = [];
@@ -337,7 +296,7 @@ function Skills({ itemInfo }) {
                 alt={skill.text}
               ></img>
             </a>
-          </li>
+          </li>,
         );
         break;
       case "framework":
@@ -350,7 +309,7 @@ function Skills({ itemInfo }) {
                 alt={skill.text}
               ></img>
             </a>
-          </li>
+          </li>,
         );
         break;
       case "tool":
@@ -363,7 +322,7 @@ function Skills({ itemInfo }) {
                 alt={skill.text}
               ></img>
             </a>
-          </li>
+          </li>,
         );
         break;
       default:
@@ -371,7 +330,10 @@ function Skills({ itemInfo }) {
     }
   });
   return (
-    <div className="page df skills" style={{ animationTimeline: "view(70% 10%)" }}>
+    <div
+      className="page df skills"
+      style={{ animationTimeline: "view(70% 10%)" }}
+    >
       <div
         className="skills-animoji"
         style={{ animationTimeline: "view(70% 20%)" }}
@@ -414,182 +376,7 @@ function Skills({ itemInfo }) {
     </div>
   );
 }
-function Projects({ itemInfo }) {
 
-  const projects = [
-    {
-      title: "Photos",
-      description:
-        "This website integrates Unsplash's API to retrieve client's pictures and showcase in the portfolio",
-      imagelink: "/image/yosias G.png",
-      link: "https://yozz1.pages.dev",
-    },
-    {
-      title: "Text-to-Image",
-      description:
-        "This website uses SD-XL 1.0-base Model Card to convert text to image",
-      imagelink: "/image/text-to-img(thumb).jpg",
-      link: "https://amantes30.github.io/text-to-image/",
-    },
-    {
-      title: "Translator",
-      description:
-        "Translator website that uses Google's API to translate text",
-      imagelink: "/image/translator.png",
-      link: "https://translator-cj1.pages.dev",
-    },
-
-    {
-      title: "Weather Site",
-      description:
-        "This website uses 7Timer API to retrieve 7 day weather forecast for different cities",
-      imagelink: "/image/weathersite.png",
-      link: "https://weather-112.pages.dev",
-    },
-    {
-      title: "Terminal I/O",
-      description:
-        "HTML CSS&JS Terminal I/O",
-      imagelink: "https://amantes30.github.io/Custom-Input/screenshot.png",
-      link: "https://amantes30.github.io/Custom-Input/",
-    }
-  ];
-  return (
-    <div className="page projects w100 " style={{ animationTimeline: "view(99% 1%)" }}>
-      {itemInfo.site === "en" ? (
-        <h2 className="title g-c-text">Projects</h2>
-      ) : (
-        <h2 className="title g-c-text">项目</h2>
-      )}
-
-      <div className="project-view df">
-        <div className="active-item df">
-          <h1 className="project-title">Projects Preview <span
-          >Done</span>
-          </h1>
-          <p>
-            Hover Over Projects to see more details
-          </p>
-          {/* <div>
-            <img
-              src="https://amantes30.github.io/icons/PNG/logo192.png" width={'30px'}>
-            </img>
-            <img
-              src="https://amantes30.github.io/icons/SVG/css.svg" width={'30px'}>
-            </img>
-            <img
-              src="https://amantes30.github.io/icons/SVG/vscode.svg" width={'30px'}>
-            </img>
-          </div> */}
-          <a id="learn-more-btn" className='p-btn'>
-            <span>Visit Site</span>
-          </a>
-        </div>
-        <img id="active-img" className="w100" src="" alt="project-preview-image" />
-        <section className={'project-list df'}>
-          {projects.map((project, index) => {
-            return (
-              <PreviewCard
-                title={project.title}
-                description={project.description}
-                link={project.link}
-                imageLink={project.imagelink}
-                key={index}
-              />
-            );
-          })}
-
-
-        </section>
-      </div>
-    </div>
-  );
-}
-function Education() {
-  let itemInfo ={
-    site: "en",
-    user: {
-      idinfo: [
-        {
-          firstname: "Amanuel",
-          profession: "Software Engineer",
-        },
-      ],
-    },
-  }
-return (
-  <div className="page experience-item df">
-      {itemInfo.site === "en" ? (
-        <h2 className="title g-c-text" style={{textAlign:"center"}}>Education</h2>
-      ) : (
-        <h2 className="title g-c-text"style={{textAlign:"center"}}>学习</h2>
-      )}
-
-      <ul className="df list-education">
-      <li className=" experience-card" key={uuidv4()}>
-        <img src={"https://www.nuaa.edu.cn/_upload/tpl/05/f7/1527/template1527/images/logo_b.png"} />
-        <div>
-          <a
-            style={{ color: "white", textDecoration: "none" }}
-            href={"https://www.nuaa.edu.cn/"}
-          >
-            <p className="company-name"> Nanjing University of Aeronautics and Astronautics</p>
-          </a>
-          <hr />
-          {/* <p>{experience["job"]} <span style={{ display: "block" }}>{experience.description}</span></p> */}
-          <p className="experience-title">Bachelor in Computer Science and  Technology </p>
-          <ul className="experience-desc">
-            <li>Date: Sep 2017 - July 2021</li>
-            <li>GPA: 2.9</li>
-            
-          </ul>
-
-        </div>
-      </li>
-      <li className=" experience-card" key={uuidv4()}>
-        <img src={"https://www.nuaa.edu.cn/_upload/tpl/05/f7/1527/template1527/images/logo_b.png"} />
-        <div>
-          <a
-            style={{ color: "white", textDecoration: "none" }}
-            href={"https://www.nuaa.edu.cn/"}
-          >
-            <p className="company-name"> Nanjing University of Aeronautics and Astronautics</p>
-          </a>
-          <hr />
-          {/* <p>{experience["job"]} <span style={{ display: "block" }}>{experience.description}</span></p> */}
-          <p className="experience-title"> Masters in Computer Science and  Technology </p>
-          <ul className="experience-desc">
-            <li>Date: Sep 2021 - Present</li>
-            
-            
-          </ul>
-
-        </div>
-      </li>
-      <li className=" experience-card" key={uuidv4()}>
-        <img src={"https://frontends.udemycdn.com/frontends-homepage/staticx/udemy/images/v7/logo-udemy.svg"} />
-        <div>
-          <a
-            style={{ color: "white", textDecoration: "none" }}
-            href={"https://www.nuaa.edu.cn/"}
-          >
-            <p className="company-name"> Udemy</p>
-          </a>
-          <hr />
-          {/* <p>{experience["job"]} <span style={{ display: "block" }}>{experience.description}</span></p> */}
-          <p className="experience-title"> Ethical hacking </p>
-          <ul className="experience-desc">
-            <li>Date: Sep 01 2021 - Jan 25 2021</li>
-            
-            
-          </ul>
-
-        </div>
-      </li>
-      </ul>
-    </div>
-);
-}
 export function toggleChat(e) {
   e.preventDefault();
   const chat = document.querySelector(".chat");
@@ -614,15 +401,11 @@ export function toggleChat(e) {
     li.className = "msg";
     li.appendChild(p);
     messages.appendChild(li);
-
-
   } else {
     chat.classList.toggle("closed", true);
     chatboxToggle.style = "display:flex, text-align:center";
   }
-
 }
-
 
 export function writeAnim(text, element, time) {
   clearInterval(interval);
@@ -634,9 +417,8 @@ export function writeAnim(text, element, time) {
       inp.push(text_to_list[counter]);
       element.innerText = inp.join("");
       counter++;
-    }
-    else {
+    } else {
       clearInterval(interval);
     }
-  }, time)
+  }, time);
 }
